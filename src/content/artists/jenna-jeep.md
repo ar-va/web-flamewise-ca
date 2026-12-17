@@ -1,6 +1,6 @@
 ---
 order: 0 # Set 1-100 to pin, 0 to shuffle
-image: "https://www.flamewiseink.ca/wp-content/uploads/2022/09/Jenna-Jeep-300x300.jpg"
+image: "https://www.flamewise.ca/wp-content/uploads/2022/09/Jenna-Jeep-300x300.jpg"
 name: "Jenna Jeep"
 styles: ["Traditional", "Neo-Traditional"]
 instagram: "jennajeeps.tattoos"

@@ -24,11 +24,16 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const timeframe = data.get('timeframe');
   const code = data.get('code');
 
+  // Reply goes to the client. Only a complete address: Resend refuses the whole email over a bad reply-to,
+  // and the browser lets through addresses like "name@gmail".
+  const replyTo = typeof email === 'string' && /^[^\s@<>,"]+@[^\s@<>,"]+\.[^\s@<>,"]+$/.test(email) ? email : undefined;
+
   try {
-    // Send email via Resend to tattoo@flamewiseink.ca
-    await resend.emails.send({
+    // Send email via Resend to tattoo@flamewise.ca
+    const { error } = await resend.emails.send({
       from: 'Flame Wise Quote Form <quotes@notify.flamewise.ca>', // notify.flamewise.ca: verified on the Resend account
-      to: 'tattoo@flamewiseink.ca',
+      to: 'tattoo@flamewise.ca',
+      replyTo,
       subject: `New Tattoo Inquiry from ${firstName} ${lastName} (${style})`,
       html: `
         <h2>New Consultation / Tattoo Inquiry</h2>
@@ -47,6 +52,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
         <p>${idea}</p>
       `,
     });
+    // Resend answers a refused email with `error` instead of throwing: log it (Workers Logs).
+    if (error) console.error('Quote email not sent:', error);
   } catch (error) {
     console.error('Failed to send email:', error);
   }

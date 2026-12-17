@@ -19,7 +19,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const code = data.get('code');
 
   // Here you can integrate an email service provider like Resend, SendGrid, or Nodemailer:
-  // e.g., await sendEmail({ to: 'tattoo@flamewiseink.ca', subject: 'New Quote Request', ... })
+  // e.g., await sendEmail({ to: 'tattoo@flamewise.ca', subject: 'New Quote Request', ... })
   console.log('New Quote Submission:', { firstName, lastName, email, phone, style, colour, size, placement, idea, timeframe, code });
 
   // Redirect client to thank-you page
