@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local runs (a .env with the same line works too). Production: npx wrangler secret put <NAME>
+# The quote form's emails: Resend (resend.com), an API key with sending access.
+RESEND_API_KEY=

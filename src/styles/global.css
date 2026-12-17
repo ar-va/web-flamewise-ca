@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+}
+
+@font-face {
+  font-family: 'Fifty Fifty';
+  src: url('/fonts/FiftyFifty-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fifty Fifty';
+  src: url('/fonts/FiftyFiftyItalic-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Reusable Brand Hover Effect */
+.brand-hover-pill {
+  @apply transition-all duration-200 hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 hover:border-[#F06B4C]/30;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "web-flamewise-ca",
+  // Flame Wise Tattoo Collective (Wrangler's login sees two accounts; without this it refuses in non-interactive mode).
+  "account_id": "be908fa2e374926a552f10536ad0201a",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  // The production link: web-flamewise-ca.<account subdomain>.workers.dev.
+  "workers_dev": true,
+  "observability": { "enabled": true }
+  // Secret (wrangler secret put / .dev.vars): RESEND_API_KEY (the quote form's emails).
+}

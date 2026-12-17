@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Leading Toronto Tattoo Shop - Flame Wise Ink" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Google Fonts: Montserrat, Source Sans Pro, and Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    
+    <title>{title} | Flame Wise Ink</title>
+  </head>
+  <body class="bg-white text-zinc-900 antialiased min-h-screen flex flex-col">
+    <!-- The Global Navbar is injected here -->
+    <Navbar />
+    
+    <main class="flex-grow relative z-10">
+      <slot /> 
+    </main>
+    
+    <!-- We will inject the Footer component here later -->
+  </body>
+</html>

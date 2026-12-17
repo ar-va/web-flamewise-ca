@@ -1,43 +1,24 @@
-# Astro Starter Kit: Minimal
+# flamewise.ca
+
+The website of Flame Wise Tattoo Collective (Toronto): the artists, and a form to tell the studio about a tattoo idea.
+Astro, Tailwind, and a Cloudflare Worker (`web-flamewise-ca`).
+
+| Path | What it is |
+| --- | --- |
+| `src/pages/` | Pages (pre-rendered) and `api/submit-quote.ts`, which runs on the Worker and emails each request through Resend |
+| `src/content/artists/` | One Markdown file per artist; `update-artists.mjs` rewrites their front matter with the guide comments |
+| `public/` | Artist photos, fonts, favicons |
+| `wrangler.jsonc` | The Worker: Cloudflare account, assets, domains |
+
+## Working on it
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run build                    # the build is the check
+npx astro preview --port 4322    # run it after a build
+npx wrangler deploy              # publish the last build
+npm run generate-types           # types for the Worker's env (worker-configuration.d.ts)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Local runs need `RESEND_API_KEY` in `.dev.vars` (see `.dev.vars.example`) or `.env`; on Cloudflare it's a secret on the
+Worker (`npx wrangler secret put RESEND_API_KEY`).

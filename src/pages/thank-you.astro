@@ -1,0 +1,31 @@
+---
+// src/pages/thank-you.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Thank You">
+  <section class="max-w-4xl mx-auto px-4 py-28 text-center flex flex-col items-center justify-center">
+    
+    <!-- Main Heading (Montserrat font, uppercase) -->
+    <h1 class="font-montserrat text-3xl md:text-4xl font-bold uppercase mb-10 tracking-wider text-zinc-900">
+      THANK YOU FOR YOUR INQUIRY!
+    </h1>
+    
+    <!-- Highlighted Coral Box -->
+    <div class="w-full max-w-2xl bg-[#E8846D] text-white rounded-[16px] py-8 px-6 mb-8 shadow-sm">
+      <p class="text-xl md:text-2xl font-normal mb-2">
+        We will get back to you within 48 hours.
+      </p>
+      <p class="text-xl md:text-2xl font-normal">
+        Please <span class="font-bold">check your spam folder</span> regularly for new emails!
+      </p>
+    </div>
+    
+    <!-- Closing Subtext -->
+    <div class="text-zinc-600 text-[18px] space-y-1 max-w-lg">
+      <p>We appreciate your interest in our tattoo studio and talented artists.</p>
+      <p>We’ll ensure your experience is great!</p>
+    </div>
+
+  </section>
+</BaseLayout>
