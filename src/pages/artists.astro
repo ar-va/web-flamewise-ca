@@ -73,32 +73,23 @@ const alphabet = Object.keys(groupedArtists).sort();
 ---
 
 <BaseLayout title="About">
-  <style>
-    .hide-scrollbar::-webkit-scrollbar { display: none; }
-    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+  <section class="max-w-[2000px] w-full mx-auto px-4 sm:px-6 pt-8 md:pt-14 pb-10 md:pb-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
 
-  <section class="max-w-[2000px] w-full mx-auto px-4 sm:px-6 pt-12 pb-6">
-    
-    <!-- Header Layout -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-16 md:mb-20 items-start">
-      
-      <!-- Left: Title & Breadcrumbs -->
-      <div class="w-full md:col-span-5">
-        <h1 class="font-display text-5xl md:text-6xl lg:text-[72px] font-normal text-zinc-900 leading-[1.1] mb-5 tracking-tight">
+      <div class="md:col-span-5">
+        <h1 class="font-display text-[56px] md:text-[64px] lg:text-[84px] font-normal text-ink leading-[1.02] tracking-[-0.005em] text-balance mb-5">
           About Flame Wise
         </h1>
         <nav aria-label="Breadcrumb">
-          <ol class="flex items-center space-x-2 text-[11px] font-montserrat tracking-[0.2em] uppercase text-zinc-500 font-bold">
-            <li><a href="/" class="hover:text-zinc-900 transition-colors">Home</a></li>
-            <li class="text-zinc-300" aria-hidden="true">/</li>
-            <li class="text-zinc-900" aria-current="page">About</li>
+          <ol class="flex items-center gap-2 text-sm text-stone-500">
+            <li><a href="/" class="hover:text-ink transition-colors">Home</a></li>
+            <li class="text-stone-300" aria-hidden="true">/</li>
+            <li class="text-ink font-medium" aria-current="page">About</li>
           </ol>
         </nav>
       </div>
 
-      <!-- Right: Description -->
-      <div class="w-full md:col-span-6 md:col-start-7 space-y-6 text-zinc-600 text-[16px] md:text-[17px] leading-relaxed font-sans pt-2">
+      <div class="md:col-span-6 md:col-start-7 space-y-5 text-stone-600 text-base md:text-[17px] leading-[1.65] text-pretty max-w-[62ch] md:pt-3">
         <p>
           Flame Wise Tattoo Collective is a progressive tattoo studio located in Toronto dedicated to excellence in cleanliness, safety, and customer satisfaction. We started in Mississauga in 2019 and moved to Toronto on November 29, 2021, staying strong through the tough times of the 2020 and 2021 lockdowns.
         </p>
@@ -108,134 +99,118 @@ const alphabet = Object.keys(groupedArtists).sort();
         <p>
           Our vision is to become a leading tattoo studio in Canada, challenging traditional perceptions by offering a safe, clean, and professional environment. Our focus is entirely on you—making sure you have a great experience from planning your tattoo to taking care of it afterward.
         </p>
-        <p class="text-[13px] text-zinc-500 pt-2 leading-relaxed">
-          Our tattoo artists are <a href="https://www.flamewise.ca/blog/bloodborne-pathogens-certification-why-your-artist-needs-it/" target="_blank" rel="noopener" class="text-flame-deep hover:underline font-bold">bloodborne pathogen trained</a> for your safety. Plus, some staff are <a href="https://www.flamewise.ca/blog/first-aid-cpr-aed-certificate-ensuring-safe-and-professional-tattoo-services/" target="_blank" rel="noopener" class="text-flame-deep hover:underline font-bold">First Aid certified</a> to ensure everyone’s well-being.
+        <p class="text-sm text-stone-500 leading-relaxed">
+          Our tattoo artists are <a href="https://www.flamewise.ca/blog/bloodborne-pathogens-certification-why-your-artist-needs-it/" target="_blank" rel="noopener" class="text-flame-deep font-semibold underline-offset-4 hover:underline">bloodborne pathogen trained</a> for your safety. Plus, some staff are <a href="https://www.flamewise.ca/blog/first-aid-cpr-aed-certificate-ensuring-safe-and-professional-tattoo-services/" target="_blank" rel="noopener" class="text-flame-deep font-semibold underline-offset-4 hover:underline">First Aid certified</a> to ensure everyone’s well-being.
         </p>
-
-        <div class="pt-4">
-          <a href="/about#awards" class="inline-flex items-center gap-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 px-6 py-3 rounded-none text-[11px] font-montserrat font-bold tracking-[0.2em] uppercase transition-colors group">
+        <div class="pt-1">
+          <a href="/about#awards" class="ctl [--h:2.5rem] [--pad:1.125rem] text-[15px]">
             <span>Awards</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform motion-safe:group-hover:translate-x-1"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Controls Row -->
-    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 w-full relative z-40 mb-10 lg:mb-6">
-      
-      <div class="w-full lg:w-1/2 xl:w-[500px] relative" id="filter-controls">
-        <div class="flex flex-col md:flex-row items-stretch md:items-center bg-white border border-zinc-200 rounded-[26px] md:rounded-full shadow-[0_2px_15px_rgba(0,0,0,0.02)] p-1 relative has-[#artist-search:focus-visible]:outline-2 has-[#artist-search:focus-visible]:outline-offset-3 has-[#artist-search:focus-visible]:outline-flame-deep">
-          
-          <div class="relative flex-grow flex items-center min-w-0" id="search-container">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute left-4 text-zinc-500 z-10"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="artist-search" autocomplete="off" aria-label="Search artists or styles" placeholder="Search artists or styles" class="w-full bg-transparent pl-11 pr-4 py-2 text-zinc-800 text-[15px] font-sans focus:outline-none placeholder:text-zinc-500 relative z-10 [&::-webkit-search-cancel-button]:hidden" />
-            
-            <div id="search-suggestions" class="absolute top-[120%] left-0 w-full md:w-[80%] bg-white border border-zinc-200 shadow-[0_15px_40px_rgba(0,0,0,0.08)] z-50 hidden flex-col overflow-hidden opacity-0 transition-opacity duration-200 rounded-none font-sans"></div>
+  <!-- The artists and their toolbar: the toolbar sticks under the header while the artists scroll past it (its glass rim
+       takes the colour of the photos under it) and lets go where they end. -->
+  <div class="relative">
+    <div class="stick-under-header z-40 max-w-[2000px] mx-auto px-4 sm:px-6 mb-8">
+      <div id="filter-controls" class="relative w-full md:w-fit">
+        <div class="list-toolbar glass-under relative rounded-full flex items-center gap-1.5 p-1.5">
+          <button type="button" id="filter-toggle-btn" aria-expanded="false" aria-controls="filter-dropdown" class="ctl shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+            <span>Filters</span>
+            <span id="filter-badge" class="hidden min-w-5 h-5 px-1.5 rounded-full bg-flame-deep text-white text-xs font-semibold leading-5 text-center">0</span>
+          </button>
+
+          <!-- Grid or list: two round icon buttons in one well. -->
+          <div class="flex items-center rounded-full bg-(--well) shrink-0" role="group" aria-label="View">
+            <button type="button" id="btn-grid-view" aria-pressed="true" aria-label="Grid view" title="Grid view" class="ctl pill-icon [--well:transparent]">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+            </button>
+            <button type="button" id="btn-list-view" aria-pressed="false" aria-label="List view" title="List view" class="ctl pill-icon [--well:transparent]">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="6.5" x2="20" y2="6.5"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="17.5" x2="20" y2="17.5"/><circle cx="5" cy="6.5" r="0.6" fill="currentColor"/><circle cx="5" cy="12" r="0.6" fill="currentColor"/><circle cx="5" cy="17.5" r="0.6" fill="currentColor"/></svg>
+            </button>
           </div>
 
-          <div class="hidden md:block w-[1px] h-6 bg-zinc-200 mx-2 shrink-0"></div>
-          <div class="block md:hidden h-[1px] w-full bg-zinc-100 my-1"></div>
-          
-          <div class="flex items-center justify-between md:justify-end gap-1.5 w-full md:w-auto relative shrink-0">
-            <button type="button" id="filter-toggle-btn" aria-expanded="false" aria-controls="filter-dropdown" class="flex-grow md:flex-grow-0 flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 rounded-full px-5 py-2 text-zinc-800 text-[11px] font-montserrat font-bold tracking-[0.1em] uppercase transition-all duration-200 cursor-pointer select-none">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-zinc-500"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-              Filters
-              <span id="filter-badge" class="hidden bg-flame-deep text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full tracking-normal">0</span>
-            </button>
-            
-            <button type="button" id="reset-filters" class="hidden bg-zinc-900 text-white hover:bg-zinc-800 px-5 py-2 rounded-full text-[11px] font-montserrat font-bold tracking-[0.1em] uppercase transition-all shadow-sm shrink-0 cursor-pointer flex items-center gap-1.5">
-              Clear All
-            </button>
+          <div id="search-container" class="relative flex-1 min-w-0 md:w-80 md:flex-none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute left-2 top-1/2 -translate-y-1/2 text-stone-500 pointer-events-none"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            <input type="search" id="artist-search" autocomplete="off" aria-label="Search artists or styles" placeholder="Search artists or styles" class="w-full h-8 rounded-full bg-(--well) pl-8 pr-3 text-sm text-ink placeholder:text-stone-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-flame-deep [&::-webkit-search-cancel-button]:hidden" />
+            <div id="search-suggestions" class="toolbar-panel glass glass-dense absolute top-[calc(100%+0.875rem)] left-0 w-full min-w-64 z-50 hidden flex-col p-1.5 rounded-2xl opacity-0 transition-opacity duration-150"></div>
+          </div>
 
-            <div id="filter-dropdown" role="group" aria-labelledby="filter-dropdown-title" class="absolute top-[120%] right-0 w-[calc(100vw-2rem)] md:w-[480px] bg-white border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.12)] z-50 p-6 hidden opacity-0 transition-all duration-200 origin-top-right scale-95 pointer-events-none rounded-none font-sans">
-              <div class="flex items-center justify-between mb-5 pb-3 border-b border-zinc-100">
-                <h3 id="filter-dropdown-title" class="font-montserrat font-bold text-zinc-900 text-[12px] uppercase tracking-[0.15em]">Select Styles</h3>
-                <button type="button" id="close-dropdown-btn" aria-label="Close styles" class="text-zinc-500 hover:text-flame-deep transition-colors cursor-pointer p-1">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-              </div>
-              <div class="flex flex-wrap gap-2.5 max-h-[280px] overflow-y-auto pr-1" id="filter-container">
-                {uniqueStyles.map((style) => (
-                  <button type="button" aria-pressed="false" class="filter-chip bg-zinc-50 text-zinc-700 border-zinc-200 not-aria-pressed:hover:text-flame-deep not-aria-pressed:hover:bg-[#F06B4C]/5 not-aria-pressed:hover:border-[#F06B4C]/30 aria-pressed:bg-flame-deep aria-pressed:text-white aria-pressed:border-flame-deep px-4 py-2 rounded-full text-[13px] font-medium transition-all border cursor-pointer select-none" data-style={style}>
-                    {style} <span class="opacity-50 ml-1 font-normal">({styleCounts[style]})</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+          <button type="button" id="reset-filters" class="hidden ctl shrink-0">Clear</button>
+        </div>
+
+        <div id="filter-dropdown" role="group" aria-labelledby="filter-dropdown-title" class="toolbar-panel glass glass-dense absolute top-[calc(100%+0.5rem)] left-0 w-full md:w-[30rem] z-50 p-4 rounded-3xl hidden opacity-0 scale-[0.98] origin-top-left pointer-events-none transition-[opacity,scale] duration-150">
+          <div class="flex items-center justify-between mb-3 pl-1">
+            <h3 id="filter-dropdown-title" class="text-sm font-semibold text-ink">Styles</h3>
+            <button type="button" id="close-dropdown-btn" aria-label="Close styles" class="ctl pill-icon [--h:1.75rem] [--icon:0.875rem]">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 max-h-[min(18rem,50vh)] overflow-y-auto" id="filter-container">
+            {uniqueStyles.map((style) => (
+              <button type="button" aria-pressed="false" class="filter-chip ctl" data-style={style}>
+                {style} <span class="opacity-60 font-normal tabular-nums">{styleCounts[style]}</span>
+              </button>
+            ))}
           </div>
         </div>
-
-        <div id="active-filters-container" class="mt-4 px-3 hidden flex flex-col md:flex-row md:items-center gap-3 transition-opacity lg:absolute lg:top-full lg:left-0 w-full font-sans">
-          <span class="font-montserrat text-zinc-500 font-bold text-[10px] uppercase tracking-widest">Active:</span>
-          <div id="active-filters-list" class="flex flex-wrap items-center gap-2"></div>
-        </div>
-      </div>
-
-      <div class="flex justify-end items-center gap-3 text-[11px] font-montserrat tracking-[0.15em] font-bold uppercase shrink-0 pb-3 lg:pb-0">
-        <button type="button" id="btn-list-view" aria-pressed="false" class="text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer">List View</button>
-        <span class="text-zinc-300" aria-hidden="true">/</span>
-        <button type="button" id="btn-grid-view" aria-pressed="true" class="text-zinc-900 transition-colors cursor-pointer">Grid View</button>
       </div>
     </div>
-  </section>
-    
-  <section id="views-wrapper" class="w-full px-0 sm:px-2 relative min-h-[400px]">
+
+    <div id="active-filters-container" class="hidden max-w-[2000px] mx-auto px-4 sm:px-6 -mt-4 mb-8 flex flex-wrap items-center gap-2">
+      <span class="text-sm text-stone-500 mr-1">Showing</span>
+      <div id="active-filters-list" class="flex flex-wrap items-center gap-1.5"></div>
+    </div>
+
+    <section id="views-wrapper" class="w-full px-2 sm:px-3 relative min-h-[400px]">
 
       <!-- Empty State -->
-      <div id="universal-empty-state" class="hidden absolute top-0 left-0 w-full py-16 flex flex-col items-center justify-center text-center z-20 font-sans">
+      <div id="universal-empty-state" class="hidden absolute top-0 left-0 w-full py-16 flex flex-col items-center justify-center text-center z-20">
         <div id="cross-category-msg" class="hidden flex flex-col items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-300 mb-5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <h3 class="font-display text-3xl text-zinc-900 mb-2">Artist found elsewhere</h3>
-          <p class="text-[16px] text-zinc-500 mb-8 max-w-md mx-auto leading-relaxed">
-            We couldn't find <span class="font-bold text-zinc-800" id="search-term-display"></span> in your currently selected filters.
+          <h3 class="font-display text-4xl text-ink mb-3">Artist found elsewhere</h3>
+          <p class="text-base text-stone-500 mb-7 max-w-md mx-auto leading-relaxed text-pretty">
+            We couldn't find <span class="font-semibold text-ink" id="search-term-display"></span> in your currently selected filters.
           </p>
-          <button type="button" id="clear-filters-show-results-btn" class="font-montserrat bg-zinc-900 text-white hover:bg-[#F06B4C] px-8 py-3 rounded-full text-[11px] font-bold tracking-widest uppercase transition-colors shadow-sm cursor-pointer">
-            Clear Filters
-          </button>
+          <button type="button" id="clear-filters-show-results-btn" class="btn-primary">Clear filters</button>
         </div>
         <div id="no-results-msg" class="hidden flex flex-col items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-300 mb-5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <h3 class="font-display text-3xl text-zinc-900 mb-2">No artists found</h3>
-          <p class="text-[16px] text-zinc-500">We couldn't find anyone matching your exact search criteria.</p>
+          <h3 class="font-display text-4xl text-ink mb-3">No artists found</h3>
+          <p class="text-base text-stone-500">We couldn't find anyone matching your exact search criteria.</p>
         </div>
       </div>
 
       <!-- GRID VIEW -->
       <div id="grid-view-container" class="transition-opacity duration-300 w-full">
-        
+
         {featuredArtists.length > 0 && (
           <div id="new-artists-section" class="mb-20 transition-opacity duration-300 max-w-[2000px] mx-auto">
-            <h2 class="font-display text-[36px] md:text-[42px] font-normal mb-8 text-zinc-900 px-2 tracking-tight capitalize" id="featured-title">{featuredTitle}</h2>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-1 gap-y-12" id="new-artists-grid">
+            <h2 class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3" id="featured-title">{featuredTitle}</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-12" id="new-artists-grid">
               {featuredArtists.map((artist) => <ArtistCard artist={artist} />)}
             </div>
           </div>
         )}
 
         <div id="main-artists-section" class="mb-24 transition-opacity duration-300 max-w-[2000px] mx-auto">
-          <h2 id="main-section-title" class="font-display text-[32px] md:text-[40px] font-normal mb-8 text-zinc-900 px-2 tracking-tight capitalize">Resident Specialists</h2>
-          
-          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-1 gap-y-12 relative z-10" id="main-artists-grid">
+          <h2 id="main-section-title" class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3">Resident Specialists</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-12 relative z-10" id="main-artists-grid">
             {residentArtists.map((artist) => <ArtistCard artist={artist} />)}
 
-            <div id="limited-results-card" class="hidden flex flex-col bg-zinc-50 border border-zinc-200 shadow-none pb-6 transition-opacity duration-150 h-full items-center justify-center p-5 text-center min-h-[250px] opacity-0 rounded-none font-sans">
-              <div class="w-12 h-12 bg-white border border-zinc-100 rounded-full flex items-center justify-center mb-4 shadow-sm text-zinc-400">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              </div>
-              <h3 class="font-display text-zinc-900 text-[22px] font-normal mb-2 tracking-tight">Showing results</h3>
-              <button type="button" class="card-reset-btn mt-2 bg-zinc-900 text-white hover:bg-[#F06B4C] px-6 py-2.5 rounded-full text-[11px] font-montserrat font-bold uppercase tracking-widest transition-all shadow-sm cursor-pointer">
-                Clear Filters
-              </button>
+            <div id="limited-results-card" class="hidden flex flex-col bg-stone-50 border border-stone-200 h-full items-center justify-center gap-3 p-5 text-center min-h-[250px] opacity-0 transition-opacity duration-150 rounded-(--photo-radius)">
+              <h3 class="font-display text-ink text-[28px] font-normal leading-none">Showing results</h3>
+              <button type="button" class="card-reset-btn ctl">Clear filters</button>
             </div>
           </div>
         </div>
 
         {guestArtists.length > 0 && (
           <div id="guest-artists-section" class="mb-24 transition-opacity duration-300 max-w-[2000px] mx-auto">
-            <h2 id="guest-section-title" class="font-display text-[32px] md:text-[40px] font-normal mb-8 text-zinc-900 px-2 tracking-tight capitalize">Attending Specialists</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-1 gap-y-12 relative z-10" id="guest-artists-grid">
+            <h2 id="guest-section-title" class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3">Attending Specialists</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-12 relative z-10" id="guest-artists-grid">
               {guestArtists.map((artist) => <ArtistCard artist={artist} />)}
             </div>
           </div>
@@ -243,43 +218,41 @@ const alphabet = Object.keys(groupedArtists).sort();
       </div>
 
       <!-- LIST VIEW -->
-      <div id="list-view-container" class="hidden opacity-0 transition-opacity duration-300 w-full mb-20 px-4 md:px-8 max-w-[2000px] mx-auto font-sans">
-        
-        <div class="flex flex-wrap justify-center gap-x-6 gap-y-4 mb-20 text-[13px] font-montserrat font-bold text-zinc-500 tracking-[0.2em] uppercase border-b border-zinc-200 pb-8" id="alphabet-bar">
+      <div id="list-view-container" class="hidden opacity-0 transition-opacity duration-300 w-full mb-20 px-2 md:px-6 max-w-[2000px] mx-auto">
+
+        <nav aria-label="Jump to a letter" class="flex flex-wrap justify-center gap-1 mb-16 pb-8 border-b border-stone-200" id="alphabet-bar">
           {alphabet.map(letter => (
-            <a href={`#letter-${letter}`} class="hover:text-zinc-900 transition-colors letter-link" data-letter={letter}>{letter}</a>
+            <a href={`#letter-${letter}`} class="letter-link ctl pill-icon [--well:transparent] text-stone-500 hover:text-ink [--icon:1rem] justify-center" data-letter={letter}>{letter}</a>
           ))}
-        </div>
+        </nav>
 
         <div class="flex flex-col gap-16" id="list-groups-wrapper">
           {alphabet.map(letter => (
-            <div id={`letter-${letter}`} class="letter-group scroll-mt-32 flex flex-col md:flex-row gap-6 md:gap-16 transition-opacity duration-150" data-letter={letter}>
-              
-              <div class="w-16 shrink-0 border-b md:border-b-0 border-zinc-200 pb-2 md:pb-0 mb-4 md:mb-0">
-                <h3 class="text-[40px] md:text-[56px] font-display font-normal text-zinc-300 leading-none">{letter}</h3>
+            <div id={`letter-${letter}`} class="letter-group flex flex-col md:flex-row gap-6 md:gap-16 transition-opacity duration-150" data-letter={letter}>
+              <div class="w-16 shrink-0 border-b md:border-b-0 border-stone-200 pb-2 md:pb-0 mb-4 md:mb-0">
+                <h3 class="text-[48px] md:text-[64px] font-display font-normal text-stone-300 leading-none">{letter}</h3>
               </div>
-              
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-y-10 gap-x-8 flex-grow">
                 {groupedArtists[letter].map(artist => (
                   <div class="list-artist-item flex flex-col gap-1 transition-opacity duration-150" data-styles={artist.data.styles.join(',')} data-name={artist.data.name.toLowerCase()} data-ig={artist.data.instagram.toLowerCase()}>
-                    <h4 class="font-bold text-zinc-900 text-[16px] tracking-tight mb-0.5 flex items-center flex-wrap gap-2">
+                    <h4 class="font-semibold text-ink text-base leading-snug mb-0.5 flex items-center flex-wrap gap-1.5">
                       {artist.data.name}
-                      {artist.isOwner && <span class="bg-flame-deep text-white px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase">Owner</span>}
-                      {artist.status === 'Guest' && <span class="bg-zinc-600 text-white px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase">Guest</span>}
-                      {artist.isSpotlight && <span class="bg-zinc-900 text-white px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Spotlight</span>}
-                      {artist.isNew && <span class="bg-zinc-100 border border-zinc-200 text-zinc-800 px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase">New</span>}
+                      {artist.isOwner && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs bg-flame-tint text-flame-ink">Owner</span>}
+                      {artist.status === 'Guest' && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs bg-(--well) text-stone-700">Guest</span>}
+                      {artist.isSpotlight && <span class="chip [--h:1.25rem] [--pad:0.5rem] [--icon:0.625rem] text-xs bg-ink text-white"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Spotlight</span>}
+                      {artist.isNew && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs bg-(--well) text-stone-700">New</span>}
                     </h4>
-                    <p class="text-[14px] text-zinc-500 font-normal leading-relaxed mt-0.5 capitalize">
+                    <p class="text-sm text-stone-500 leading-relaxed mt-0.5">
                       {artist.data.styles.map((style, i) => (
                         <Fragment>
                           <button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>
-                          {i < artist.data.styles.length - 1 && <span class="mx-1 text-zinc-300 pointer-events-none">•</span>}
+                          {i < artist.data.styles.length - 1 && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}
                         </Fragment>
                       ))}
                     </p>
-                    <a href={`https://instagram.com/${artist.data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="text-[12px] text-zinc-500 hover:text-flame-deep transition-colors mt-2 inline-flex items-center gap-1.5 font-medium tracking-wide">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                      {artist.data.instagram}
+                    <a href={`https://instagram.com/${artist.data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="text-[13px] text-stone-500 hover:text-flame-deep transition-colors mt-2 inline-flex items-center gap-1.5">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                      <span class="sr-only">Instagram: </span>{artist.data.instagram}
                     </a>
                   </div>
                 ))}
@@ -288,26 +261,17 @@ const alphabet = Object.keys(groupedArtists).sort();
           ))}
         </div>
 
-        <div id="list-limited-results" class="hidden mt-16 bg-zinc-50 border border-zinc-200 rounded-none p-8 text-center items-center justify-between flex flex-col sm:flex-row gap-6 font-sans">
-          <div class="text-left flex items-center gap-5">
-             <div class="w-12 h-12 bg-white border border-zinc-200 rounded-full flex items-center justify-center shrink-0 shadow-sm text-zinc-400">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-             </div>
-             <div>
-               <h3 class="font-display text-zinc-900 text-[22px] font-normal mb-0.5">Showing results</h3>
-               <p class="text-[14px] text-zinc-500 font-sans">Viewing a limited selection based on active filters.</p>
-             </div>
+        <div id="list-limited-results" class="hidden mt-16 bg-stone-50 border border-stone-200 rounded-3xl p-6 md:p-8 items-center justify-between flex flex-col sm:flex-row gap-6">
+          <div class="text-left">
+            <h3 class="font-display text-ink text-[28px] font-normal leading-none mb-1">Showing results</h3>
+            <p class="text-sm text-stone-500">Viewing a limited selection based on active filters.</p>
           </div>
-          <button type="button" class="card-reset-btn bg-zinc-900 text-white hover:bg-[#F06B4C] px-8 py-3 rounded-full text-[11px] font-montserrat font-bold tracking-[0.15em] uppercase transition-all shadow-sm shrink-0 cursor-pointer">
-            Clear Filters
-          </button>
+          <button type="button" class="card-reset-btn ctl [--h:2.5rem] shrink-0">Clear filters</button>
         </div>
-
       </div>
+    </section>
+  </div>
 
-  </section>
-
-  <!-- Reusable Tell Us Your Idea Form (Constrained Width) -->
   <div class="max-w-6xl mx-auto px-4 mt-16 pb-20">
     <QuoteForm />
   </div>
@@ -377,19 +341,9 @@ const alphabet = Object.keys(groupedArtists).sort();
       if (currentView === view) return;
       currentView = view;
       
-      if (view === 'grid') {
-        btnGridView?.classList.add('text-zinc-900');
-        btnGridView?.classList.remove('text-zinc-500');
-        btnListView?.classList.add('text-zinc-500');
-        btnListView?.classList.remove('text-zinc-900');
-        listContainer?.classList.add('opacity-0');
-      } else {
-        btnListView?.classList.add('text-zinc-900');
-        btnListView?.classList.remove('text-zinc-500');
-        btnGridView?.classList.add('text-zinc-500');
-        btnGridView?.classList.remove('text-zinc-900');
-        gridContainer?.classList.add('opacity-0');
-      }
+      // The buttons' look follows aria-pressed.
+      if (view === 'grid') listContainer?.classList.add('opacity-0');
+      else gridContainer?.classList.add('opacity-0');
       btnGridView?.setAttribute('aria-pressed', String(view === 'grid'));
       btnListView?.setAttribute('aria-pressed', String(view === 'list'));
       
@@ -434,7 +388,8 @@ const alphabet = Object.keys(groupedArtists).sort();
         else activeStyles.add(clickedStyle);
         
         updateGrid();
-        filterControls?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Back to the top of the artists, below the toolbar, to see what the filter left.
+        document.getElementById('views-wrapper')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       }
     });
 
@@ -445,14 +400,12 @@ const alphabet = Object.keys(groupedArtists).sort();
       if (dropdownOpen) {
         dropdown?.classList.remove('hidden');
         requestAnimationFrame(() => {
-          dropdown?.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+          dropdown?.classList.remove('opacity-0', 'scale-[0.98]', 'pointer-events-none');
           dropdown?.classList.add('opacity-100', 'scale-100');
-          toggleBtn?.classList.add('text-flame-deep');
         });
       } else {
         dropdown?.classList.remove('opacity-100', 'scale-100');
-        dropdown?.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-        toggleBtn?.classList.remove('text-flame-deep');
+        dropdown?.classList.add('opacity-0', 'scale-[0.98]', 'pointer-events-none');
         setTimeout(() => dropdown?.classList.add('hidden'), 200);
       }
     };
@@ -515,13 +468,11 @@ const alphabet = Object.keys(groupedArtists).sort();
           activeStyles.forEach(style => {
             const pill = document.createElement('button');
             pill.type = 'button';
-            pill.className = 'group flex items-center bg-zinc-100 border border-zinc-200 hover:border-[#F06B4C] hover:bg-[#F06B4C]/10 px-3.5 py-1.5 rounded-full text-zinc-700 hover:text-flame-deep text-[13px] font-medium transition-all duration-300 cursor-pointer overflow-hidden font-sans';
-            pill.innerHTML = `
-              <span>${style}</span>
-              <span class="max-w-0 opacity-0 group-hover:max-w-[20px] group-hover:opacity-100 group-hover:ml-1 transition-all duration-300 ease-in-out flex items-center shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-[#F06B4C]"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </span>
-            `;
+            // A picked style: an "on" pill with a ×, which removes it.
+            pill.className = 'ctl';
+            pill.setAttribute('aria-pressed', 'true');
+            pill.setAttribute('aria-label', `Remove ${style}`);
+            pill.innerHTML = `<span>${style}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="--icon:0.875rem"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
             pill.addEventListener('click', (e) => {
               e.stopPropagation();
               activeStyles.delete(style);
@@ -532,7 +483,7 @@ const alphabet = Object.keys(groupedArtists).sort();
           
           const clearAllTextBtn = document.createElement('button');
           clearAllTextBtn.type = 'button';
-          clearAllTextBtn.className = 'text-flame-deep hover:underline text-[13.5px] font-medium ml-2 transition-colors cursor-pointer font-sans';
+          clearAllTextBtn.className = 'text-sm font-medium text-flame-deep underline-offset-4 hover:underline ml-1.5 cursor-pointer';
           clearAllTextBtn.textContent = 'Clear all';
           clearAllTextBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -755,9 +706,9 @@ const alphabet = Object.keys(groupedArtists).sort();
     const updateSuggestionFocus = (items: NodeListOf<HTMLButtonElement>) => {
       items.forEach((item, index) => {
         if (index === activeSuggestionIndex) {
-          item.classList.add('bg-zinc-100', 'text-flame-deep');
+          item.classList.add('bg-(--well)', 'text-ink');
         } else {
-          item.classList.remove('bg-zinc-100', 'text-flame-deep');
+          item.classList.remove('bg-(--well)', 'text-ink');
         }
       });
     };
@@ -799,20 +750,20 @@ const alphabet = Object.keys(groupedArtists).sort();
               const isActive = activeStyles.has(style);
               const btn = document.createElement('button');
               btn.type = 'button';
-              btn.className = 'flex items-center gap-3 w-full px-5 py-3 text-left hover:bg-zinc-50 transition-colors text-zinc-700 text-[14px] cursor-pointer border-b border-zinc-100 last:border-0 suggestion-btn font-sans';
+              btn.className = 'suggestion-btn flex items-center gap-2.5 w-full px-3 py-2.5 rounded-xl text-left text-sm text-stone-700 cursor-pointer transition-colors';
               
               const regex = new RegExp(`(${searchQuery})`, 'gi');
-              const highlightedStyleText = style.replace(regex, '<span class="font-bold text-zinc-900">$1</span>');
+              const highlightedStyleText = style.replace(regex, '<span class="font-semibold text-ink">$1</span>');
               
               if (isActive) {
                 btn.innerHTML = `
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-400"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                  <span>Remove filter: <span class="text-zinc-500 font-normal">${highlightedStyleText}</span></span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-stone-400 shrink-0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <span>Remove filter: <span class="text-stone-500">${highlightedStyleText}</span></span>
                 `;
               } else {
                 btn.innerHTML = `
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-[#F06B4C]"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-                  <span>Filter by style: <span class="text-zinc-500 font-normal">${highlightedStyleText}</span></span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-flame shrink-0"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+                  <span>Filter by style: <span class="text-stone-500">${highlightedStyleText}</span></span>
                 `;
               }
               

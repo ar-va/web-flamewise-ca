@@ -5,8 +5,8 @@ import { countries } from '../data/countries';
 
 <div class="max-w-4xl mx-auto px-4 py-8 bg-transparent">
   <div class="text-center mb-10">
-    <h2 class="font-montserrat text-3xl font-bold uppercase mb-2 tracking-wider">TELL US YOUR IDEA</h2>
-    <p class="text-sm text-zinc-600 max-w-lg mx-auto">
+    <h2 class="font-display text-[44px] md:text-[56px] font-normal leading-none text-ink mb-4">Tell us your idea</h2>
+    <p class="text-base text-stone-600 max-w-lg mx-auto leading-relaxed text-pretty">
       Fill out the form below to book a free consultation or tell us your idea.<br />
       We’ll contact you as soon as possible with all relevant information!
     </p>
@@ -17,12 +17,12 @@ import { countries } from '../data/countries';
     <!-- Name Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Name <span class="text-[#F06B4C] font-normal">(Required)</span></label>
-        <input type="text" name="firstName" placeholder="First Name" required class="w-full bg-zinc-50 border border-zinc-200 rounded-[8px] px-4 py-3 text-zinc-800 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-colors" />
+        <label class="block text-sm font-bold text-stone-800 mb-1">Name <span class="text-flame-deep font-normal">(Required)</span></label>
+        <input type="text" name="firstName" placeholder="First Name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
       <div>
-        <label class="block text-sm font-bold text-zinc-800 mb-1 opacity-0 hidden sm:block">Last Name</label>
-        <input type="text" name="lastName" placeholder="Last Name" required class="w-full bg-zinc-50 border border-zinc-200 rounded-[8px] px-4 py-3 text-zinc-800 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-colors" />
+        <label class="block text-sm font-bold text-stone-800 mb-1 opacity-0 hidden sm:block">Last Name</label>
+        <input type="text" name="lastName" placeholder="Last Name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
@@ -30,38 +30,38 @@ import { countries } from '../data/countries';
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <!-- Email Field -->
       <div>
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Email <span class="text-[#F06B4C] font-normal">(Required)</span></label>
+        <label class="block text-sm font-bold text-stone-800 mb-1">Email <span class="text-flame-deep font-normal">(Required)</span></label>
         <input type="email" name="email" id="email-input" placeholder="e.g. tattoo@flamewise.ca" required 
                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
-               class="w-full bg-zinc-50 border border-zinc-200 rounded-[8px] px-4 py-3 text-zinc-800 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-colors" />
-        <p class="text-xs text-zinc-500 mt-1">For communication. Check your spam folder regularly.</p>
+               class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <p class="text-[13px] text-stone-500 mt-1">For communication. Check your spam folder regularly.</p>
       </div>
 
       <!-- Phone Field with Clickable Emoji Flag Modal Selector -->
       <div>
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Phone <span class="text-[#F06B4C] font-normal">(Required)</span></label>
+        <label class="block text-sm font-bold text-stone-800 mb-1">Phone <span class="text-flame-deep font-normal">(Required)</span></label>
         <div class="flex gap-2">
           
           <!-- Code Input Wrapper with Clickable Flag -->
-          <div class="relative flex items-center bg-zinc-50 border border-zinc-200 rounded-[8px] px-3 w-32 focus-within:border-[#F06B4C] transition-colors shrink-0">
+          <div class="relative flex items-center bg-stone-50 border border-stone-200 rounded-xl px-3 w-32 focus-within:border-flame transition-colors shrink-0">
             <button type="button" id="flag-btn" class="text-lg mr-2 select-none cursor-pointer" title="Click to select country">🇨🇦</button>
             <input type="text" name="countryCode" id="country-code-input" value="+1" maxlength="6" required
-                   class="w-full bg-transparent text-zinc-800 text-[15px] font-medium focus:outline-none" />
+                   class="w-full bg-transparent text-stone-800 text-[15px] font-medium focus:outline-none" />
           </div>
 
           <!-- Formatted xxx-xxx-xxxx Phone Input -->
           <input type="tel" name="phone" id="phone-input" placeholder="647-424-2321" maxlength="12" required 
-                 class="w-full bg-zinc-50 border border-zinc-200 rounded-[8px] px-4 py-3 text-zinc-800 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-colors" />
+                 class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
         </div>
-        <p class="text-xs text-zinc-500 mt-1">Format: xxx-xxx-xxxx</p>
+        <p class="text-[13px] text-stone-500 mt-1">Format: xxx-xxx-xxxx</p>
       </div>
     </div>
 
     <!-- Style & Colour Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Tattoo Style <span class="text-[#F06B4C] font-normal">(Required)</span></label>
-        <select name="style" required class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-700 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-all appearance-none cursor-pointer">
+        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Style <span class="text-flame-deep font-normal">(Required)</span></label>
+        <select name="style" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Select project style</option>
           <option value="Realism">Realism</option>
           <option value="Microrealism">Microrealism</option>
@@ -79,20 +79,20 @@ import { countries } from '../data/countries';
           <option value="Script">Script</option>
           <option value="Other">Other</option>
         </select>
-        <div class="absolute right-4 top-[42px] pointer-events-none text-zinc-400">
+        <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
       <div class="relative">
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Tattoo Colour <span class="text-[#F06B4C] font-normal">(Required)</span></label>
-        <select name="colour" required class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-700 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-all appearance-none cursor-pointer">
+        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Colour <span class="text-flame-deep font-normal">(Required)</span></label>
+        <select name="colour" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Select project colour</option>
           <option value="Colour">Colour</option>
           <option value="Black and Grey">Black and Grey</option>
           <option value="Partial Colour">Partial Colour</option>
           <option value="Outline">Outline</option>
         </select>
-        <div class="absolute right-4 top-[42px] pointer-events-none text-zinc-400">
+        <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
@@ -101,8 +101,8 @@ import { countries } from '../data/countries';
     <!-- Size & Placement Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Tattoo Size <span class="text-[#F06B4C] font-normal">(Required)</span></label>
-        <select name="size" required class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-700 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-all appearance-none cursor-pointer">
+        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Size <span class="text-flame-deep font-normal">(Required)</span></label>
+        <select name="size" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Select project size</option>
           <option value="Very small (Up to 2 inches)">Very small (Up to 2 inches)</option>
           <option value="Credit Card (3 inches)">Credit Card (3 inches)</option>
@@ -112,21 +112,21 @@ import { countries } from '../data/countries';
           <option value="Big (More than 8 inches)">Big (More than 8 inches)</option>
           <option value="Don't know">Don't know</option>
         </select>
-        <div class="absolute right-4 top-[42px] pointer-events-none text-zinc-400">
+        <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
       <div>
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Tattoo Placement <span class="text-[#F06B4C] font-normal">(Required)</span></label>
-        <input type="text" name="placement" placeholder="i.e. forearm/thigh/etc." required class="w-full bg-zinc-50 border border-zinc-200 rounded-[8px] px-4 py-3 text-zinc-800 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-colors" />
+        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Placement <span class="text-flame-deep font-normal">(Required)</span></label>
+        <input type="text" name="placement" placeholder="i.e. forearm/thigh/etc." required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
     <!-- Tattoo Idea Textarea -->
     <div>
-      <label class="block text-sm font-bold text-zinc-800 mb-1">Tattoo Idea <span class="text-[#F06B4C] font-normal">(Required)</span></label>
-      <textarea name="idea" rows="4" maxlength="500" placeholder="We will be happy to hear more about your project idea :)" required class="w-full bg-zinc-50 border border-zinc-200 rounded-[8px] px-4 py-3 text-zinc-800 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-colors resize-y" id="idea-textarea"></textarea>
-      <div class="flex justify-between text-xs text-zinc-500 mt-1">
+      <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Idea <span class="text-flame-deep font-normal">(Required)</span></label>
+      <textarea name="idea" rows="4" maxlength="500" placeholder="We will be happy to hear more about your project idea :)" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors resize-y" id="idea-textarea"></textarea>
+      <div class="flex justify-between text-[13px] text-stone-500 mt-1">
         <span id="char-count">0 of 500 max characters</span>
       </div>
     </div>
@@ -134,8 +134,8 @@ import { countries } from '../data/countries';
     <!-- Timeframe & Code Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Tattoo Timeframe</label>
-        <select name="timeframe" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-700 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-all appearance-none cursor-pointer">
+        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Timeframe</label>
+        <select name="timeframe" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" selected>Select timeframe</option>
           <option value="Today (Walk-in)">Today (Walk-in)</option>
           <option value="Within a week">Within a week</option>
@@ -143,56 +143,52 @@ import { countries } from '../data/countries';
           <option value="Within a month">Within a month</option>
           <option value="In a few months">In a few months</option>
         </select>
-        <div class="absolute right-4 top-[42px] pointer-events-none text-zinc-400">
+        <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
-        <p class="text-xs text-zinc-500 mt-1">Select Today for a walk-in. How soon you want to proceed with your project?</p>
+        <p class="text-[13px] text-stone-500 mt-1">Select Today for a walk-in. How soon you want to proceed with your project?</p>
       </div>
       <div>
-        <label class="block text-sm font-bold text-zinc-800 mb-1">Code</label>
-        <input type="text" name="code" placeholder="Place for codes of some kind" class="w-full bg-zinc-50 border border-zinc-200 rounded-[8px] px-4 py-3 text-zinc-800 text-[16px] focus:outline-none focus:border-[#F06B4C] transition-colors" />
+        <label class="block text-sm font-bold text-stone-800 mb-1">Code</label>
+        <input type="text" name="code" placeholder="Place for codes of some kind" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
     <!-- File Upload Box -->
     <div>
-      <label class="block text-sm font-bold text-zinc-800 mb-1">Upload reference & placement pictures</label>
-      <div class="border-2 border-dashed border-zinc-300 rounded-[12px] p-8 text-center bg-zinc-50/50 hover:bg-zinc-50 transition-colors relative">
+      <label class="block text-sm font-bold text-stone-800 mb-1">Upload reference & placement pictures</label>
+      <div class="border-2 border-dashed border-stone-300 rounded-2xl p-8 text-center bg-stone-50/50 hover:bg-stone-50 transition-colors relative">
         <input type="file" name="files" id="file-input" multiple accept=".jpg,.jpeg,.png,.pdf,.webp" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
         <div class="flex flex-col items-center pointer-events-none">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F06B4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-          <p class="text-sm text-zinc-600 mb-3">Drop files here or</p>
-          <span class="bg-[#F06B4C] text-white text-sm font-medium px-5 py-2 rounded-[6px] shadow-sm">Select files</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2 text-flame" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          <p class="text-sm text-stone-600 mb-3">Drop files here or</p>
+          <span class="btn-primary btn-sm">Select files</span>
         </div>
       </div>
-      <div id="file-list" class="text-xs text-zinc-600 mt-2 space-y-1"></div>
-      <p class="text-xs text-zinc-500 mt-2">Accepted file types: jpg, png, pdf, webp, jpeg. Max. file size: 3 MB, Max. files: 5.</p>
+      <div id="file-list" class="text-[13px] text-stone-600 mt-2 space-y-1"></div>
+      <p class="text-[13px] text-stone-500 mt-2">Accepted file types: jpg, png, pdf, webp, jpeg. Max. file size: 3 MB, Max. files: 5.</p>
     </div>
 
     <!-- Checkboxes (Explicitly Required) -->
     <div class="space-y-3 pt-2">
       <label class="flex items-start gap-3 cursor-pointer">
-        <input type="checkbox" required class="mt-1 w-4 h-4 accent-[#F06B4C] rounded border-zinc-300" />
-        <span class="text-sm text-zinc-600">
-          By submitting any personal information to us, you acknowledge you have read and understand our <a href="/privacy" class="text-[#F06B4C] hover:underline">Privacy Policy and Terms & Conditions</a>. <span class="text-[#F06B4C]">(Required)</span>
+        <input type="checkbox" required class="mt-1 w-4 h-4 accent-flame rounded border-stone-300" />
+        <span class="text-sm text-stone-600">
+          By submitting any personal information to us, you acknowledge you have read and understand our <a href="/privacy" class="text-flame-deep hover:underline">Privacy Policy and Terms & Conditions</a>. <span class="text-flame-deep">(Required)</span>
         </span>
       </label>
 
       <label class="flex items-start gap-3 cursor-pointer">
-        <input type="checkbox" required class="mt-1 w-4 h-4 accent-[#F06B4C] rounded border-zinc-300" />
-        <span class="text-sm text-zinc-600">
-          I agree to receive email & SMS communications from Flame Wise Tattoo Collective. <span class="text-[#F06B4C]">(Required)</span>
+        <input type="checkbox" required class="mt-1 w-4 h-4 accent-flame rounded border-stone-300" />
+        <span class="text-sm text-stone-600">
+          I agree to receive email & SMS communications from Flame Wise Tattoo Collective. <span class="text-flame-deep">(Required)</span>
         </span>
       </label>
     </div>
 
     <!-- Submit Button -->
     <div class="pt-4">
-      <button type="submit" 
-              class="w-full text-white py-3.5 rounded-[50px] text-[18px] font-medium transition-transform hover:scale-[1.01] shadow-[0_5px_25px_-8px_rgba(240,107,76,0.68)] cursor-pointer"
-              style="background: linear-gradient(130deg, #F88168 0%, #F05638 100%);">
-        Submit
-      </button>
+      <button type="submit" class="btn-primary btn-lg w-full">Submit</button>
     </div>
 
   </form>
@@ -200,20 +196,20 @@ import { countries } from '../data/countries';
 
 <!-- Refined Light-Theme Searchable Country Selector Modal -->
 <div id="country-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-  <div class="bg-white text-zinc-800 rounded-2xl w-full max-w-md overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-zinc-100 flex flex-col max-h-[80vh]">
+  <div class="bg-white text-stone-800 rounded-2xl w-full max-w-md overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-stone-100 flex flex-col max-h-[80vh]">
     <!-- Modal Header -->
-    <div class="p-4 border-b border-zinc-100 flex items-center justify-between">
-      <h3 class="font-montserrat font-bold text-lg text-zinc-900">Select Country</h3>
-      <button type="button" id="modal-close-x" class="text-zinc-400 hover:text-[#F06B4C] p-1 cursor-pointer transition-colors">
+    <div class="p-4 border-b border-stone-100 flex items-center justify-between">
+      <h3 class="font-semibold text-lg text-ink">Select country</h3>
+      <button type="button" id="modal-close-x" class="text-stone-400 hover:text-flame-deep p-1 cursor-pointer transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     
     <!-- Search Bar Input -->
-    <div class="p-4 border-b border-zinc-100 bg-zinc-50/50">
+    <div class="p-4 border-b border-stone-100 bg-stone-50/50">
       <div class="relative">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3.5 top-3.5 text-zinc-400"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="country-search" placeholder="Search country or code..." class="w-full bg-white border border-zinc-200 rounded-xl pl-10 pr-4 py-2.5 text-zinc-800 text-sm focus:outline-none focus:border-[#F06B4C] transition-colors" />
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3.5 top-3.5 text-stone-400"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="country-search" placeholder="Search country or code..." class="w-full bg-white border border-stone-200 rounded-xl pl-10 pr-4 py-2.5 text-stone-800 text-sm focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
@@ -223,8 +219,8 @@ import { countries } from '../data/countries';
     </div>
 
     <!-- Modal Footer -->
-    <div class="p-3 border-t border-zinc-100 flex justify-end bg-zinc-50/50">
-      <button type="button" id="modal-close-btn" class="bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-sm font-medium px-5 py-2 rounded-xl transition-colors cursor-pointer">
+    <div class="p-3 border-t border-stone-100 flex justify-end bg-stone-50/50">
+      <button type="button" id="modal-close-btn" class="bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium px-5 py-2 rounded-xl transition-colors cursor-pointer">
         Close
       </button>
     </div>
@@ -259,7 +255,7 @@ import { countries } from '../data/countries';
 
     filtered.forEach(c => {
       const item = document.createElement('div');
-      item.className = 'flex items-center justify-between px-4 py-2.5 rounded-xl hover:bg-[#F06B4C]/5 hover:text-[#F06B4C] cursor-pointer transition-all text-zinc-800';
+      item.className = 'flex items-center justify-between px-4 py-2.5 rounded-xl hover:bg-flame/5 hover:text-flame-deep cursor-pointer transition-all text-stone-800';
       item.innerHTML = `
         <div class="flex items-center gap-3">
           <span class="text-xl">${c.flag}</span>

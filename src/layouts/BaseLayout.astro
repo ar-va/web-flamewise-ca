@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import Navbar from '../components/Navbar.astro';
+import { Font } from 'astro:assets';
+import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
   title: string;
@@ -11,29 +12,24 @@ const { title, description = "Leading Toronto Tattoo Shop - Flame Wise Tattoo Co
 ---
 
 <!doctype html>
-<html lang="en" class="motion-safe:scroll-smooth">
+<html lang="en" class="motion-safe:scroll-smooth" data-page-top>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/brand/flame-wise-mark.svg" />
     <meta name="generator" content={Astro.generator} />
-    
-    <!-- Google Fonts: Montserrat (small uppercase labels) and Source Sans 3 (text). Headings: Fifty Fifty, self-hosted (global.css). -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-    
+
+    <!-- Body font: Jost, served from the site (astro.config.mjs). Headings: Fifty Fifty (global.css). -->
+    <Font cssVariable="--font-jost" preload />
+
     <title>{title} | Flame Wise Tattoo Collective</title>
   </head>
-  <body class="bg-white text-zinc-900 antialiased min-h-screen flex flex-col">
-    <!-- The Global Navbar is injected here -->
-    <Navbar />
-    
+  <body class="bg-white text-ink antialiased min-h-screen flex flex-col">
+    <SiteHeader />
+
     <main class="flex-grow relative z-10">
-      <slot /> 
+      <slot />
     </main>
-    
-    <!-- We will inject the Footer component here later -->
   </body>
 </html>

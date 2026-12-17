@@ -3,20 +3,30 @@
 @theme {
   /* Headings (`font-display`). tailwind.config.mjs is Tailwind v3's format and v4 doesn't read it. */
   --font-display: "Fifty Fifty", serif;
-  --font-sans: "Source Sans 3", sans-serif;
-  --font-montserrat: "Montserrat", sans-serif;
-  /* The brand orange (#F06B4C) is 3:1 on white: too light for small text. This is the same hue at 4.9:1. */
-  --color-flame-deep: #C4482D;
+  /* Text, labels and controls: one family, Jost (user 2026-12-17), loaded by <Font> in BaseLayout. */
+  --font-sans: var(--font-jost);
+
+  /* Colours from the logo (2026-12-17): its orange #DF620C and its charcoal #292525.
+     The logo orange is 3.6:1 on white: the logo, icons, large text, fills and the glow only.
+     flame-deep (4.95:1) is for small text, links and white-on-orange buttons; flame-ink (6.6:1) for hover, and for
+     words on the pale orange tint (5.8:1). */
+  --color-flame: #DF620C;
+  --color-flame-deep: #B9510A;
+  --color-flame-ink: #9A4309;
+  --color-flame-tint: #FCEEE4;
+  --color-flame-tint-hover: #F9E2D2;
+  --color-ink: #292525;
 }
 
 @layer base {
   :focus-visible {
     outline: 2px solid var(--color-flame-deep);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
   ::selection {
-    background: rgb(240 107 76 / 0.22);
+    background: rgb(223 98 12 / 0.2);
   }
+  input, textarea { caret-color: var(--color-flame-deep); }
 }
 
 @font-face {
@@ -35,7 +45,146 @@
   font-display: swap;
 }
 
-/* Reusable Brand Hover Effect */
-.brand-hover-pill {
-  @apply transition-all duration-200 hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 hover:border-[#F06B4C]/30;
+/* ---------------------------------------------------------------------------------------------------------------
+   Controls, after music.ar-va.com (user 2026-12-17: "copy the button design decisions"), in the logo's colours.
+   - a grey "well" = something you can press or type in (Filters, the view switch, search, Awards); a little darker on hover;
+   - the pale orange tint = it is on (a picked style, the current view, an open panel);
+   - one solid button per view (.btn-primary): Get a quote, Submit.
+   Every control is a round-ended pill that states its height (--h), the room its words should look like they have
+   (--pad) and its icon size (--icon); its padding is computed so words and icons sit the same distance from the
+   round end on every pill. Retune a pill only through those three ([--h:2.5rem]), never with h-… / px-… utilities.
+   --------------------------------------------------------------------------------------------------------------- */
+:root {
+  --well: rgb(41 37 37 / 0.06);
+  --well-hover: rgb(41 37 37 / 0.1);
+  --on-bg: var(--color-flame-tint);
+  --on-bg-hover: var(--color-flame-tint-hover);
+  --on-text: var(--color-flame-ink);
+  /* The solid button: deep orange (user 2026-12-17). */
+  --primary: var(--color-flame-deep);
+  --primary-hover: var(--color-flame-ink);
+  /* Artist photos: rounded corners, echoing the pills (user 2026-12-17). */
+  --photo-radius: 1rem;
+  --grid-gap-x: 0.875rem;
+}
+
+@property --bw { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@layer components {
+  .ctl { --h: 2rem; --pad: 0.875rem; --icon: 1rem; }
+  @media (max-width: 639px) { .ctl { --pad: 0.75rem; } }
+  /* A pill that starts with an icon: the words at its other end get the icon's room, so both ends look the same. */
+  :is(.ctl, .btn-primary, .chip):has(> :is(svg, img):first-child) { --pad: calc((var(--h) - var(--icon)) / 2); }
+
+  .btn-primary {
+    --h: 2.5rem; --pad: 1.25rem; --icon: 1rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: var(--h); padding: 0 var(--text-edge);
+    border-radius: 9999px; font-size: 0.9375rem; line-height: 1.25rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    background: var(--primary); color: #fff; transition: background-color 0.15s, scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn-primary:active:not(:disabled) { scale: 0.97; }
+  @media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--primary-hover); } }
+  .btn-primary:disabled { opacity: 0.5; cursor: default; }
+  .btn-sm { --h: 2rem; --pad: 1rem; }
+  .btn-lg { --h: 3rem; --pad: 1.5rem; font-size: 1rem; }
+
+  /* Short labels as pills (Owner, Spotlight, Guest, New), on the same edges. */
+  .chip {
+    --h: 1.5rem; --pad: 0.625rem; --icon: 0.75rem;
+    display: inline-flex; align-items: center; gap: 0.3rem; height: var(--h); padding: 0 var(--text-edge);
+    border-radius: 9999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  }
+}
+/* The words' room: --pad plus what the round end takes from them, r(1 − π/4) with r = h / 2. */
+:is(.ctl, .btn-primary, .chip, .pill-text) {
+  --edge-bw: var(--bw); --text-edge: calc(var(--pad) + var(--h) / 2 * (1 - pi / 4) - var(--bw));
+}
+/* An icon at an end sits concentric with the round end. */
+:is(.ctl, .btn-primary, .chip) > :is(svg, img):first-child { margin-inline-start: calc((var(--h) - var(--icon)) / 2 - var(--edge-bw) - var(--text-edge)); }
+:is(.ctl, .btn-primary, .chip) > :is(svg, img):last-child:where(:not(:first-child)) { margin-inline-end: calc((var(--h) - var(--icon)) / 2 - var(--edge-bw) - var(--text-edge)); }
+:is(.ctl, .btn-primary, .chip) > svg { width: var(--icon); height: var(--icon); flex-shrink: 0; }
+/* In the components layer, so a utility can still tune one control (text-[15px], [--well:transparent]). */
+@layer components {
+  .ctl {
+    display: inline-flex; align-items: center; gap: 0.375rem; height: var(--h); padding: 0 var(--text-edge); border-radius: 9999px;
+    white-space: nowrap; font-size: 0.875rem; font-weight: 500; color: #44403c; background: var(--well); cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .ctl:active:not(:disabled) { scale: 0.97; }
+  @media (hover: hover) and (pointer: fine) { .ctl:hover { background: var(--well-hover); } }
+  .ctl[hidden], .ctl.hidden { display: none; }
+  .ctl[aria-expanded="true"], .ctl[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+  @media (hover: hover) and (pointer: fine) { .ctl[aria-expanded="true"]:hover, .ctl[aria-pressed="true"]:hover { background: var(--on-bg-hover); } }
+  .ctl:disabled, .ctl:disabled:hover { background: var(--well); color: #a8a29e; cursor: not-allowed; }
+}
+/* A pill showing only its icon is a circle. */
+:is(.ctl, .btn-primary, .chip).pill-icon { padding-inline: calc((var(--h) - var(--icon)) / 2 - var(--bw)); justify-content: center; }
+:is(.ctl, .btn-primary, .chip).pill-icon > :is(svg, img) { margin-inline: 0; }
+/* Touch screens: every pill catches taps in at least 44 × 44 px, while it looks as before. */
+@layer components { @media (pointer: coarse) { :is(.ctl, .btn-primary, .chip, .tap):is(button, a, label) { position: relative; } } }
+@media (pointer: coarse) {
+  :is(.ctl, .btn-primary, .chip, .tap):is(button, a, label)::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Frosted glass, after music.ar-va.com: for what floats over the page (the header once you scroll, the toolbar, menus).
+   The glass has a 1 px border that is almost clear, with its tint painted only inside it (padding-box), while the blur
+   covers the whole box, border included. So the rim shows a blurred, saturated copy of whatever is behind: over the
+   artists' photos it glows in their orange, and changes as the page scrolls. Four soft shadows rest it on the page.
+   .glass-under puts the glass on a layer behind the content, so a glass menu inside keeps its own blur.
+   --------------------------------------------------------------------------------------------------------------- */
+.glass-under { isolation: isolate; }
+.glass-under::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; }
+.glass, .glass-under::before, #site-header::before {
+  background-color: rgb(255 255 255 / 0.85);
+  background-clip: padding-box;
+  border: 1px solid rgb(41 37 37 / 0.08);
+  box-shadow:
+    0 0.5px 0.6px rgb(41 37 37 / 0.06), 0 1.8px 2.3px -0.5px rgb(41 37 37 / 0.07),
+    0 4.2px 5.3px -1.1px rgb(41 37 37 / 0.09), 0 9.7px 12.1px -1.6px rgb(41 37 37 / 0.1);
+  will-change: transform;
+  -webkit-backdrop-filter: blur(18px) saturate(2.8);
+  backdrop-filter: blur(18px) saturate(2.8);
+}
+.glass { --bw: 1px; }
+/* Mostly text (the styles panel, search suggestions): denser, so photos behind don't show through the words. */
+.glass-dense { background-color: rgb(255 255 255 / 0.94); }
+
+/* The site header (SiteHeader.astro) stays at the top. At the very top it is part of the page; once you scroll it frosts,
+   with no line under it: the tint stops 1.5 px above the bottom, and that strip is the rim (the blurred, saturated page
+   alone), so over the photos the edge takes their colour. Its script sets --header-h (its height) and data-page-top. */
+html { scroll-padding-top: calc(var(--header-h, 0px) + 1.5rem); }
+[data-site-header] { isolation: isolate; }
+[data-site-header]::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, transparent 1.5px, rgb(255 255 255 / 0.8) 1.5px);
+  -webkit-backdrop-filter: blur(18px) saturate(2.8);
+  backdrop-filter: blur(18px) saturate(2.8);
+}
+html[data-page-top] [data-site-header]::before { visibility: hidden; }
+/* What sticks under the header (the artists toolbar). Where its list ends it fades out before reaching the header
+   (--fade, set by the header's script); the fade goes on its parts, since opacity on the wrapper would cut the glass's
+   blur off from the page. */
+.stick-under-header { position: sticky; top: calc(var(--header-h, 0px) + 0.75rem); }
+.stick-under-header .list-toolbar::before, .stick-under-header .list-toolbar > *, .stick-under-header .toolbar-panel { opacity: var(--fade, 1); }
+
+/* Phones: once you scroll, the header becomes one pill of the toolbar's glass, 12 px from the top and as wide as the
+   toolbar under it. The change follows the scroll over the first 72 px, both ways. */
+@media (max-width: 639px) {
+  html { scroll-padding-top: calc(var(--header-h, 0px) + 2.75rem); }
+  [data-site-header]::before { display: none; }
+  #site-header::before { content: ''; position: absolute; z-index: -1; inset: -0.5rem 0.5rem; border-radius: 32px; }
+  [data-site-header] { transform: translateY(0.75rem); }
+  html[data-page-top] [data-site-header] { transform: none; }
+  html[data-page-top] #site-header::before { opacity: 0; }
+  .stick-under-header { top: calc(var(--header-h, 0px) + 1.75rem); }
+}
+@keyframes header-pill { from { inset: -0.375rem 0; border-radius: 0; opacity: 0; } }
+@keyframes header-drop { from { transform: none; } }
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    html:not([data-short]) #site-header::before { animation: header-pill linear both; animation-timeline: scroll(root); animation-range: 0 72px; }
+    html:not([data-short]) [data-site-header] { animation: header-drop linear both; animation-timeline: scroll(root); animation-range: 0 72px; }
+  }
 }

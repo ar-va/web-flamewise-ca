@@ -1,0 +1,150 @@
+---
+// The site header, after music.ar-va.com's (user 2026-12-17): logo left, menu centred on the page, Get a quote right.
+// It stays at the top: part of the page at the very top, frosted glass once you scroll (global.css), and on phones a
+// glass pill. Below laptop width the menu moves into a panel opened by the menu button.
+const path = Astro.url.pathname;
+const at = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+
+const before = [
+  { href: '/', label: 'Home' },
+  { href: '/contact', label: 'Contact us' },
+  { href: '/artists', label: 'Meet our artists' },
+  { href: '/portfolio', label: 'Portfolio' },
+];
+const about = { href: '/about', label: 'About us' };
+const aboutLinks = [
+  { href: '/#reviews', label: 'Reviews' },
+  { href: '/about#studio-space', label: 'Studio space' },
+  { href: '/about#awards', label: 'Awards' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/careers', label: 'Careers' },
+];
+const after = [
+  { href: '/faq', label: 'FAQ' },
+  { href: '/shop', label: 'Shop' },
+];
+const link = 'text-stone-600 hover:text-ink transition-colors aria-[current=page]:text-flame-deep';
+const contact = [
+  { href: 'tel:647-424-2321', label: '647-424-2321', icon: 'phone' },
+  { href: 'mailto:tattoo@flamewise.ca', label: 'tattoo@flamewise.ca', icon: 'mail' },
+  { href: 'https://instagram.com/flamewiseink', label: '@flamewiseink', icon: 'instagram' },
+];
+---
+
+<!-- Contact line above the header (user 2026-12-17), from tablet width up: it scrolls away with the page. On phones the
+     same details are at the bottom of the menu. -->
+<div class="hidden md:block">
+  <div class="max-w-[2000px] mx-auto px-4 sm:px-6 h-9 flex items-center justify-center gap-7 text-[13px] text-stone-600">
+    {contact.map((c) => (
+      <a href={c.href} class="inline-flex items-center gap-2 hover:text-ink transition-colors" target={c.icon === 'instagram' ? '_blank' : undefined} rel={c.icon === 'instagram' ? 'noopener' : undefined}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-flame">
+          {c.icon === 'phone' && <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>}
+          {c.icon === 'mail' && <><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>}
+          {c.icon === 'instagram' && <><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></>}
+        </svg>
+        {c.label}
+      </a>
+    ))}
+  </div>
+</div>
+
+<div data-site-header class="sticky top-0 z-50 w-full py-2">
+  <div id="site-header" class="relative max-w-[2000px] mx-auto px-4 sm:px-6 w-full grid items-center gap-3 grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+    <a href="/" class="justify-self-start h-12 flex items-center shrink-0" aria-label="Flame Wise Tattoo Collective, home">
+      <!-- The mark alone, without the wordmark (user 2026-12-17). -->
+      <img src="/brand/flame-wise-mark.svg" alt="" width="612" height="750" class="h-11 lg:h-12 w-auto" />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:flex items-center gap-6 xl:gap-8 text-[15px] font-medium whitespace-nowrap">
+      {before.map((l) => <a href={l.href} class={link} aria-current={at(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <!-- About opens on hover and on keyboard focus. -->
+      <div class="relative group">
+        <a href={about.href} class={`${link} inline-flex items-center gap-1 py-2`} aria-current={at(about.href) ? 'page' : undefined}>
+          {about.label}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="opacity-60 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 z-50">
+          <div class="glass glass-dense rounded-2xl p-1.5 w-52 flex flex-col">
+            {aboutLinks.map((l) => <a href={l.href} class="px-3 py-2 rounded-xl text-stone-700 hover:text-ink hover:bg-(--well) transition-colors">{l.label}</a>)}
+          </div>
+        </div>
+      </div>
+      {after.map((l) => <a href={l.href} class={link} aria-current={at(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+
+    <div class="justify-self-end flex items-center gap-2">
+      <a href="/quote" class="btn-primary">Get a quote</a>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" class="ctl pill-icon lg:hidden [--h:2.5rem] [--icon:1.25rem]">
+        <svg data-icon="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="8" y2="8"/><line x1="4" x2="20" y1="16" y2="16"/></svg>
+        <svg data-icon="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="hidden"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Below laptop width: every link, the About pages and the contact details, in a glass panel under the header. -->
+  <nav id="site-menu" aria-label="Menu" class="lg:hidden hidden absolute left-3 right-3 sm:left-auto sm:right-6 sm:w-80 top-full mt-2 glass glass-dense rounded-3xl p-2 max-h-[calc(100dvh-6rem)] overflow-y-auto text-[16px]">
+    <div class="flex flex-col">
+      {before.map((l) => <a href={l.href} class={`${link} px-3 py-2.5 rounded-xl hover:bg-(--well)`} aria-current={at(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <a href={about.href} class={`${link} px-3 py-2.5 rounded-xl hover:bg-(--well)`} aria-current={at(about.href) ? 'page' : undefined}>{about.label}</a>
+      <div class="flex flex-col ml-3 pl-3 mb-1 border-l border-stone-200 text-[15px]">
+        {aboutLinks.map((l) => <a href={l.href} class="px-3 py-2 rounded-xl text-stone-600 hover:text-ink hover:bg-(--well) transition-colors">{l.label}</a>)}
+      </div>
+      {after.map((l) => <a href={l.href} class={`${link} px-3 py-2.5 rounded-xl hover:bg-(--well)`} aria-current={at(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <hr class="my-2 mx-3 border-stone-200" />
+      {contact.map((c) => (
+        <a href={c.href} class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[15px] text-stone-600 hover:text-ink hover:bg-(--well) transition-colors" target={c.icon === 'instagram' ? '_blank' : undefined} rel={c.icon === 'instagram' ? 'noopener' : undefined}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-flame shrink-0">
+            {c.icon === 'phone' && <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>}
+            {c.icon === 'mail' && <><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>}
+            {c.icon === 'instagram' && <><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></>}
+          </svg>
+          {c.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</div>
+
+<script>
+  // --header-h tells the toolbar where to stick and anchor jumps where to stop; data-page-top drops the frost at the top.
+  const bar = document.querySelector<HTMLElement>('[data-site-header]');
+  if (bar) {
+    const root = document.documentElement;
+    new ResizeObserver(() => root.style.setProperty('--header-h', `${bar.offsetHeight}px`)).observe(bar);
+    const atTop = () => root.toggleAttribute('data-page-top', scrollY < 1);
+    // Where the artists end, the toolbar lets go and scrolls up: it fades out before it reaches the header.
+    const toolbars = document.querySelectorAll<HTMLElement>('.stick-under-header');
+    const fade = () => toolbars.forEach((el) => {
+      const left = parseFloat(getComputedStyle(el).top) - el.getBoundingClientRect().top;
+      const opacity = left > 0.5 ? Math.max(0, 1 - left / 24) : 1;
+      if (opacity === 1) el.style.removeProperty('--fade'); else el.style.setProperty('--fade', String(opacity));
+      el.style.pointerEvents = opacity === 0 ? 'none' : '';
+    });
+    // A page that scrolls less than the phone header's change from bar to pill (72 px) switches it at once.
+    const short = () => root.toggleAttribute('data-short', root.scrollHeight - innerHeight < 72);
+    const update = () => { atTop(); fade(); short(); };
+    update();
+    addEventListener('scroll', () => { atTop(); fade(); }, { passive: true });
+    addEventListener('resize', update);
+    new ResizeObserver(update).observe(document.body);
+  }
+
+  // The menu below laptop width: the button opens and closes it; Escape or a click outside closes it.
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('site-menu');
+  if (toggle && menu) {
+    const setMenu = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('[data-icon="open"]')?.classList.toggle('hidden', open);
+      toggle.querySelector('[data-icon="close"]')?.classList.toggle('hidden', !open);
+    };
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target as Node) && !toggle.contains(e.target as Node)) setMenu(false);
+    });
+  }
+</script>

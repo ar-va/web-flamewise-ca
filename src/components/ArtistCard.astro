@@ -16,36 +16,37 @@ const instagram = data.instagram.replace('@', '');
 ---
 
 <div class="artist-card flex flex-col transition-opacity duration-150 h-full group relative" data-styles={data.styles.join(',')} data-name={data.name.toLowerCase()} data-ig={data.instagram.toLowerCase()} data-order={data.order || 0} data-spotlight={isSpotlight ? 'true' : 'false'}>
-  <div class="absolute top-3 right-3 flex flex-col items-end gap-2 z-20 pointer-events-none font-montserrat">
-    {isOwner && <div class="bg-flame-deep text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">Owner</div>}
-    {status === 'Guest' && <div class="bg-zinc-600 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">Guest</div>}
-    {isSpotlight && <div class="bg-zinc-900 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Spotlight</div>}
-    {isNew && <div class="bg-white/95 text-zinc-900 text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">New</div>}
+  <!-- Chips over the photo: opaque, so the orange backdrops don't swallow them. -->
+  <div class="absolute top-2.5 right-2.5 flex flex-col items-end gap-1.5 z-20 pointer-events-none">
+    {isOwner && <span class="chip bg-flame-deep text-white">Owner</span>}
+    {status === 'Guest' && <span class="chip bg-white text-ink">Guest</span>}
+    {isSpotlight && <span class="chip bg-ink text-white"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Spotlight</span>}
+    {isNew && <span class="chip bg-white text-ink">New</span>}
   </div>
 
-  <div class="w-full mb-3 overflow-hidden bg-zinc-100 rounded-none">
+  <div class="w-full mb-3 overflow-hidden bg-stone-100 rounded-(--photo-radius)">
     {photo ? (
-      <img src={photo} alt={data.name} loading="lazy" decoding="async" class="w-full aspect-[4/5] object-cover object-top motion-safe:group-hover:scale-105 transition-transform duration-700 ease-out" />
+      <img src={photo} alt={data.name} loading="lazy" decoding="async" class="w-full aspect-[4/5] object-cover object-top motion-safe:group-hover:scale-[1.04] transition-transform duration-700 ease-out" />
     ) : (
-      <div role="img" aria-label={data.name} class="w-full aspect-[4/5] flex items-center justify-center font-display text-[88px] leading-none text-zinc-300 select-none">
+      <div role="img" aria-label={data.name} class="w-full aspect-[4/5] flex items-center justify-center font-display text-[88px] leading-none text-stone-300 select-none">
         {data.name.trim().charAt(0)}
       </div>
     )}
   </div>
 
-  <div class="px-1 flex-grow flex flex-col justify-between text-left font-sans">
+  <div class="px-1 flex-grow flex flex-col justify-between text-left">
     <div>
-      <h3 class="font-bold text-zinc-900 text-[15px] md:text-[16px] mb-0.5 tracking-tight truncate">{data.name}</h3>
-      <p class="card-styles text-[13px] text-zinc-500 font-normal mb-2.5 leading-relaxed capitalize line-clamp-2">
+      <h3 class="font-semibold text-ink text-[15px] md:text-base leading-snug mb-0.5 truncate">{data.name}</h3>
+      <p class="card-styles text-[13px] text-stone-500 mb-2.5 leading-relaxed line-clamp-2">
         {displayStyles.map((style, i) => (
-          <Fragment><button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>{(i < displayStyles.length - 1 || extraCount > 0) && <span class="mx-1 text-zinc-300 pointer-events-none" aria-hidden="true">•</span>}</Fragment>
+          <Fragment><button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>{(i < displayStyles.length - 1 || extraCount > 0) && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}</Fragment>
         ))}
         {extraCount > 0 && (
           <span class="style-expander">
-            <button type="button" class="expand-btn text-flame-deep hover:underline cursor-pointer transition-colors" aria-label={`+${extraCount} more styles by ${data.name}`}>+{extraCount} more</button>
+            <button type="button" class="expand-btn text-flame-deep font-medium hover:underline underline-offset-2 cursor-pointer" aria-label={`+${extraCount} more styles by ${data.name}`}>+{extraCount} more</button>
             <span class="hidden-styles hidden">
               {hiddenStyles.map((style, i) => (
-                <Fragment><button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>{i < hiddenStyles.length - 1 && <span class="mx-1 text-zinc-300 pointer-events-none" aria-hidden="true">•</span>}</Fragment>
+                <Fragment><button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>{i < hiddenStyles.length - 1 && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}</Fragment>
               ))}
             </span>
           </span>
@@ -53,8 +54,8 @@ const instagram = data.instagram.replace('@', '');
       </p>
     </div>
     <div class="mt-auto">
-      <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[12px] text-zinc-500 hover:text-flame-deep transition-colors font-medium tracking-wide">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[13px] text-stone-500 hover:text-flame-deep transition-colors">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
         <span class="sr-only">Instagram: </span>{data.instagram}
       </a>
     </div>
