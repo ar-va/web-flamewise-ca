@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import ArtistCard from '../components/ArtistCard.astro';
 import { getCollection } from 'astro:content';
 
 const allArtists = await getCollection('artists');
@@ -8,7 +9,8 @@ const allArtists = await getCollection('artists');
 // Sort alphabetically by name initially
 const sortedArtists = allArtists.sort((a, b) => a.data.name.localeCompare(b.data.name));
 
-const currentDateMs = new Date('2026-07-29').getTime();
+// "New" and spotlightEnd are measured from the day the site is built (every push to main rebuilds it).
+const currentDateMs = Date.now();
 const ninetyDaysAgoMs = currentDateMs - (90 * 24 * 60 * 60 * 1000);
 
 const processedArtists = sortedArtists.map(artist => {
@@ -87,9 +89,9 @@ const alphabet = Object.keys(groupedArtists).sort();
           About Flame Wise
         </h1>
         <nav aria-label="Breadcrumb">
-          <ol class="flex items-center space-x-2 text-[11px] font-montserrat tracking-[0.2em] uppercase text-zinc-400 font-bold">
+          <ol class="flex items-center space-x-2 text-[11px] font-montserrat tracking-[0.2em] uppercase text-zinc-500 font-bold">
             <li><a href="/" class="hover:text-zinc-900 transition-colors">Home</a></li>
-            <li class="text-zinc-300">/</li>
+            <li class="text-zinc-300" aria-hidden="true">/</li>
             <li class="text-zinc-900" aria-current="page">About</li>
           </ol>
         </nav>
@@ -107,13 +109,13 @@ const alphabet = Object.keys(groupedArtists).sort();
           Our vision is to become a leading tattoo studio in Canada, challenging traditional perceptions by offering a safe, clean, and professional environment. Our focus is entirely on you—making sure you have a great experience from planning your tattoo to taking care of it afterward.
         </p>
         <p class="text-[13px] text-zinc-500 pt-2 leading-relaxed">
-          Our tattoo artists are <a href="https://www.flamewise.ca/blog/bloodborne-pathogens-certification-why-your-artist-needs-it/" target="_blank" rel="noopener" class="text-[#F06B4C] hover:underline font-bold">bloodborne pathogen trained</a> for your safety. Plus, some staff are <a href="https://www.flamewise.ca/blog/first-aid-cpr-aed-certificate-ensuring-safe-and-professional-tattoo-services/" target="_blank" rel="noopener" class="text-[#F06B4C] hover:underline font-bold">First Aid certified</a> to ensure everyone’s well-being.
+          Our tattoo artists are <a href="https://www.flamewise.ca/blog/bloodborne-pathogens-certification-why-your-artist-needs-it/" target="_blank" rel="noopener" class="text-flame-deep hover:underline font-bold">bloodborne pathogen trained</a> for your safety. Plus, some staff are <a href="https://www.flamewise.ca/blog/first-aid-cpr-aed-certificate-ensuring-safe-and-professional-tattoo-services/" target="_blank" rel="noopener" class="text-flame-deep hover:underline font-bold">First Aid certified</a> to ensure everyone’s well-being.
         </p>
 
         <div class="pt-4">
-          <a href="#awards" class="inline-flex items-center gap-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 px-6 py-3 rounded-none text-[11px] font-montserrat font-bold tracking-[0.2em] uppercase transition-colors group">
+          <a href="/about#awards" class="inline-flex items-center gap-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 px-6 py-3 rounded-none text-[11px] font-montserrat font-bold tracking-[0.2em] uppercase transition-colors group">
             <span>Awards</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform motion-safe:group-hover:translate-x-1"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </div>
@@ -123,11 +125,11 @@ const alphabet = Object.keys(groupedArtists).sort();
     <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 w-full relative z-40 mb-10 lg:mb-6">
       
       <div class="w-full lg:w-1/2 xl:w-[500px] relative" id="filter-controls">
-        <div class="flex flex-col md:flex-row items-stretch md:items-center bg-white border border-zinc-200 rounded-full shadow-[0_2px_15px_rgba(0,0,0,0.02)] p-1 relative">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center bg-white border border-zinc-200 rounded-[26px] md:rounded-full shadow-[0_2px_15px_rgba(0,0,0,0.02)] p-1 relative has-[#artist-search:focus-visible]:outline-2 has-[#artist-search:focus-visible]:outline-offset-3 has-[#artist-search:focus-visible]:outline-flame-deep">
           
           <div class="relative flex-grow flex items-center min-w-0" id="search-container">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 text-zinc-400 z-10"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="artist-search" autocomplete="off" placeholder="Search" class="w-full bg-transparent pl-11 pr-4 py-2 text-zinc-800 text-[15px] font-sans focus:outline-none placeholder:text-zinc-400 relative z-10" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute left-4 text-zinc-500 z-10"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="artist-search" autocomplete="off" aria-label="Search artists or styles" placeholder="Search artists or styles" class="w-full bg-transparent pl-11 pr-4 py-2 text-zinc-800 text-[15px] font-sans focus:outline-none placeholder:text-zinc-500 relative z-10 [&::-webkit-search-cancel-button]:hidden" />
             
             <div id="search-suggestions" class="absolute top-[120%] left-0 w-full md:w-[80%] bg-white border border-zinc-200 shadow-[0_15px_40px_rgba(0,0,0,0.08)] z-50 hidden flex-col overflow-hidden opacity-0 transition-opacity duration-200 rounded-none font-sans"></div>
           </div>
@@ -136,26 +138,26 @@ const alphabet = Object.keys(groupedArtists).sort();
           <div class="block md:hidden h-[1px] w-full bg-zinc-100 my-1"></div>
           
           <div class="flex items-center justify-between md:justify-end gap-1.5 w-full md:w-auto relative shrink-0">
-            <button id="filter-toggle-btn" class="flex-grow md:flex-grow-0 flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 rounded-full px-5 py-2 text-zinc-800 text-[11px] font-montserrat font-bold tracking-[0.1em] uppercase transition-all duration-200 cursor-pointer select-none">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <button type="button" id="filter-toggle-btn" aria-expanded="false" aria-controls="filter-dropdown" class="flex-grow md:flex-grow-0 flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 rounded-full px-5 py-2 text-zinc-800 text-[11px] font-montserrat font-bold tracking-[0.1em] uppercase transition-all duration-200 cursor-pointer select-none">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-zinc-500"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
               Filters
-              <span id="filter-badge" class="hidden bg-[#F06B4C] text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full tracking-normal">0</span>
+              <span id="filter-badge" class="hidden bg-flame-deep text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full tracking-normal">0</span>
             </button>
             
-            <button id="reset-filters" class="hidden bg-zinc-900 text-white hover:bg-zinc-800 px-5 py-2 rounded-full text-[11px] font-montserrat font-bold tracking-[0.1em] uppercase transition-all shadow-sm shrink-0 cursor-pointer flex items-center gap-1.5">
+            <button type="button" id="reset-filters" class="hidden bg-zinc-900 text-white hover:bg-zinc-800 px-5 py-2 rounded-full text-[11px] font-montserrat font-bold tracking-[0.1em] uppercase transition-all shadow-sm shrink-0 cursor-pointer flex items-center gap-1.5">
               Clear All
             </button>
 
-            <div id="filter-dropdown" class="absolute top-[120%] right-0 w-[calc(100vw-2rem)] md:w-[480px] bg-white border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.12)] z-50 p-6 hidden opacity-0 transition-all duration-200 origin-top-right scale-95 pointer-events-none rounded-none font-sans">
+            <div id="filter-dropdown" role="group" aria-labelledby="filter-dropdown-title" class="absolute top-[120%] right-0 w-[calc(100vw-2rem)] md:w-[480px] bg-white border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.12)] z-50 p-6 hidden opacity-0 transition-all duration-200 origin-top-right scale-95 pointer-events-none rounded-none font-sans">
               <div class="flex items-center justify-between mb-5 pb-3 border-b border-zinc-100">
-                <h3 class="font-montserrat font-bold text-zinc-900 text-[12px] uppercase tracking-[0.15em]">Select Styles</h3>
-                <button type="button" id="close-dropdown-btn" class="text-zinc-400 hover:text-[#F06B4C] transition-colors cursor-pointer p-1">
+                <h3 id="filter-dropdown-title" class="font-montserrat font-bold text-zinc-900 text-[12px] uppercase tracking-[0.15em]">Select Styles</h3>
+                <button type="button" id="close-dropdown-btn" aria-label="Close styles" class="text-zinc-500 hover:text-flame-deep transition-colors cursor-pointer p-1">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
               <div class="flex flex-wrap gap-2.5 max-h-[280px] overflow-y-auto pr-1" id="filter-container">
                 {uniqueStyles.map((style) => (
-                  <button class="filter-chip bg-zinc-50 text-zinc-700 border-zinc-200 hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 hover:border-[#F06B4C]/30 px-4 py-2 rounded-full text-[13px] font-medium transition-all border cursor-pointer select-none" data-style={style}>
+                  <button type="button" aria-pressed="false" class="filter-chip bg-zinc-50 text-zinc-700 border-zinc-200 not-aria-pressed:hover:text-flame-deep not-aria-pressed:hover:bg-[#F06B4C]/5 not-aria-pressed:hover:border-[#F06B4C]/30 aria-pressed:bg-flame-deep aria-pressed:text-white aria-pressed:border-flame-deep px-4 py-2 rounded-full text-[13px] font-medium transition-all border cursor-pointer select-none" data-style={style}>
                     {style} <span class="opacity-50 ml-1 font-normal">({styleCounts[style]})</span>
                   </button>
                 ))}
@@ -165,15 +167,15 @@ const alphabet = Object.keys(groupedArtists).sort();
         </div>
 
         <div id="active-filters-container" class="mt-4 px-3 hidden flex flex-col md:flex-row md:items-center gap-3 transition-opacity lg:absolute lg:top-full lg:left-0 w-full font-sans">
-          <span class="font-montserrat text-zinc-400 font-bold text-[10px] uppercase tracking-widest">Active:</span>
+          <span class="font-montserrat text-zinc-500 font-bold text-[10px] uppercase tracking-widest">Active:</span>
           <div id="active-filters-list" class="flex flex-wrap items-center gap-2"></div>
         </div>
       </div>
 
       <div class="flex justify-end items-center gap-3 text-[11px] font-montserrat tracking-[0.15em] font-bold uppercase shrink-0 pb-3 lg:pb-0">
-        <button type="button" id="btn-list-view" class="text-zinc-400 hover:text-zinc-900 transition-colors cursor-pointer">List View</button>
-        <span class="text-zinc-300">/</span>
-        <button type="button" id="btn-grid-view" class="text-zinc-900 transition-colors cursor-pointer">Grid View</button>
+        <button type="button" id="btn-list-view" aria-pressed="false" class="text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer">List View</button>
+        <span class="text-zinc-300" aria-hidden="true">/</span>
+        <button type="button" id="btn-grid-view" aria-pressed="true" class="text-zinc-900 transition-colors cursor-pointer">Grid View</button>
       </div>
     </div>
   </section>
@@ -207,54 +209,7 @@ const alphabet = Object.keys(groupedArtists).sort();
             <h2 class="font-display text-[36px] md:text-[42px] font-normal mb-8 text-zinc-900 px-2 tracking-tight capitalize" id="featured-title">{featuredTitle}</h2>
             
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-1 gap-y-12" id="new-artists-grid">
-              {featuredArtists.map((artist) => {
-                const { data, isNew, isSpotlight, status, isOwner } = artist;
-                const displayStyles = data.styles.slice(0, 2);
-                const hiddenStyles = data.styles.slice(2);
-                const extraCount = hiddenStyles.length;
-
-                return (
-                  <div class="artist-card flex flex-col transition-opacity duration-150 h-full group relative" data-styles={data.styles.join(',')} data-name={data.name.toLowerCase()} data-ig={data.instagram.toLowerCase()} data-order={data.order || 0} data-spotlight={isSpotlight ? 'true' : 'false'}>
-                    <div class="absolute top-3 right-3 flex flex-col items-end gap-2 z-20 pointer-events-none font-montserrat">
-                      {isOwner && <div class="bg-[#F06B4C] text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">Owner</div>}
-                      {status === 'Guest' && <div class="bg-zinc-600 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">Guest</div>}
-                      {isSpotlight && <div class="bg-zinc-900 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Spotlight</div>}
-                      {isNew && <div class="bg-white/95 text-zinc-900 text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">New</div>}
-                    </div>
-
-                    <div class="w-full mb-3 overflow-hidden bg-zinc-100 rounded-none">
-                      <img src={data.image || '/artists/placeholder.jpg'} alt={data.name} class="w-full aspect-[4/5] object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out" />
-                    </div>
-                    
-                    <div class="px-1 flex-grow flex flex-col justify-between text-left font-sans">
-                      <div>
-                        <h2 class="font-bold text-zinc-900 text-[15px] md:text-[16px] mb-0.5 tracking-tight truncate">{data.name}</h2>
-                        <p class="text-[13px] text-zinc-500 font-normal mb-2.5 leading-relaxed capitalize line-clamp-2">
-                          {displayStyles.map((style, i) => (
-                            <Fragment><button type="button" class="style-clickable hover:text-[#F06B4C] transition-colors cursor-pointer" data-style={style}>{style}</button>{(i < displayStyles.length - 1 || extraCount > 0) && <span class="mx-1 text-zinc-300 pointer-events-none">•</span>}</Fragment>
-                          ))}
-                          {extraCount > 0 && (
-                            <span class="style-expander">
-                              <button type="button" class="expand-btn text-[#F06B4C] hover:underline cursor-pointer transition-colors">+{extraCount} more</button>
-                              <span class="hidden-styles hidden">
-                                {hiddenStyles.map((style, i) => (
-                                  <Fragment><button type="button" class="style-clickable hover:text-[#F06B4C] transition-colors cursor-pointer" data-style={style}>{style}</button>{i < hiddenStyles.length - 1 && <span class="mx-1 text-zinc-300 pointer-events-none">•</span>}</Fragment>
-                                ))}
-                              </span>
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                      <div class="mt-auto">
-                        <a href={`https://instagram.com/${data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[12px] text-zinc-400 hover:text-[#F06B4C] transition-colors font-medium tracking-wide">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                          {data.instagram}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+              {featuredArtists.map((artist) => <ArtistCard artist={artist} />)}
             </div>
           </div>
         )}
@@ -263,54 +218,7 @@ const alphabet = Object.keys(groupedArtists).sort();
           <h2 id="main-section-title" class="font-display text-[32px] md:text-[40px] font-normal mb-8 text-zinc-900 px-2 tracking-tight capitalize">Resident Specialists</h2>
           
           <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-1 gap-y-12 relative z-10" id="main-artists-grid">
-            {residentArtists.map((artist) => {
-              const { data, isNew, isSpotlight, status, isOwner } = artist;
-              const displayStyles = data.styles.slice(0, 2);
-              const hiddenStyles = data.styles.slice(2);
-              const extraCount = hiddenStyles.length;
-
-              return (
-                <div class="artist-card flex flex-col transition-opacity duration-150 h-full group relative" data-styles={data.styles.join(',')} data-name={data.name.toLowerCase()} data-ig={data.instagram.toLowerCase()} data-order={data.order || 0} data-spotlight={isSpotlight ? 'true' : 'false'}>
-                  <div class="absolute top-3 right-3 flex flex-col items-end gap-2 z-20 pointer-events-none font-montserrat">
-                    {isOwner && <div class="bg-[#F06B4C] text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">Owner</div>}
-                    {status === 'Guest' && <div class="bg-zinc-600 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">Guest</div>}
-                    {isSpotlight && <div class="bg-zinc-900 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Spotlight</div>}
-                    {isNew && <div class="bg-white/95 text-zinc-900 text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">New</div>}
-                  </div>
-
-                  <div class="w-full mb-3 overflow-hidden bg-zinc-100 rounded-none">
-                    <img src={data.image || '/artists/placeholder.jpg'} alt={data.name} class="w-full aspect-[4/5] object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out" />
-                  </div>
-                  
-                  <div class="px-1 flex-grow flex flex-col justify-between text-left font-sans">
-                    <div>
-                      <h2 class="font-bold text-zinc-900 text-[15px] md:text-[16px] mb-0.5 tracking-tight truncate">{data.name}</h2>
-                      <p class="text-[13px] text-zinc-500 font-normal mb-2.5 leading-relaxed capitalize line-clamp-2">
-                        {displayStyles.map((style, i) => (
-                          <Fragment><button type="button" class="style-clickable hover:text-[#F06B4C] transition-colors cursor-pointer" data-style={style}>{style}</button>{(i < displayStyles.length - 1 || extraCount > 0) && <span class="mx-1 text-zinc-300 pointer-events-none">•</span>}</Fragment>
-                        ))}
-                        {extraCount > 0 && (
-                          <span class="style-expander">
-                            <button type="button" class="expand-btn text-[#F06B4C] hover:underline cursor-pointer transition-colors">+{extraCount} more</button>
-                            <span class="hidden-styles hidden">
-                              {hiddenStyles.map((style, i) => (
-                                <Fragment><button type="button" class="style-clickable hover:text-[#F06B4C] transition-colors cursor-pointer" data-style={style}>{style}</button>{i < hiddenStyles.length - 1 && <span class="mx-1 text-zinc-300 pointer-events-none">•</span>}</Fragment>
-                              ))}
-                            </span>
-                          </span>
-                        )}
-                      </p>
-                    </div>
-                    <div class="mt-auto">
-                      <a href={`https://instagram.com/${data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[12px] text-zinc-400 hover:text-[#F06B4C] transition-colors font-medium tracking-wide">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                        {data.instagram}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {residentArtists.map((artist) => <ArtistCard artist={artist} />)}
 
             <div id="limited-results-card" class="hidden flex flex-col bg-zinc-50 border border-zinc-200 shadow-none pb-6 transition-opacity duration-150 h-full items-center justify-center p-5 text-center min-h-[250px] opacity-0 rounded-none font-sans">
               <div class="w-12 h-12 bg-white border border-zinc-100 rounded-full flex items-center justify-center mb-4 shadow-sm text-zinc-400">
@@ -328,54 +236,7 @@ const alphabet = Object.keys(groupedArtists).sort();
           <div id="guest-artists-section" class="mb-24 transition-opacity duration-300 max-w-[2000px] mx-auto">
             <h2 id="guest-section-title" class="font-display text-[32px] md:text-[40px] font-normal mb-8 text-zinc-900 px-2 tracking-tight capitalize">Attending Specialists</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-1 gap-y-12 relative z-10" id="guest-artists-grid">
-              {guestArtists.map((artist) => {
-                const { data, isNew, isSpotlight, status, isOwner } = artist;
-                const displayStyles = data.styles.slice(0, 2);
-                const hiddenStyles = data.styles.slice(2);
-                const extraCount = hiddenStyles.length;
-
-                return (
-                  <div class="artist-card flex flex-col transition-opacity duration-150 h-full group relative" data-styles={data.styles.join(',')} data-name={data.name.toLowerCase()} data-ig={data.instagram.toLowerCase()} data-order={data.order || 0} data-spotlight={isSpotlight ? 'true' : 'false'}>
-                    <div class="absolute top-3 right-3 flex flex-col items-end gap-2 z-20 pointer-events-none font-montserrat">
-                      {isOwner && <div class="bg-[#F06B4C] text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">Owner</div>}
-                      {status === 'Guest' && <div class="bg-zinc-600 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">Guest</div>}
-                      {isSpotlight && <div class="bg-zinc-900 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Spotlight</div>}
-                      {isNew && <div class="bg-white/95 text-zinc-900 text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm tracking-[0.15em] uppercase inline-block">New</div>}
-                    </div>
-
-                    <div class="w-full mb-3 overflow-hidden bg-zinc-100 rounded-none">
-                      <img src={data.image || '/artists/placeholder.jpg'} alt={data.name} class="w-full aspect-[4/5] object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out" />
-                    </div>
-                    
-                    <div class="px-1 flex-grow flex flex-col justify-between text-left font-sans">
-                      <div>
-                        <h2 class="font-bold text-zinc-900 text-[15px] md:text-[16px] mb-0.5 tracking-tight truncate">{data.name}</h2>
-                        <p class="text-[13px] text-zinc-500 font-normal mb-2.5 leading-relaxed capitalize line-clamp-2">
-                          {displayStyles.map((style, i) => (
-                            <Fragment><button type="button" class="style-clickable hover:text-[#F06B4C] transition-colors cursor-pointer" data-style={style}>{style}</button>{(i < displayStyles.length - 1 || extraCount > 0) && <span class="mx-1 text-zinc-300 pointer-events-none">•</span>}</Fragment>
-                          ))}
-                          {extraCount > 0 && (
-                            <span class="style-expander">
-                              <button type="button" class="expand-btn text-[#F06B4C] hover:underline cursor-pointer transition-colors">+{extraCount} more</button>
-                              <span class="hidden-styles hidden">
-                                {hiddenStyles.map((style, i) => (
-                                  <Fragment><button type="button" class="style-clickable hover:text-[#F06B4C] transition-colors cursor-pointer" data-style={style}>{style}</button>{i < hiddenStyles.length - 1 && <span class="mx-1 text-zinc-300 pointer-events-none">•</span>}</Fragment>
-                                ))}
-                              </span>
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                      <div class="mt-auto">
-                        <a href={`https://instagram.com/${data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[12px] text-zinc-400 hover:text-[#F06B4C] transition-colors font-medium tracking-wide">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                          {data.instagram}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+              {guestArtists.map((artist) => <ArtistCard artist={artist} />)}
             </div>
           </div>
         )}
@@ -384,7 +245,7 @@ const alphabet = Object.keys(groupedArtists).sort();
       <!-- LIST VIEW -->
       <div id="list-view-container" class="hidden opacity-0 transition-opacity duration-300 w-full mb-20 px-4 md:px-8 max-w-[2000px] mx-auto font-sans">
         
-        <div class="flex flex-wrap justify-center gap-x-6 gap-y-4 mb-20 text-[13px] font-montserrat font-bold text-zinc-400 tracking-[0.2em] uppercase border-b border-zinc-200 pb-8" id="alphabet-bar">
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-4 mb-20 text-[13px] font-montserrat font-bold text-zinc-500 tracking-[0.2em] uppercase border-b border-zinc-200 pb-8" id="alphabet-bar">
           {alphabet.map(letter => (
             <a href={`#letter-${letter}`} class="hover:text-zinc-900 transition-colors letter-link" data-letter={letter}>{letter}</a>
           ))}
@@ -403,7 +264,7 @@ const alphabet = Object.keys(groupedArtists).sort();
                   <div class="list-artist-item flex flex-col gap-1 transition-opacity duration-150" data-styles={artist.data.styles.join(',')} data-name={artist.data.name.toLowerCase()} data-ig={artist.data.instagram.toLowerCase()}>
                     <h4 class="font-bold text-zinc-900 text-[16px] tracking-tight mb-0.5 flex items-center flex-wrap gap-2">
                       {artist.data.name}
-                      {artist.isOwner && <span class="bg-[#F06B4C] text-white px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase">Owner</span>}
+                      {artist.isOwner && <span class="bg-flame-deep text-white px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase">Owner</span>}
                       {artist.status === 'Guest' && <span class="bg-zinc-600 text-white px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase">Guest</span>}
                       {artist.isSpotlight && <span class="bg-zinc-900 text-white px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Spotlight</span>}
                       {artist.isNew && <span class="bg-zinc-100 border border-zinc-200 text-zinc-800 px-2 py-0.5 rounded-full text-[9px] font-montserrat font-bold tracking-[0.15em] uppercase">New</span>}
@@ -411,12 +272,12 @@ const alphabet = Object.keys(groupedArtists).sort();
                     <p class="text-[14px] text-zinc-500 font-normal leading-relaxed mt-0.5 capitalize">
                       {artist.data.styles.map((style, i) => (
                         <Fragment>
-                          <button type="button" class="style-clickable hover:text-[#F06B4C] transition-colors cursor-pointer" data-style={style}>{style}</button>
+                          <button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>
                           {i < artist.data.styles.length - 1 && <span class="mx-1 text-zinc-300 pointer-events-none">•</span>}
                         </Fragment>
                       ))}
                     </p>
-                    <a href={`https://instagram.com/${artist.data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="text-[12px] text-zinc-400 hover:text-[#F06B4C] transition-colors mt-2 inline-flex items-center gap-1.5 font-medium tracking-wide">
+                    <a href={`https://instagram.com/${artist.data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="text-[12px] text-zinc-500 hover:text-flame-deep transition-colors mt-2 inline-flex items-center gap-1.5 font-medium tracking-wide">
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                       {artist.data.instagram}
                     </a>
@@ -518,17 +379,19 @@ const alphabet = Object.keys(groupedArtists).sort();
       
       if (view === 'grid') {
         btnGridView?.classList.add('text-zinc-900');
-        btnGridView?.classList.remove('text-zinc-400');
-        btnListView?.classList.add('text-zinc-400');
+        btnGridView?.classList.remove('text-zinc-500');
+        btnListView?.classList.add('text-zinc-500');
         btnListView?.classList.remove('text-zinc-900');
         listContainer?.classList.add('opacity-0');
       } else {
         btnListView?.classList.add('text-zinc-900');
-        btnListView?.classList.remove('text-zinc-400');
-        btnGridView?.classList.add('text-zinc-400');
+        btnListView?.classList.remove('text-zinc-500');
+        btnGridView?.classList.add('text-zinc-500');
         btnGridView?.classList.remove('text-zinc-900');
         gridContainer?.classList.add('opacity-0');
       }
+      btnGridView?.setAttribute('aria-pressed', String(view === 'grid'));
+      btnListView?.setAttribute('aria-pressed', String(view === 'list'));
       
       updateGrid(); 
     };
@@ -539,7 +402,10 @@ const alphabet = Object.keys(groupedArtists).sort();
     // Global ESC Key Listener
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (dropdownOpen) toggleDropdown(false);
+        if (dropdownOpen) {
+          toggleDropdown(false);
+          toggleBtn?.focus();
+        }
         hideSearchSuggestions();
       }
     });
@@ -553,6 +419,10 @@ const alphabet = Object.keys(groupedArtists).sort();
         if (expander) {
           target.classList.add('hidden');
           expander.querySelector('.hidden-styles')?.classList.remove('hidden');
+          // The two-line clamp would cut the styles just revealed.
+          expander.closest('.card-styles')?.classList.remove('line-clamp-2');
+          // The button is gone: keep keyboard focus on the first style it revealed.
+          (expander.querySelector('.hidden-styles .style-clickable') as HTMLElement | null)?.focus();
         }
       }
 
@@ -571,17 +441,18 @@ const alphabet = Object.keys(groupedArtists).sort();
     // Filter Dropdown Logic
     const toggleDropdown = (state?: boolean) => {
       dropdownOpen = state !== undefined ? state : !dropdownOpen;
+      toggleBtn?.setAttribute('aria-expanded', String(dropdownOpen));
       if (dropdownOpen) {
         dropdown?.classList.remove('hidden');
         requestAnimationFrame(() => {
           dropdown?.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
           dropdown?.classList.add('opacity-100', 'scale-100');
-          toggleBtn?.classList.add('text-[#F06B4C]');
+          toggleBtn?.classList.add('text-flame-deep');
         });
       } else {
         dropdown?.classList.remove('opacity-100', 'scale-100');
         dropdown?.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-        toggleBtn?.classList.remove('text-[#F06B4C]');
+        toggleBtn?.classList.remove('text-flame-deep');
         setTimeout(() => dropdown?.classList.add('hidden'), 200);
       }
     };
@@ -644,7 +515,7 @@ const alphabet = Object.keys(groupedArtists).sort();
           activeStyles.forEach(style => {
             const pill = document.createElement('button');
             pill.type = 'button';
-            pill.className = 'group flex items-center bg-zinc-100 border border-zinc-200 hover:border-[#F06B4C] hover:bg-[#F06B4C]/10 px-3.5 py-1.5 rounded-full text-zinc-700 hover:text-[#F06B4C] text-[13px] font-medium transition-all duration-300 cursor-pointer overflow-hidden font-sans';
+            pill.className = 'group flex items-center bg-zinc-100 border border-zinc-200 hover:border-[#F06B4C] hover:bg-[#F06B4C]/10 px-3.5 py-1.5 rounded-full text-zinc-700 hover:text-flame-deep text-[13px] font-medium transition-all duration-300 cursor-pointer overflow-hidden font-sans';
             pill.innerHTML = `
               <span>${style}</span>
               <span class="max-w-0 opacity-0 group-hover:max-w-[20px] group-hover:opacity-100 group-hover:ml-1 transition-all duration-300 ease-in-out flex items-center shrink-0">
@@ -661,7 +532,7 @@ const alphabet = Object.keys(groupedArtists).sort();
           
           const clearAllTextBtn = document.createElement('button');
           clearAllTextBtn.type = 'button';
-          clearAllTextBtn.className = 'text-[#F06B4C] hover:text-[#D95A3D] hover:underline text-[13.5px] font-medium ml-2 transition-colors cursor-pointer font-sans';
+          clearAllTextBtn.className = 'text-flame-deep hover:underline text-[13.5px] font-medium ml-2 transition-colors cursor-pointer font-sans';
           clearAllTextBtn.textContent = 'Clear all';
           clearAllTextBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -677,13 +548,8 @@ const alphabet = Object.keys(groupedArtists).sort();
       // Sync Chips UI
       chips.forEach(chip => {
         const style = chip.getAttribute('data-style');
-        if (style && activeStyles.has(style)) {
-          chip.classList.add('bg-[#F06B4C]', 'text-white', 'border-[#F06B4C]');
-          chip.classList.remove('bg-zinc-50', 'text-zinc-600', 'border-zinc-200');
-        } else {
-          chip.classList.remove('bg-[#F06B4C]', 'text-white', 'border-[#F06B4C]');
-          chip.classList.add('bg-zinc-50', 'text-zinc-600', 'border-zinc-200');
-        }
+        // The chip's look follows aria-pressed (its classes in the markup).
+        chip.setAttribute('aria-pressed', String(!!style && activeStyles.has(style)));
       });
 
       // 1. FILTER GRID VIEW CARDS
@@ -889,9 +755,9 @@ const alphabet = Object.keys(groupedArtists).sort();
     const updateSuggestionFocus = (items: NodeListOf<HTMLButtonElement>) => {
       items.forEach((item, index) => {
         if (index === activeSuggestionIndex) {
-          item.classList.add('bg-zinc-100', 'text-[#F06B4C]');
+          item.classList.add('bg-zinc-100', 'text-flame-deep');
         } else {
-          item.classList.remove('bg-zinc-100', 'text-[#F06B4C]');
+          item.classList.remove('bg-zinc-100', 'text-flame-deep');
         }
       });
     };

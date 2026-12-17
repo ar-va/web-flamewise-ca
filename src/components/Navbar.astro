@@ -1,10 +1,31 @@
 ---
 // src/components/Navbar.astro
 const currentPath = Astro.url.pathname;
+
+// The same links feed the laptop bar and the menu on smaller screens.
+const before = [
+  { href: '/', label: 'Home', current: currentPath === '/' },
+  { href: '/contact', label: 'Contact us', current: currentPath === '/contact' },
+  { href: '/artists', label: 'Meet our artists', current: currentPath.includes('/artists') },
+  { href: '/portfolio', label: 'Portfolio', current: currentPath === '/portfolio' },
+];
+const about = { href: '/about', label: 'About us', current: currentPath.includes('/about') };
+const aboutLinks = [
+  { href: '/#reviews', label: 'Reviews' },
+  { href: '/about#studio-space', label: 'Studio Space' },
+  { href: '/about#awards', label: 'Awards' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/careers', label: 'Careers' },
+];
+const after = [
+  { href: '/faq', label: 'FAQ', current: currentPath === '/faq' },
+  { href: '/shop', label: 'Shop', current: currentPath === '/shop' },
+];
+const linkClass = (current: boolean) => `hover:text-[#ED8F75] transition-colors ${current ? 'text-[#F06B4C]' : ''}`;
 ---
 
 <header class="sticky top-0 w-full z-50 flex flex-col">
-  
+
   <!-- Top Bar: Contact Info (Disappears on scroll) -->
   <div id="top-bar" class="bg-white py-2 hidden md:block transition-all duration-150 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 flex justify-center items-center gap-8 text-[16px] text-zinc-600 font-normal">
@@ -12,12 +33,12 @@ const currentPath = Astro.url.pathname;
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#F05638]"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
         ig: @flamewiseink
       </a>
-      
+
       <a href="mailto:tattoo@flamewise.ca" class="flex items-center gap-2 hover:text-[#F05638] transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#F05638]"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         tattoo@flamewise.ca
       </a>
-      
+
       <a href="tel:647-578-7317" class="flex items-center gap-2 hover:text-[#F05638] transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#F05638]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         647-578-7317
@@ -26,58 +47,91 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <!-- Bottom Bar: Navigation (Sticky with frosted glass) -->
-  <div id="main-nav" class="bg-white/85 backdrop-blur-lg w-full transition-all duration-300 border-b border-transparent">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-      
+  <div id="main-nav" class="relative bg-white/85 backdrop-blur-lg w-full transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center gap-6">
+
       <!-- Left Side Placeholder for Logo -->
-      <div class="w-1/4">
+      <div class="lg:flex-1">
         <!-- Logo goes here -->
       </div>
-      
-      <!-- Center Navigation Links -->
-      <nav class="flex gap-8 items-center text-[16px] font-normal text-[#2A2A2A] capitalize justify-center w-2/4">
-        <a href="/" class={`hover:text-[#ED8F75] transition-colors ${currentPath === '/' ? 'text-[#F06B4C]' : ''}`}>Home</a>
-        
-        <a href="/contact" class={`hover:text-[#ED8F75] transition-colors ${currentPath === '/contact' ? 'text-[#F06B4C]' : ''}`}>Contact us</a>
-        
-        <a href="/artists" class={`hover:text-[#ED8F75] transition-colors ${currentPath.includes('/artists') ? 'text-[#F06B4C]' : ''}`}>Meet our artists</a>
-        
-        <a href="/portfolio" class={`hover:text-[#ED8F75] transition-colors ${currentPath === '/portfolio' ? 'text-[#F06B4C]' : ''}`}>Portfolio</a>
-        
-        <!-- About Us Dropdown Container -->
+
+      <!-- Center Navigation Links (laptop and up; smaller screens use the menu below) -->
+      <nav aria-label="Main" class="hidden lg:flex shrink-0 gap-6 xl:gap-8 items-center text-[16px] font-normal text-[#2A2A2A] capitalize justify-center whitespace-nowrap">
+        {before.map((link) => (
+          <a href={link.href} class={linkClass(link.current)} aria-current={link.current ? 'page' : undefined}>{link.label}</a>
+        ))}
+
+        <!-- About Us Dropdown Container (opens on hover, and on keyboard focus) -->
         <div class="relative group">
-          <a href="/about" class={`hover:text-[#ED8F75] transition-colors flex items-center py-2 ${currentPath.includes('/about') ? 'text-[#F06B4C]' : ''}`}>
-            About us 
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5 opacity-60 transition-transform duration-300 group-hover:rotate-180"><path d="m6 9 6 6 6-6"/></svg>
+          <a href={about.href} class={`${linkClass(about.current)} flex items-center py-2`} aria-current={about.current ? 'page' : undefined}>
+            {about.label}
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ml-1.5 opacity-60 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180"><path d="m6 9 6 6 6-6"/></svg>
           </a>
-          
+
           <!-- Dropdown Container (Solid white background prevents image bleed-through) -->
-          <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 transform origin-top translate-y-2 group-hover:translate-y-0">
+          <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50 transform origin-top translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
             <div class="bg-white border border-zinc-100 shadow-[0_12px_30px_rgba(0,0,0,0.12)] rounded-2xl p-2 w-52 flex flex-col">
-              <a href="/#reviews" class="px-4 py-2.5 rounded-xl text-[#2A2A2A] hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 transition-all">Reviews</a>
-              <a href="/about#studio-space" class="px-4 py-2.5 rounded-xl text-[#2A2A2A] hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 transition-all">Studio Space</a>
-              <a href="/about#awards" class="px-4 py-2.5 rounded-xl text-[#2A2A2A] hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 transition-all">Awards</a>
-              <a href="/blog" class="px-4 py-2.5 rounded-xl text-[#2A2A2A] hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 transition-all">Blog</a>
-              <a href="/careers" class="px-4 py-2.5 rounded-xl text-[#2A2A2A] hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 transition-all">Careers</a>
+              {aboutLinks.map((link) => (
+                <a href={link.href} class="px-4 py-2.5 rounded-xl text-[#2A2A2A] hover:text-[#F06B4C] hover:bg-[#F06B4C]/5 transition-all">{link.label}</a>
+              ))}
             </div>
           </div>
         </div>
-        
-        <a href="/faq" class={`hover:text-[#ED8F75] transition-colors ${currentPath === '/faq' ? 'text-[#F06B4C]' : ''}`}>FAQ</a>
-        
-        <a href="/shop" class={`hover:text-[#ED8F75] transition-colors ${currentPath === '/shop' ? 'text-[#F06B4C]' : ''}`}>Shop</a>
+
+        {after.map((link) => (
+          <a href={link.href} class={linkClass(link.current)} aria-current={link.current ? 'page' : undefined}>{link.label}</a>
+        ))}
       </nav>
 
-      <!-- Right Side: Get a Quote Button -->
-      <div class="flex justify-end w-1/4">
-        <a href="/quote" 
-           class="text-white px-6 py-2 rounded-[50px] text-[16px] font-medium transition-transform hover:scale-105 shadow-[0_5px_25px_-8px_rgba(240,107,76,0.68)]"
+      <!-- Right Side: Get a Quote Button, and the menu button below laptop width -->
+      <div class="flex justify-end items-center gap-2 lg:flex-1 shrink-0">
+        <a href="/quote"
+           class="text-white px-6 py-2 rounded-[50px] text-[16px] font-medium whitespace-nowrap transition-transform hover:scale-105 shadow-[0_5px_25px_-8px_rgba(240,107,76,0.68)]"
            style="background: linear-gradient(130deg, #F88168 0%, #F05638 100%);">
           Get a Quote
         </a>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" class="lg:hidden flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-[#2A2A2A] hover:bg-zinc-100 transition-colors cursor-pointer">
+          <span class="sr-only">Menu</span>
+          <svg data-icon="open" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+          <svg data-icon="close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="hidden"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+        </button>
       </div>
-      
+
     </div>
+
+    <!-- Menu below laptop width: every link, the About pages, and the contact details -->
+    <nav id="site-menu" aria-label="Main" class="lg:hidden hidden absolute left-0 right-0 top-full bg-white border-t border-zinc-200/60 shadow-[0_16px_30px_-12px_rgba(0,0,0,0.15)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
+      <div class="max-w-7xl mx-auto px-4 pt-2 pb-6 flex flex-col text-[17px] text-[#2A2A2A]">
+        {before.map((link) => (
+          <a href={link.href} class={`py-3 ${linkClass(link.current)}`} aria-current={link.current ? 'page' : undefined}>{link.label}</a>
+        ))}
+        <a href={about.href} class={`py-3 ${linkClass(about.current)}`} aria-current={about.current ? 'page' : undefined}>{about.label}</a>
+        <div class="flex flex-col pl-4 mb-1 border-l border-zinc-200 text-[15px] text-zinc-600">
+          {aboutLinks.map((link) => (
+            <a href={link.href} class="py-2 hover:text-[#F06B4C] transition-colors">{link.label}</a>
+          ))}
+        </div>
+        {after.map((link) => (
+          <a href={link.href} class={`py-3 ${linkClass(link.current)}`} aria-current={link.current ? 'page' : undefined}>{link.label}</a>
+        ))}
+
+        <!-- Contact details: only where the top bar is hidden (it shows from md up) -->
+        <div class="md:hidden mt-3 pt-4 border-t border-zinc-200/80 flex flex-col gap-1 text-[15px] text-zinc-600">
+          <a href="https://instagram.com/flamewiseink" target="_blank" class="flex items-center gap-2.5 py-2 hover:text-[#F05638] transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-[#F05638]"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            ig: @flamewiseink
+          </a>
+          <a href="mailto:tattoo@flamewise.ca" class="flex items-center gap-2.5 py-2 hover:text-[#F05638] transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-[#F05638]"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            tattoo@flamewise.ca
+          </a>
+          <a href="tel:647-578-7317" class="flex items-center gap-2.5 py-2 hover:text-[#F05638] transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-[#F05638]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            647-578-7317
+          </a>
+        </div>
+      </div>
+    </nav>
   </div>
 </header>
 
@@ -85,7 +139,7 @@ const currentPath = Astro.url.pathname;
   document.addEventListener('DOMContentLoaded', () => {
     const topBar = document.getElementById('top-bar');
     const mainNav = document.getElementById('main-nav');
-    
+
     if (topBar && mainNav) {
       window.addEventListener('scroll', () => {
         if (window.scrollY > 40) {
@@ -98,6 +152,25 @@ const currentPath = Astro.url.pathname;
           topBar.classList.add('py-2', 'opacity-100');
           mainNav.classList.remove('border-zinc-200/50', 'shadow-[0_4px_20px_rgba(0,0,0,0.02)]');
           mainNav.classList.add('border-transparent');
+        }
+      });
+    }
+
+    // The menu below laptop width: the button opens and closes it, Escape closes it.
+    const menuToggle = document.getElementById('menu-toggle');
+    const siteMenu = document.getElementById('site-menu');
+    if (menuToggle && siteMenu) {
+      const setMenu = (open: boolean) => {
+        siteMenu.classList.toggle('hidden', !open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.querySelector('[data-icon="open"]')?.classList.toggle('hidden', open);
+        menuToggle.querySelector('[data-icon="close"]')?.classList.toggle('hidden', !open);
+      };
+      menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menuToggle.focus();
         }
       });
     }

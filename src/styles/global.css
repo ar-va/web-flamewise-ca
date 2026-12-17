@@ -1,9 +1,23 @@
 @import "tailwindcss";
 
 @theme {
+  /* Headings (`font-display`). tailwind.config.mjs is Tailwind v3's format and v4 doesn't read it. */
+  --font-display: "Fifty Fifty", serif;
   --font-sans: "Source Sans 3", sans-serif;
   --font-montserrat: "Montserrat", sans-serif;
   --font-roboto: "Roboto", sans-serif;
+  /* The brand orange (#F06B4C) is 3:1 on white: too light for small text. This is the same hue at 4.9:1. */
+  --color-flame-deep: #C4482D;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-flame-deep);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: rgb(240 107 76 / 0.22);
+  }
 }
 
 @font-face {
