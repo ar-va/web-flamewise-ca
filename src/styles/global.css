@@ -5,7 +5,6 @@
   --font-display: "Fifty Fifty", serif;
   --font-sans: "Source Sans 3", sans-serif;
   --font-montserrat: "Montserrat", sans-serif;
-  --font-roboto: "Roboto", sans-serif;
   /* The brand orange (#F06B4C) is 3:1 on white: too light for small text. This is the same hue at 4.9:1. */
   --color-flame-deep: #C4482D;
 }

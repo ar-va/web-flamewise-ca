@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-17T21:36:59.007Z",
+        "reason": "Flame Wise brand face: the small uppercase labels on this site and the live WordPress site use it; changing it is a rebrand, not polish"
+      }
+    ]
+  }
+}
