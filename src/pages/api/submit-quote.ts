@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   try {
     // Send email via Resend to tattoo@flamewiseink.ca
     await resend.emails.send({
-      from: 'Flame Wise Ink Form <onboarding@resend.dev>', // Update this to your verified domain email later if desired
+      from: 'Flame Wise Quote Form <quotes@notify.flamewise.ca>', // notify.flamewise.ca: verified on the Resend account
       to: 'tattoo@flamewiseink.ca',
       subject: `New Tattoo Inquiry from ${firstName} ${lastName} (${style})`,
       html: `
