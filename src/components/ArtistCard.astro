@@ -18,7 +18,7 @@ const instagram = data.instagram.replace('@', '');
 <div class="artist-card flex flex-col transition-opacity duration-150 h-full group relative" data-styles={data.styles.join(',')} data-name={data.name.toLowerCase()} data-ig={data.instagram.toLowerCase()} data-order={data.order || 0} data-spotlight={isSpotlight ? 'true' : 'false'}>
   <!-- Chips over the photo: opaque, so the orange backdrops don't swallow them. -->
   <div class="absolute top-2.5 right-2.5 flex flex-col items-end gap-1.5 z-20 pointer-events-none">
-    {isOwner && <span class="chip bg-flame-deep text-white">Owner</span>}
+    {isOwner && <span class="chip bg-white text-ink">Owner</span>}
     {status === 'Guest' && <span class="chip bg-white text-ink">Guest</span>}
     {isSpotlight && <span class="chip bg-ink text-white"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Spotlight</span>}
     {isNew && <span class="chip bg-white text-ink">New</span>}

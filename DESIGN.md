@@ -285,9 +285,8 @@ Calm pills, one loud one per view.
   icons sit the same distance from the round end. Touch screens get 44px tap areas.
 
 ### Chips
-Short labels as small pills (24px on cards, 20px in the list view): Owner in Flame Deep with white words on cards and in
-Flame Tint with Flame Ink words in the list, Spotlight in Ink with white words and a star, Guest and New in white on cards
-and in the well in the list.
+Short labels as small pills (24px on cards, 20px in the list view): Spotlight in Ink with white words and a star; Owner, Guest and New in
+white on cards and in the well in the list. Labels can't be pressed, so they carry no accent (user 2026-12-17).
 
 ### Artist cards
 A portrait photo with 16px corners on a light stone backdrop, a chip in its corner, then the name (Title), the styles in
