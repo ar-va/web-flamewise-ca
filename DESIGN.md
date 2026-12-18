@@ -248,7 +248,7 @@ gap and 2 columns on phones up to 8 on wide screens. The hero splits from 1024px
 points on the right, both ending at about the same height. Below 1024px it stacks, with the numbers in one row of four
 on tablets.
 Breakpoints are Tailwind's (640, 768, 1024, 1280px). The header shows the full menu from 1024px; below that the menu
-opens in a panel. The contact line above the header shows from 768px; on phones the same details close the menu.
+opens in a panel. Phone, email and Instagram are under Contact us; on phones they close the menu.
 
 ## Elevation & Depth
 
@@ -303,8 +303,9 @@ The header follows music.ar-va.com: the flame mark alone on the left, the menu c
 the current page, user 2026-12-17), Get a quote on the right. At the top of the page it is part of the page; once
 scrolled it frosts, with a 1.5px glowing rim along its bottom. On phones it becomes a glass pill 12px from the top.
 About us opens a glass dropdown; below 1024px the whole menu opens in a glass panel, which grows from its button and
-shrinks back into it (ar-va.com's `grow.ts`; at once from the keyboard or with reduced motion). The phone and email
-above it stay orange: they are a way to book.
+shrinks back into it (ar-va.com's `grow.ts`; at once from the keyboard or with reduced motion). Contact us opens a glass
+menu like About us, with the phone, email and Instagram, their icons in orange because calling or writing is a way to
+book (user 2026-12-17: they had been a second bar above the header).
 
 ### Studio facts
 Under the About title (after the intro on phones), four pills in the well with a Stone line icon and Ink Soft words:
