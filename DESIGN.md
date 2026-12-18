@@ -160,7 +160,10 @@ short, so it runs a size larger than a typical sans: nothing below 12px, and hin
 ## Layout
 
 Pages run full width to 2000px with a 16px gutter on phones and 24px from 640px up. The artists' grid uses a 14px column
-gap and 2 columns on phones up to 8 on wide screens. The hero splits 6/6 from 768px up: the title left, the text right.
+gap and 2 columns on phones up to 8 on wide screens. The hero splits from 1024px up: the title and the studio's numbers
+(a 2 × 2 grid of Display numerals over Ink Faint labels, each under a hairline) on the left, the text and its safety
+points on the right, both ending at about the same height. Below 1024px it stacks, with the numbers in one row of four
+on tablets.
 Breakpoints are Tailwind's (640, 768, 1024, 1280px). The header shows the full menu from 1024px; below that the menu
 opens in a panel. The contact line above the header shows from 768px; on phones the same details close the menu.
 
