@@ -7,9 +7,6 @@ interface Props {
 }
 
 const { data, isNew, isSpotlight, status, isOwner } = Astro.props.artist;
-const displayStyles = data.styles.slice(0, 2);
-const hiddenStyles = data.styles.slice(2);
-const extraCount = hiddenStyles.length;
 // A photo path that names a folder ("/artists/") or nothing at all shows the artist's initial instead of a broken image.
 const photo = data.image && !data.image.endsWith('/') ? data.image : null;
 const instagram = data.instagram.replace('@', '');
@@ -24,7 +21,7 @@ const instagram = data.instagram.replace('@', '');
     {isNew && <span class="chip glass glass-dark text-white">New</span>}
   </div>
 
-  <div class="w-full mb-3 overflow-hidden bg-stone-100 rounded-(--photo-radius)">
+  <div class="relative w-full mb-3 overflow-hidden bg-stone-100 rounded-(--photo-radius)">
     {photo ? (
       <img src={photo} alt={data.name} loading="lazy" decoding="async" class="w-full aspect-[4/5] object-cover object-top motion-safe:group-hover:scale-[1.04] transition-transform duration-700 ease-out" />
     ) : (
@@ -32,32 +29,68 @@ const instagram = data.instagram.replace('@', '');
         {data.name.trim().charAt(0)}
       </div>
     )}
+    <!-- The Instagram handle on the photo (user 2026-12-17), in the labels' dark glass so any photo keeps it readable. -->
+    <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" class="chip glass glass-dark text-white absolute left-2 bottom-2 z-20 max-w-[calc(100%-1rem)] font-medium hover:bg-ink/95 transition-colors">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      <span class="sr-only">Instagram: </span><span class="truncate min-w-0">{data.instagram}</span>
+    </a>
   </div>
 
-  <div class="px-1 flex-grow flex flex-col justify-between text-left">
-    <div>
-      <h3 class="font-semibold text-ink text-[15px] md:text-base leading-snug mb-0.5 truncate">{data.name}</h3>
-      <p class="card-styles text-[13px] text-stone-500 mb-2.5 leading-relaxed line-clamp-2">
-        {displayStyles.map((style, i) => (
-          <Fragment><button type="button" class="style-clickable text-left hover:text-ficus transition-colors cursor-pointer" data-style={style}>{style}</button>{(i < displayStyles.length - 1 || extraCount > 0) && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}</Fragment>
-        ))}
-        {extraCount > 0 && (
-          <span class="style-expander">
-            <button type="button" class="expand-btn text-ficus font-medium hover:underline underline-offset-2 cursor-pointer" aria-label={`+${extraCount} more styles by ${data.name}`}>+{extraCount} more</button>
-            <span class="hidden-styles hidden">
-              {hiddenStyles.map((style, i) => (
-                <Fragment><button type="button" class="style-clickable text-left hover:text-ficus transition-colors cursor-pointer" data-style={style}>{style}</button>{i < hiddenStyles.length - 1 && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}</Fragment>
-              ))}
-            </span>
-          </span>
-        )}
-      </p>
-    </div>
-    <div class="mt-auto">
-      <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full items-center gap-1.5 text-[13px] text-stone-500 hover:text-ficus transition-colors">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-        <span class="sr-only">Instagram: </span><span class="truncate">{data.instagram}</span>
-      </a>
-    </div>
+  <div class="px-1 text-left">
+    <h3 class="font-semibold text-ink text-[15px] md:text-base leading-snug mb-0.5 truncate">{data.name}</h3>
+    <!-- One line (user 2026-12-17): the script shows as many styles as fit, then "+N more", which shows them all. -->
+    <p class="card-styles flex items-baseline whitespace-nowrap overflow-hidden text-[13px] text-stone-500 leading-relaxed">
+      {data.styles.map((style, i) => (
+        <span class={`style-item flex items-baseline shrink-0 ${i === 0 ? 'min-w-0' : ''}`}>
+          {i > 0 && <span class="mx-1 text-stone-300" aria-hidden="true">·</span>}
+          <button type="button" class="style-clickable truncate text-left hover:text-ficus transition-colors cursor-pointer" data-style={style}>{style}</button>
+        </span>
+      ))}
+      <span class="more-item flex items-baseline shrink-0" hidden>
+        <span class="mx-1 text-stone-300" aria-hidden="true">·</span>
+        <button type="button" class="expand-btn text-ficus font-medium hover:underline underline-offset-2 cursor-pointer"></button>
+      </span>
+    </p>
   </div>
 </div>
+
+<script>
+  // Fit each card's styles on one line: hide them from the end until the rest and "+N more" fit; if even the first
+  // style and "+N" don't, the style ends in an ellipsis. Refit whenever the line changes size (view switch, filters, resize, fonts).
+  const fit = (line: HTMLElement) => {
+    if (!line.clientWidth || 'expanded' in line.dataset) return;
+    const items = [...line.querySelectorAll<HTMLElement>('.style-item')];
+    const more = line.querySelector<HTMLElement>('.more-item')!;
+    const btn = more.querySelector('button')!;
+    items.forEach((el) => (el.hidden = false));
+    items[0].classList.add('shrink-0');
+    more.hidden = true;
+    let shown = items.length;
+    while (shown > 1 && line.scrollWidth > line.clientWidth) {
+      items[--shown].hidden = true;
+      more.hidden = false;
+      btn.textContent = `+${items.length - shown} more`;
+      btn.setAttribute('aria-label', `${items.length - shown} more styles by ${line.previousElementSibling?.textContent}`);
+    }
+    // Too tight for the first style and "+N more" (phones): "+N" alone, before the style loses letters.
+    if (!more.hidden && line.scrollWidth > line.clientWidth) btn.textContent = `+${items.length - shown}`;
+    items[0].classList.toggle('shrink-0', line.scrollWidth <= line.clientWidth);
+  };
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target as HTMLElement)));
+  document.querySelectorAll<HTMLElement>('.card-styles').forEach((line) => ro.observe(line));
+  document.fonts.ready.then(() => document.querySelectorAll<HTMLElement>('.card-styles').forEach(fit));
+
+  // "+N more": every style, wrapping onto as many lines as it takes; focus stays on the first one it revealed.
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.expand-btn');
+    const line = btn?.closest<HTMLElement>('.card-styles');
+    if (!line) return;
+    line.dataset.expanded = '';
+    line.classList.replace('whitespace-nowrap', 'flex-wrap');
+    line.classList.remove('overflow-hidden');
+    const hidden = [...line.querySelectorAll<HTMLElement>('.style-item[hidden]')];
+    hidden.forEach((el) => (el.hidden = false));
+    line.querySelector<HTMLElement>('.more-item')!.hidden = true;
+    hidden[0]?.querySelector('button')?.focus();
+  });
+</script>

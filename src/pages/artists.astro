@@ -371,22 +371,10 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
       }
     });
 
-    // Expand Styles & Clickable Styles Logic
+    // Clickable styles ("+N more" lives in ArtistCard.astro)
     document.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;
       
-      if (target.classList.contains('expand-btn')) {
-        const expander = target.closest('.style-expander');
-        if (expander) {
-          target.classList.add('hidden');
-          expander.querySelector('.hidden-styles')?.classList.remove('hidden');
-          // The two-line clamp would cut the styles just revealed.
-          expander.closest('.card-styles')?.classList.remove('line-clamp-2');
-          // The button is gone: keep keyboard focus on the first style it revealed.
-          (expander.querySelector('.hidden-styles .style-clickable') as HTMLElement | null)?.focus();
-        }
-      }
-
       // A row of the styles chart ("Before you book"): show only that style's artists.
       const chartRow = target.closest<HTMLElement>('[data-chart-style]');
       if (chartRow?.dataset.chartStyle) {

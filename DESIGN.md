@@ -203,7 +203,7 @@ colours text that can't be pressed.
 - **Ink** (#292525): the logo charcoal. Headings, names, primary text.
 - **Ink Soft** (#44403C): words on grey controls.
 - **Ink Muted** (#57534E): long paragraphs.
-- **Ink Faint** (#78716C): meta text (breadcrumbs, artists' styles, Instagram handles, form hints).
+- **Ink Faint** (#78716C): meta text (breadcrumbs, artists' styles, form hints).
 - **Well** (rgb(41 37 37 / 0.06), hovered 0.1): the grey of a control you can press or type in.
 
 ### Named Rules
@@ -290,9 +290,11 @@ the toasts' dark glass with white words, over the photos and in the list alike (
 pressed, so they carry no accent.
 
 ### Artist cards
-A portrait photo with 16px corners on a light stone backdrop, a chip in its corner, then the name (Title), the styles in
-Ink Faint separated by dots with "+N more" in Ficus (a style turns Ficus on hover), and the Instagram handle. On hover the photo zooms 4% (not when
-motion is reduced).
+A portrait photo with 16px corners on a light stone backdrop, its labels top right, and the Instagram handle on the
+photo bottom left in the same dark glass (user 2026-12-17; it ends in an ellipsis when long). Under it the name (Title)
+and the styles on one line in Ink Faint, separated by dots (user 2026-12-17): as many as fit, then "+N more" in Ficus,
+shortened to "+N" where even that doesn't fit beside the first style; it opens every style. A style turns Ficus on
+hover. On hover the photo zooms 4% (not when motion is reduced).
 
 ### Inputs
 Pale stone fields (#FAFAF9) with a stone border and 12px corners, 16px text so phones don't zoom, the border turns Flame
