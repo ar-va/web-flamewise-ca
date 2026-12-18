@@ -165,7 +165,7 @@ loud.
 
 The site exists to turn a visitor into a client, so its colours rank what you can do (user 2026-12-17). The logo's orange
 is the booking step: Get a quote, Submit, calling or emailing the studio. A ficus-leaf green is every less urgent action:
-reading on, following a link, filtering by style, the current page, a picked filter. What can't be pressed is ink on
+reading on, following a link, filtering by style, a picked filter. What can't be pressed is ink on
 white, headings included. The artists' photos, most on a warm orange backdrop, bring the rest of the colour. Controls float over the page on frosted glass, after music.ar-va.com, and the
 glass's rim picks up the colour of whatever scrolls under it.
 
@@ -194,8 +194,7 @@ colours text that can't be pressed.
 
 ### Secondary
 - **Ficus** (#39553F, oklch 0.42 0.05 150): a deep ficus-leaf green (user 2026-12-17, picked over an olive #6B6A49 that
-  sat too close to the orange for colour-blind visitors). The outline button, links in text, "+N more", the current page
-  in the menu, the filter count (white on Ficus), hovered styles and handles. 8.25:1 on white.
+  sat too close to the orange for colour-blind visitors). The outline button, links in text, "+N more", the filter count (white on Ficus), hovered styles and handles. 8.25:1 on white.
 - **Ficus Tint** (#DEF1E1), hovered **#CEE8D2**: the background of a control that is on or open (a picked style, the
   grid or list view, an open menu), with Ficus words (7:1 and 6.3:1).
 
@@ -300,12 +299,12 @@ hints 13px in Ink Faint. The file drop area is a dashed 16px-corner box with a s
 form's only solid one.
 
 ### Navigation
-The header follows music.ar-va.com: the flame mark alone on the left, the menu centred (Ink Muted, Ink on hover, Ficus
-for the current page), Get a quote on the right. At the top of the page it is part of the page; once scrolled it
-frosts, with a 1.5px glowing rim along its bottom. On phones it becomes a glass pill 12px from the top. About us opens a
-glass dropdown; below 1024px the whole menu opens in a glass panel, which grows from its button and shrinks back into it
-(ar-va.com's `grow.ts`; at once from the keyboard or with reduced motion). The phone and email above it stay orange: they
-are a way to book.
+The header follows music.ar-va.com: the flame mark alone on the left, the menu centred (Ink Faint; Ink on hover and for
+the current page, user 2026-12-17), Get a quote on the right. At the top of the page it is part of the page; once
+scrolled it frosts, with a 1.5px glowing rim along its bottom. On phones it becomes a glass pill 12px from the top.
+About us opens a glass dropdown; below 1024px the whole menu opens in a glass panel, which grows from its button and
+shrinks back into it (ar-va.com's `grow.ts`; at once from the keyboard or with reduced motion). The phone and email
+above it stay orange: they are a way to book.
 
 ### Studio facts
 Under the About title (after the intro on phones), four pills in the well with a Stone line icon and Ink Soft words:

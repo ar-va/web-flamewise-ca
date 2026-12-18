@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T04:22:05+00:00",
+  "generatedAt": "2026-12-18T04:25:01+00:00",
   "title": "Design System: Flame Wise Tattoo Collective",
   "extensions": {
     "colorMeta": {
@@ -399,7 +399,7 @@
   ],
   "narrative": {
     "northStar": "The Clean Gallery",
-    "overview": "The site is a bright, quiet gallery of the artists and their work: white space, tall editorial headings, photos with soft\ncorners, and controls that stay out of the way until they are needed. The brief (user, 2026-12-17) is modern, expensive,\nclean and premium. That comes from restraint: one display face, one text face, two accents with one job each, and the\nsame rounded shape on every control. The studio's promise of safety and cleanliness is a visual one too, so nothing looks cluttered, cheap or\nloud.\n\nThe site exists to turn a visitor into a client, so its colours rank what you can do (user 2026-12-17). The logo's orange\nis the booking step: Get a quote, Submit, calling or emailing the studio. A ficus-leaf green is every less urgent action:\nreading on, following a link, filtering by style, the current page, a picked filter. What can't be pressed is ink on\nwhite, headings included. The artists' photos, most on a warm orange backdrop, bring the rest of the colour. Controls float over the page on frosted glass, after music.ar-va.com, and the\nglass's rim picks up the colour of whatever scrolls under it.\n\nThe old look (2026-12-17) is the anti-reference: a coral gradient button with a glow next to square grey buttons,\nMontserrat capitals, and several unrelated oranges.",
+    "overview": "The site is a bright, quiet gallery of the artists and their work: white space, tall editorial headings, photos with soft\ncorners, and controls that stay out of the way until they are needed. The brief (user, 2026-12-17) is modern, expensive,\nclean and premium. That comes from restraint: one display face, one text face, two accents with one job each, and the\nsame rounded shape on every control. The studio's promise of safety and cleanliness is a visual one too, so nothing looks cluttered, cheap or\nloud.\n\nThe site exists to turn a visitor into a client, so its colours rank what you can do (user 2026-12-17). The logo's orange\nis the booking step: Get a quote, Submit, calling or emailing the studio. A ficus-leaf green is every less urgent action:\nreading on, following a link, filtering by style, a picked filter. What can't be pressed is ink on\nwhite, headings included. The artists' photos, most on a warm orange backdrop, bring the rest of the colour. Controls float over the page on frosted glass, after music.ar-va.com, and the\nglass's rim picks up the colour of whatever scrolls under it.\n\nThe old look (2026-12-17) is the anti-reference: a coral gradient button with a glow next to square grey buttons,\nMontserrat capitals, and several unrelated oranges.",
     "keyCharacteristics": [
       "Fifty Fifty headings at display sizes, Jost for everything else.",
       "Two accents ranked by urgency: orange books, ficus green explores; nothing else is coloured.",
