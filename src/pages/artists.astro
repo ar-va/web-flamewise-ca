@@ -115,7 +115,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
 
   <!-- The artists and their toolbar: the toolbar sticks under the header while the artists scroll past it (its glass rim
        takes the colour of the photos under it) and lets go where they end. -->
-  <div class="relative">
+  <div id="artists" class="relative">
     <div class="stick-under-header z-40 max-w-[2000px] mx-auto px-4 sm:px-6 mb-8">
       <div id="filter-controls" class="relative w-full md:w-fit">
         <div class="list-toolbar glass-under relative rounded-full flex items-center gap-1.5 p-1.5">
@@ -135,10 +135,14 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
             </button>
           </div>
 
-          <div id="search-container" class="relative flex-1 min-w-0 md:w-80 md:flex-none">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute left-2 top-1/2 -translate-y-1/2 text-stone-500 pointer-events-none"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-            <input type="search" id="artist-search" autocomplete="off" aria-label="Search artists or styles" placeholder="Search artists or styles" class="w-full h-8 rounded-full bg-(--well) pl-8 pr-3 text-sm text-ink placeholder:text-stone-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-flame-deep [&::-webkit-search-cancel-button]:hidden" />
-            <div id="search-suggestions" class="toolbar-panel glass glass-dense absolute top-[calc(100%+0.875rem)] left-0 w-full min-w-64 z-50 hidden flex-col p-1.5 rounded-2xl opacity-0 transition-opacity duration-150"></div>
+          <!-- On phones the suggestions span the whole toolbar, like the Filters panel (the field alone is too narrow);
+               from md they hang under the field. -->
+          <div id="search-container" class="flex-1 min-w-0 md:relative md:w-80 md:flex-none">
+            <div class="relative">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute left-2 top-1/2 -translate-y-1/2 text-stone-500 pointer-events-none"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+              <input type="search" id="artist-search" autocomplete="off" aria-label="Search artists or styles" placeholder="Search artists or styles" class="w-full h-8 rounded-full bg-(--well) pl-8 pr-3 text-sm text-ink placeholder:text-stone-600 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-flame-deep [&::-webkit-search-cancel-button]:hidden" />
+            </div>
+            <div id="search-suggestions" class="toolbar-panel glass glass-dense absolute top-[calc(100%+0.5rem)] md:top-[calc(100%+0.875rem)] left-0 w-full z-50 hidden flex-col p-1.5 rounded-2xl opacity-0 transition-opacity duration-150"></div>
           </div>
 
           <button type="button" id="reset-filters" class="hidden ctl shrink-0">Clear</button>
@@ -170,7 +174,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
     <section id="views-wrapper" class="w-full px-2 sm:px-3 relative min-h-[400px]">
 
       <!-- Empty State -->
-      <div id="universal-empty-state" class="hidden absolute top-0 left-0 w-full py-16 flex flex-col items-center justify-center text-center z-20">
+      <div id="universal-empty-state" class="hidden w-full py-16 flex flex-col items-center justify-center text-center">
         <div id="cross-category-msg" class="hidden flex flex-col items-center">
           <h3 class="font-display text-4xl text-ink mb-3">Artist found elsewhere</h3>
           <p class="text-base text-stone-500 mb-7 max-w-md mx-auto leading-relaxed text-pretty">
@@ -180,7 +184,11 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         </div>
         <div id="no-results-msg" class="hidden flex flex-col items-center">
           <h3 class="font-display text-4xl text-ink mb-3">No artists found</h3>
-          <p class="text-base text-stone-500">We couldn't find anyone matching your exact search criteria.</p>
+          <p class="text-base text-stone-500 mb-7 max-w-md mx-auto leading-relaxed text-pretty">Try another name or style, or tell us your idea and we'll recommend an artist.</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button type="button" class="card-reset-btn btn-secondary">Show all artists</button>
+            <a href="#quote" class="btn-primary">Tell us your idea</a>
+          </div>
         </div>
       </div>
 
@@ -329,6 +337,14 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
     const limitedResultsCardList = document.getElementById('list-limited-results');
     const cardResetBtns = document.querySelectorAll('.card-reset-btn');
 
+    // The top of the artists: the toolbar in its place, then the picked styles and the first cards.
+    const artistsTop = document.getElementById('artists');
+    const toArtists = () => artistsTop?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    // Narrowing the artists while scrolled into them would leave the page below them (critique F3): back to their top.
+    const keepArtistsInView = () => { if (artistsTop && artistsTop.getBoundingClientRect().top < 0) artistsTop.scrollIntoView({ block: 'start' }); };
+    // A name, an Instagram handle or a style: the field says "Search artists or styles" (critique F2).
+    const matchesQuery = (el: HTMLElement) => searchQuery === '' || [el.dataset.name, el.dataset.ig, el.dataset.styles?.toLowerCase()].some((v) => v?.includes(searchQuery.replace(/^@/, '')));
+
     let activeStyles = new Set<string>();
     let searchQuery = '';
     let dropdownOpen = false;
@@ -383,7 +399,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         activeStyles.clear();
         activeStyles.add(chartRow.dataset.chartStyle);
         updateGrid();
-        document.getElementById('views-wrapper')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        toArtists();
         return;
       }
 
@@ -395,8 +411,8 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         else activeStyles.add(clickedStyle);
         
         updateGrid();
-        // Back to the top of the artists, below the toolbar, to see what the filter left.
-        document.getElementById('views-wrapper')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        // Back to the top of the artists to see what the filter left.
+        toArtists();
       }
     });
 
@@ -513,10 +529,8 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         const isGuestCard = cardElement.closest('#guest-artists-grid') !== null;
         
         const styles = cardElement.getAttribute('data-styles')?.split(',') || [];
-        const name = cardElement.getAttribute('data-name') || '';
-        const ig = cardElement.getAttribute('data-ig') || '';
         
-        const matchesSearch = searchQuery === '' || name.includes(searchQuery) || ig.includes(searchQuery.replace('@', ''));
+        const matchesSearch = matchesQuery(cardElement);
         const matchesStyles = activeStyles.size === 0 || styles.some(style => activeStyles.has(style));
 
         if (matchesSearch && matchesStyles) {
@@ -549,10 +563,8 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         items.forEach(item => {
             const itemEl = item as HTMLElement;
             const styles = itemEl.getAttribute('data-styles')?.split(',') || [];
-            const name = itemEl.getAttribute('data-name') || '';
-            const ig = itemEl.getAttribute('data-ig') || '';
             
-            const matchesSearch = searchQuery === '' || name.includes(searchQuery) || ig.includes(searchQuery.replace('@', ''));
+            const matchesSearch = matchesQuery(itemEl);
             const matchesStyles = activeStyles.size === 0 || styles.some(style => activeStyles.has(style));
 
             if (matchesSearch && matchesStyles) {
@@ -764,7 +776,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
                 `;
               } else {
                 btn.innerHTML = `
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-flame shrink-0"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-ficus shrink-0"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
                   <span>Filter by style: <span class="text-stone-500">${highlightedStyleText}</span></span>
                 `;
               }
@@ -776,6 +788,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
                 searchQuery = '';
                 searchInput.value = '';
                 hideSearchSuggestions();
+                keepArtistsInView();
                 updateGrid();
               });
               
@@ -807,6 +820,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
           hideSearchSuggestions();
         }
 
+        keepArtistsInView();
         updateGrid();
       });
       
@@ -831,6 +845,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         if (activeStyles.has(style)) activeStyles.delete(style);
         else activeStyles.add(style);
         
+        keepArtistsInView();
         updateGrid();
       });
     });

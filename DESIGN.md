@@ -342,8 +342,11 @@ something with `data-toast-open="<template id>"`.
 
 ### Toolbar (signature)
 Filters, the grid/list switch and search in one glass pill that sticks under the header and fades out where the list
-ends. The styles panel and search suggestions open from it as dense glass; the styles panel grows from the Filters button
-(`grow.ts`).
+ends. The styles panel and search suggestions open from it as dense glass; the styles panel grows from the Filters
+button (`grow.ts`). On phones both panels span the whole toolbar; from md the suggestions hang under the field. Search
+matches names, Instagram handles and styles. Narrowing the artists while scrolled into them brings the page back to
+their top (toolbar in place, then the cards), so a search never leaves the visitor below the list. With no match, the
+empty state offers "Show all artists" (secondary) and "Tell us your idea" (primary, to the form).
 
 ## Do's and Don'ts
 

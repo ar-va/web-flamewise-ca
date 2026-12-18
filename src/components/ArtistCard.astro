@@ -40,7 +40,7 @@ const instagram = data.instagram.replace('@', '');
     <!-- The name asks for a quote with this artist: it fills in the form's Artist choice (QuoteForm.astro). -->
     <h3 class="font-semibold text-ink text-[15px] md:text-base leading-snug mb-0.5 truncate"><a href="#quote" data-ask-artist={data.name} title={`Ask ${data.name} for a quote`} class="hover:text-ficus transition-colors">{data.name}<span class="sr-only">: ask for a quote</span></a></h3>
     <!-- One line (user 2026-12-17): the script shows as many styles as fit, then "+N more", which shows them all. -->
-    <p class="card-styles flex items-baseline whitespace-nowrap overflow-hidden text-[13px] text-stone-500 leading-relaxed">
+    <p class="card-styles flex items-baseline whitespace-nowrap overflow-hidden text-[13px] text-stone-500 leading-6">
       {data.styles.map((style, i) => (
         <span class={`style-item flex items-baseline shrink-0 ${i === 0 ? 'min-w-0' : ''}`}>
           {i > 0 && <span class="mx-1 text-stone-300" aria-hidden="true">·</span>}
@@ -49,7 +49,7 @@ const instagram = data.instagram.replace('@', '');
       ))}
       <span class="more-item flex items-baseline shrink-0" hidden>
         <span class="mx-1 text-stone-300" aria-hidden="true">·</span>
-        <button type="button" class="expand-btn text-ficus font-medium hover:underline underline-offset-2 cursor-pointer"></button>
+        <button type="button" class="expand-btn -ml-1.5 px-1.5 text-ficus font-medium hover:underline underline-offset-2 cursor-pointer"></button>
       </span>
     </p>
   </div>
