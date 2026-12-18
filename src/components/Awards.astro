@@ -1,0 +1,88 @@
+---
+// The studio's convention awards by year, like a results sheet (user 2026-12-18: picked over "by artist" and "Best of
+// Show first"; convention names shown; past artists' awards kept). Laid out like "Before you book": the heading beside
+// the list on laptops, every year under a hairline, the latest open. A year shows its first 8 (Best of Show and Best of
+// Tour first, then by place) and "Show all". The names of artists on the site go to their cards.
+import { getCollection } from 'astro:content';
+import { awards } from '../data/awards';
+
+const SHOWN = 8;
+const link = 'text-ficus font-medium underline underline-offset-3 decoration-ficus/40 hover:decoration-ficus';
+const place = ['', '1st', '2nd', '3rd'];
+const top = (category: string) => /^Best of (Show|Tour)\b/.test(category);
+
+const onSite = new Set((await getCollection('artists')).map((a) => a.data.name));
+const years = [...new Set(awards.map((a) => a.year))].sort((a, b) => b - a).map((year) => ({
+  year,
+  // sort() keeps the sheet's order among equals.
+  list: awards.filter((a) => a.year === year).sort((a, b) => Number(top(b.category)) - Number(top(a.category)) || a.place - b.place),
+}));
+const firsts = awards.filter((a) => a.place === 1).length;
+const since = Math.min(...awards.map((a) => a.year));
+---
+<section id="awards" class="max-w-[2000px] w-full mx-auto px-4 sm:px-6 pt-12 md:pt-16 pb-6">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-[calc(var(--header-h,5rem)+2rem)]">
+      <h2 class="font-display text-[40px] md:text-[48px] font-normal leading-[1.02] text-ink">Awards</h2>
+      <p class="mt-4 text-[17px] text-stone-600 max-w-[40ch] text-pretty">{awards.length} awards at tattoo conventions since {since}, {firsts} of them first place.</p>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7 border-y border-stone-200 divide-y divide-stone-200">
+      {years.map(({ year, list }, i) => (
+        <details class="group" open={i === 0}>
+          <summary class="flex items-baseline justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="text-xl font-semibold text-ink">{year}</span>
+            <span class="flex items-center gap-2 text-[15px] text-stone-500 tabular-nums">
+              {list.length} awards
+              <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </span>
+          </summary>
+          <ol class="pb-5 space-y-3">
+            {list.map((a, j) => (
+              <li class="flex gap-3 outline-offset-4" hidden={j >= SHOWN}>
+                <span class="w-9 shrink-0 text-[15px] font-medium text-ink tabular-nums">{place[a.place]}</span>
+                <div class="min-w-0">
+                  <p class="text-[16px] text-ink leading-snug">{a.category}</p>
+                  <p class="text-[15px] text-stone-500 leading-snug">
+                    {a.artists.map((name, k) => (
+                      <Fragment>
+                        {k > 0 && ' & '}
+                        {onSite.has(name) ? <a href="#views-wrapper" data-goto-artist={name.toLowerCase()} class={link}>{name}</a> : name}
+                      </Fragment>
+                    ))}
+                    <span class="text-stone-300" aria-hidden="true"> · </span>{a.convention}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          {list.length > SHOWN && <button type="button" data-awards-more class="btn-secondary btn-sm mb-6">Show all {list.length}</button>}
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // "Show all": the rest of that year; focus moves to the first award it showed, since the button goes away.
+  document.querySelectorAll<HTMLButtonElement>('[data-awards-more]').forEach((btn) => btn.addEventListener('click', () => {
+    const rest = [...btn.parentElement!.querySelectorAll<HTMLElement>('li[hidden]')];
+    rest.forEach((li) => (li.hidden = false));
+    btn.remove();
+    rest[0].tabIndex = -1;
+    rest[0].focus();
+  }));
+
+  // An artist's name: to their card or list row, in whichever view is showing. If a filter hides them, the link's own
+  // target (the artists) is where it goes.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-goto-artist]');
+    const el = a && [...document.querySelectorAll<HTMLElement>('.artist-card, .list-artist-item')]
+      .find((c) => c.offsetParent && c.dataset.name === a.dataset.gotoArtist);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+  });
+</script>

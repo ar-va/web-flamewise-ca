@@ -1,6 +1,6 @@
 ---
-// The studio in four pills under the page's heading (user 2026-12-17: the infographics looked terrible; clean and
-// minimal instead; pills picked over an icon list). The first answers the intro's first worry, cleanliness. The
+// The studio in five pills under the page's heading (user 2026-12-17: the infographics looked terrible; clean and
+// minimal instead; pills picked over an icon list), one per "Before you book" answer, in its order. The
 // counts come from the artist files (artists.astro), so adding or removing one updates them at the next build.
 // Icons: Lucide's shapes (ISC licence), drawn in one stroke like the site's other icons.
 interface Props { artists: number; styles: number }
@@ -8,23 +8,29 @@ const { artists, styles } = Astro.props;
 
 const icons = {
   shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  hourglass: '<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   award: '<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>',
   pen: '<path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/>',
 };
 
-const facts: { icon: keyof typeof icons; text: string }[] = [
-  { icon: 'shield', text: 'Hygiene you can see' }, // not "needles": it can scare off the nervous (user 2026-12-17)
-  { icon: 'users', text: `${artists} artists, ${styles} styles` },
-  { icon: 'award', text: '100+ awards' },
-  { icon: 'pen', text: '5,000 tattoos' },
+// One pill per question in "Before you book", each a link to its answer (user 2026-12-18), so they can be pressed: the
+// icons in Ficus, the colour of less urgent actions (DESIGN.md: the Two Actions Rule).
+const facts: { icon: keyof typeof icons; text: string; href: string }[] = [
+  { icon: 'shield', text: 'Hygiene you can see', href: '#q-clean' }, // not "needles": it can scare off the nervous (user 2026-12-17)
+  { icon: 'pen', text: 'Designed for your body', href: '#q-idea' },
+  { icon: 'hourglass', text: 'Never rushed', href: '#q-listen' },
+  { icon: 'users', text: `${artists} artists, ${styles} styles`, href: '#q-styles' },
+  { icon: 'award', text: '100+ awards', href: '#q-work' },
 ];
 ---
 <ul class="flex flex-wrap gap-2">
   {facts.map((f) => (
-    <li class="chip [--h:2rem] [--pad:0.875rem] [--icon:1rem] bg-(--well) text-stone-700 text-[14px] font-medium">
-      <svg class="text-stone-500" set:html={icons[f.icon]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-      {f.text}
+    <li>
+      <a href={f.href} class="ctl [--h:2rem] [--pad:0.875rem] [--icon:1rem] text-[14px]">
+        <svg class="text-ficus" set:html={icons[f.icon]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+        {f.text}
+      </a>
     </li>
   ))}
 </ul>

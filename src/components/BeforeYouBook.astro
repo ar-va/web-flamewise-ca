@@ -5,6 +5,7 @@
 // Claims are the studio's own, confirmed 2026-12-17 (see PRODUCT.md). The style pills filter the artists above
 // (artists.astro's script).
 import StylePills from './StylePills.astro';
+import { awards } from '../data/awards';
 
 interface Props {
   styles: [string, number][]; // style and how many artists do it, most first
@@ -15,8 +16,10 @@ const { styles, artists } = Astro.props;
 const link = 'text-ficus font-medium underline underline-offset-3 decoration-ficus/40 hover:decoration-ficus';
 const blog = 'https://www.flamewise.ca/blog';
 // Each answer: its short answer (`lead`), then paragraphs; `styles` adds the style pills.
-const qa: { q: string; lead: string; paras: string[]; styles?: boolean }[] = [
+// `id`: where the hero's pills link (StudioFacts.astro).
+const qa: { id: string; q: string; lead: string; paras: string[]; styles?: boolean }[] = [
   {
+    id: 'q-clean',
     q: 'Is it really clean?',
     lead: 'White chairs, so you can see that it is.',
     paras: [
@@ -26,25 +29,32 @@ const qa: { q: string; lead: string; paras: string[]; styles?: boolean }[] = [
     ],
   },
   {
+    id: 'q-idea',
     q: 'Will the artist get my idea?',
     lead: 'Every design is drawn to fit your body.',
     paras: ['Our artists are artists first. They take the time to perfect each design, shaping it to the curves, muscles and proportions of the place it’s going, so it suits your body and nobody else’s. It starts with a free consultation, where you talk your idea through together.'],
   },
   {
+    id: 'q-listen',
     q: 'Will anyone listen to me?',
     lead: 'We listen, and we don’t rush you.',
     paras: ['A tattoo is permanent, so we don’t hurry it. We keep adjusting the size, placement and details with you until the design feels like yours. If you need more time to decide, we wait, even if that moves your appointment back.'],
   },
   {
+    id: 'q-styles',
     q: 'Can they do my style?',
     lead: `${styles.length} styles, and an artist for yours.`,
     paras: [`Our ${artists} resident and guest artists work in ${styles.length} styles, from fine line and floral to anime and Japanese traditional. Some of them are hard to find anywhere else in Canada. Pick a style to see who does it, or tell us your idea and we’ll recommend the artists who suit it.`],
     styles: true,
   },
   {
+    id: 'q-work',
     q: 'Is the work any good?',
     lead: 'More than 100 awards at tattoo conventions.',
-    paras: ['We also advise tattoo conventions on improving the industry, and we push other studios to raise their standards.'],
+    paras: [
+      'We also advise tattoo conventions on improving the industry, and we push other studios to raise their standards.',
+      `<a href="#awards" class="${link}">See all ${awards.length} awards</a>`,
+    ],
   },
 ];
 ---
@@ -60,7 +70,7 @@ const qa: { q: string; lead: string; paras: string[]; styles?: boolean }[] = [
     <div class="lg:col-span-6 lg:col-start-7">
       <div class="border-y border-stone-200 divide-y divide-stone-200">
           {qa.map((item) => (
-            <article class="py-6 md:py-7">
+            <article id={item.id} class="py-6 md:py-7">
               <h3 class="text-xl font-semibold text-ink leading-snug">{item.q}</h3>
               <div class="mt-2 space-y-3 text-stone-600 text-base md:text-[17px] leading-relaxed text-pretty">
                 <p class="text-ink font-medium">{item.lead}</p>

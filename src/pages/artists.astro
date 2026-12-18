@@ -4,6 +4,7 @@ import QuoteForm from '../components/QuoteForm.astro';
 import ArtistCard from '../components/ArtistCard.astro';
 import StudioFacts from '../components/StudioFacts.astro';
 import BeforeYouBook from '../components/BeforeYouBook.astro';
+import Awards from '../components/Awards.astro';
 import { getCollection } from 'astro:content';
 
 const allArtists = await getCollection('artists');
@@ -273,6 +274,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
   </div>
 
   <BeforeYouBook styles={stylesByCount} artists={allArtists.length} />
+  <Awards />
 
   <div class="max-w-6xl mx-auto px-4 mt-16 pb-20">
     <QuoteForm />

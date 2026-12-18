@@ -103,7 +103,6 @@ typography:
     fontWeight: 600
 rounded:
   pill: "9999px"
-  header-pill: "32px"
   panel: "24px"
   photo: "16px"
   field: "12px"
@@ -256,7 +255,7 @@ shadow.
 
 **Shadow Vocabulary:**
 - **Glass** (`0 0.5px 0.6px rgb(41 37 37 / 0.06), 0 1.8px 2.3px -0.5px rgb(41 37 37 / 0.07), 0 4.2px 5.3px -1.1px rgb(41 37 37 / 0.09), 0 9.7px 12.1px -1.6px rgb(41 37 37 / 0.1)`):
-  the toolbar, menus, the phone header pill. Always with the glass fill (white at 0.85, or 0.94 for text-heavy panels),
+  the toolbar and menus. Always with the glass fill (white at 0.85, or 0.94 for text-heavy panels),
   a nearly clear 1px border (rgb(41 37 37 / 0.08)) and `backdrop-filter: blur(18px) saturate(2.8)`.
 - **Dark glass** (`0 8px 24px -10px rgb(41 37 37 / 0.6)`): the toasts and the artist labels. Ink at 0.85 with a white rim
   at 0.1, white words (about 9.4:1).
@@ -269,7 +268,7 @@ coloured shadow.
 ## Shapes
 
 Round ends on every control (9999px), soft corners on what holds content: 16px on photos, 24px on glass panels, 12px on
-form fields and menu items. The phone header pill has 32px corners. Nothing is square, and nothing uses a corner between those steps.
+form fields and menu items. Nothing is square, and nothing uses a corner between those steps.
 
 ## Components
 
@@ -305,21 +304,30 @@ form's only solid one.
 ### Navigation
 The header follows music.ar-va.com: the flame mark alone on the left, the menu centred (Ink Faint; Ink on hover and for
 the current page, user 2026-12-17), Get a quote on the right. At the top of the page it is part of the page; once
-scrolled it frosts, with a 1.5px glowing rim along its bottom. On phones it becomes a glass pill 12px from the top.
-About us opens a glass dropdown; below 1024px the whole menu opens in a glass panel, which grows from its button and
-shrinks back into it (ar-va.com's `grow.ts`; at once from the keyboard or with reduced motion). Contact us opens a glass
-menu like About us, with the phone, email and Instagram, their icons in orange because calling or writing is a way to
-book (user 2026-12-17: they had been a second bar above the header).
+scrolled it frosts, with a 1.5px glowing rim along its bottom. It stays a full-width bar on every screen, phones
+included (user 2026-12-17: not a pill). About us opens a glass dropdown; below 1024px the whole menu opens in a glass
+panel, which grows from its button and shrinks back into it (ar-va.com's `grow.ts`; at once from the keyboard or with
+reduced motion). Contact us opens a glass menu like About us, with the phone, email and Instagram, their icons in orange
+because calling or writing is a way to book (user 2026-12-17: they had been a second bar above the header).
 
 ### Studio facts
-Under the About title (after the intro on phones), four pills in the well with a Stone line icon and Ink Soft words:
-hygiene you can see, the number of artists and styles (counted from the artist files at build time), 100+ awards, 5,000
-tattoos. Not pressable, so no accent (user 2026-12-17: clean and minimal, after infographics that looked wrong).
+Under the About title (after the intro on phones), five control pills, one per "Before you book" question and in its
+order, each a link to its answer (user 2026-12-18): Hygiene you can see, Designed for your body, Never rushed, the
+number of artists and styles (counted from the artist files at build time), 100+ awards. Ink Soft words with a Ficus
+line icon, since they can be pressed; the well darkens on hover.
 
 ### Question rows ("Before you book")
 The section title on the left, sticky beside the answers on laptops; on the right the questions between hairlines, every
 answer open: the question (Question), its first line in Ink weight 500, then Body, with links in Ficus. Under the styles
 question, every style as a `.ctl` pill with its number of artists; pressing one shows that style's artists.
+
+### Awards
+A results sheet by year from `src/data/awards.csv` (user 2026-12-18), laid out like the question rows: the heading and a
+one-line count beside the list on laptops, each year a fold under a hairline (Question for the year, its count in Ink
+Faint with a chevron), the latest open. A year shows 8 awards, Best of Show and Best of Tour first, then by place, and a
+small outline "Show all N". Each award: the place ("1st") in Ink, the category in Ink at 16px, then the artist and the
+convention at 15px in Ink Faint. Names of artists on the site are Ficus links to their card; past artists stay plain. No
+medal colours: the place is a word.
 
 ### Toasts
 From music.ar-va.com (`Toast.astro`, unchanged; user 2026-12-17): a short message after something happened, as a dark
