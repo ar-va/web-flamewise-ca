@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T03:55:19+00:00",
+  "generatedAt": "2026-12-18T04:20:35+00:00",
   "title": "Design System: Flame Wise Tattoo Collective",
   "extensions": {
     "colorMeta": {
@@ -77,6 +77,51 @@
           "#b3a195",
           "#d4c6bd",
           "#f6ece6"
+        ]
+      },
+      "ficus": {
+        "role": "secondary",
+        "displayName": "Ficus",
+        "canonical": "#39553F",
+        "tonalRamp": [
+          "#080d08",
+          "#1d2820",
+          "#364739",
+          "#516855",
+          "#6e8b73",
+          "#94ac98",
+          "#bccfbf",
+          "#e5f3e7"
+        ]
+      },
+      "ficus-tint": {
+        "role": "secondary",
+        "displayName": "Ficus Tint",
+        "canonical": "#DEF1E1",
+        "tonalRamp": [
+          "#090c0a",
+          "#212722",
+          "#3b453d",
+          "#58655a",
+          "#778879",
+          "#9ba99d",
+          "#c1cdc3",
+          "#e9f1ea"
+        ]
+      },
+      "ficus-tint-hover": {
+        "role": "secondary",
+        "displayName": "Ficus Tint Hover",
+        "canonical": "#CEE8D2",
+        "tonalRamp": [
+          "#080c09",
+          "#1f2820",
+          "#39463b",
+          "#546757",
+          "#728976",
+          "#97ab9a",
+          "#bfcec1",
+          "#e7f2e9"
         ]
       },
       "ink": {
@@ -354,10 +399,10 @@
   ],
   "narrative": {
     "northStar": "The Clean Gallery",
-    "overview": "The site is a bright, quiet gallery of the artists and their work: white space, tall editorial headings, photos with soft\ncorners, and controls that stay out of the way until they are needed. The brief (user, 2026-12-17) is modern, expensive,\nclean and premium. That comes from restraint: one display face, one text face, one accent, and the same rounded shape on\nevery control. The studio's promise of safety and cleanliness is a visual one too, so nothing looks cluttered, cheap or\nloud.\n\nThe logo's orange is the only colour besides the charcoal ink and the artists' own photos, most of which share a warm orange\nbackdrop. Orange marks where to act (Get a quote, Submit), where you are (the current page) and what is on (a chosen\nstyle); everything else is ink on white. Controls float over the page on frosted glass, after music.ar-va.com, and the\nglass's rim picks up the colour of whatever scrolls under it.\n\nThe old look (2026-12-17) is the anti-reference: a coral gradient button with a glow next to square grey buttons,\nMontserrat capitals, and several unrelated oranges.",
+    "overview": "The site is a bright, quiet gallery of the artists and their work: white space, tall editorial headings, photos with soft\ncorners, and controls that stay out of the way until they are needed. The brief (user, 2026-12-17) is modern, expensive,\nclean and premium. That comes from restraint: one display face, one text face, two accents with one job each, and the\nsame rounded shape on every control. The studio's promise of safety and cleanliness is a visual one too, so nothing looks cluttered, cheap or\nloud.\n\nThe site exists to turn a visitor into a client, so its colours rank what you can do (user 2026-12-17). The logo's orange\nis the booking step: Get a quote, Submit, calling or emailing the studio. A ficus-leaf green is every less urgent action:\nreading on, following a link, filtering by style, the current page, a picked filter. What can't be pressed is ink on\nwhite, headings included. The artists' photos, most on a warm orange backdrop, bring the rest of the colour. Controls float over the page on frosted glass, after music.ar-va.com, and the\nglass's rim picks up the colour of whatever scrolls under it.\n\nThe old look (2026-12-17) is the anti-reference: a coral gradient button with a glow next to square grey buttons,\nMontserrat capitals, and several unrelated oranges.",
     "keyCharacteristics": [
       "Fifty Fifty headings at display sizes, Jost for everything else.",
-      "One accent, the logo's orange, in three strengths for three jobs.",
+      "Two accents ranked by urgency: orange books, ficus green explores; nothing else is coloured.",
       "Every control is a round-ended pill; photos and panels have soft corners.",
       "Frosted glass for whatever floats: the scrolled header, the toolbar, menus.",
       "One solid button per view."
@@ -369,8 +414,13 @@
         "section": "colors"
       },
       {
+        "name": "The Two Actions Rule",
+        "body": "Orange is booking, the step that makes a visitor a client; Ficus is every other action. If\nan element can't be pressed it gets neither, however important it is: headings, facts, answers stay ink.",
+        "section": "colors"
+      },
+      {
         "name": "The One Solid Button Rule",
-        "body": "Each view has at most one solid Flame Deep button. Everything else is a grey pill.",
+        "body": "Each view has at most one solid Flame Deep button, the booking step. A less urgent action\nis the Ficus outline; everything else is a grey pill.",
         "section": "colors"
       },
       {
@@ -382,8 +432,9 @@
     "dos": [
       "**Do** use Fifty Fifty only for headings, regular weight, sentence case.",
       "**Do** put the client's own question in the heading itself, with no small label above it.",
+      "**Do** use orange only for the booking step, and Ficus (#39553F) for every other action.",
       "**Do** use Flame Deep (#B9510A) for any orange text under 24px, and Flame Ink (#9A4309) for words on Flame Tint.",
-      "**Do** build every new button from `.btn-primary`, `.ctl` or `.chip`, tuned only through `--h`, `--pad` and `--icon`.",
+      "**Do** build every new button from `.btn-primary`, `.btn-secondary`, `.ctl` or `.chip`, tuned only through `--h`, `--pad` and `--icon`.",
       "**Do** put anything that floats over content on the glass recipe, and leave its rim clear.",
       "**Do** keep photo corners at 16px and the grid gap at 14px.",
       "**Do** use the flame mark alone in the header, and the full lockup (with the orange \"tattoo collective\" tagline) where the name has room (`public/brand/flame-wise-horizontal-orange.png`)."
@@ -394,6 +445,7 @@
       "**Don't** mix square corners or small radii (4 to 8px) with the pills.",
       "**Don't** bring back Montserrat, all-caps headings, or the old orange (#F06B4C).",
       "**Don't** put a second solid button in the same view.",
+      "**Don't** colour anything that can't be pressed, headings included, in orange or green.",
       "**Don't** set Jost below 12px."
     ]
   }

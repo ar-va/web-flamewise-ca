@@ -1,12 +1,15 @@
 ---
 name: Flame Wise Tattoo Collective
-description: A clean, premium studio site where the artists and their work lead and one flame of orange guides the eye.
+description: A clean, premium studio site where the artists and their work lead, orange marks the booking step and ficus green every other action.
 colors:
   flame: "#DF620C"
   flame-deep: "#B9510A"
   flame-ink: "#9A4309"
   flame-tint: "#FCEEE4"
   flame-tint-hover: "#F9E2D2"
+  ficus: "#39553F"
+  ficus-tint: "#DEF1E1"
+  ficus-tint-hover: "#CEE8D2"
   ink: "#292525"
   ink-soft: "#44403C"
   ink-muted: "#57534E"
@@ -46,16 +49,21 @@ typography:
     fontSize: "44px"
     fontWeight: 400
     lineHeight: 1
-  question:
+  headline-compact:
     fontFamily: "Fifty Fifty, serif"
     fontSize: "48px"
     fontWeight: 400
     lineHeight: 1.02
-  question-phone:
+  headline-compact-phone:
     fontFamily: "Fifty Fifty, serif"
     fontSize: "40px"
     fontWeight: 400
     lineHeight: 1.02
+  question:
+    fontFamily: "Jost, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: 1.375
   year:
     fontFamily: "Fifty Fifty, serif"
     fontSize: "28px"
@@ -112,6 +120,13 @@ components:
     height: "40px"
   button-primary-hover:
     backgroundColor: "{colors.flame-ink}"
+  button-secondary:
+    textColor: "{colors.ficus}"
+    typography: "{typography.title}"
+    rounded: "{rounded.pill}"
+    height: "40px"
+  button-secondary-hover:
+    backgroundColor: "{colors.ficus-tint}"
   control:
     backgroundColor: "{colors.well}"
     textColor: "{colors.ink-soft}"
@@ -121,8 +136,8 @@ components:
   control-hover:
     backgroundColor: "{colors.well-hover}"
   control-on:
-    backgroundColor: "{colors.flame-tint}"
-    textColor: "{colors.flame-ink}"
+    backgroundColor: "{colors.ficus-tint}"
+    textColor: "{colors.ficus}"
   chip:
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
@@ -144,13 +159,14 @@ components:
 
 The site is a bright, quiet gallery of the artists and their work: white space, tall editorial headings, photos with soft
 corners, and controls that stay out of the way until they are needed. The brief (user, 2026-12-17) is modern, expensive,
-clean and premium. That comes from restraint: one display face, one text face, one accent, and the same rounded shape on
-every control. The studio's promise of safety and cleanliness is a visual one too, so nothing looks cluttered, cheap or
+clean and premium. That comes from restraint: one display face, one text face, two accents with one job each, and the
+same rounded shape on every control. The studio's promise of safety and cleanliness is a visual one too, so nothing looks cluttered, cheap or
 loud.
 
-The logo's orange is the only colour besides the charcoal ink and the artists' own photos, most of which share a warm orange
-backdrop. Orange marks where to act (Get a quote, Submit), where you are (the current page) and what is on (a chosen
-style); everything else is ink on white. Controls float over the page on frosted glass, after music.ar-va.com, and the
+The site exists to turn a visitor into a client, so its colours rank what you can do (user 2026-12-17). The logo's orange
+is the booking step: Get a quote, Submit, calling or emailing the studio. A ficus-leaf green is every less urgent action:
+reading on, following a link, filtering by style, the current page, a picked filter. What can't be pressed is ink on
+white, headings included. The artists' photos, most on a warm orange backdrop, bring the rest of the colour. Controls float over the page on frosted glass, after music.ar-va.com, and the
 glass's rim picks up the colour of whatever scrolls under it.
 
 The old look (2026-12-17) is the anti-reference: a coral gradient button with a glow next to square grey buttons,
@@ -158,23 +174,30 @@ Montserrat capitals, and several unrelated oranges.
 
 **Key Characteristics:**
 - Fifty Fifty headings at display sizes, Jost for everything else.
-- One accent, the logo's orange, in three strengths for three jobs.
+- Two accents ranked by urgency: orange books, ficus green explores; nothing else is coloured.
 - Every control is a round-ended pill; photos and panels have soft corners.
 - Frosted glass for whatever floats: the scrolled header, the toolbar, menus.
 - One solid button per view.
 
 ## Colors
 
-Charcoal ink on white, with the logo's orange used sparingly and never as a large background.
+Charcoal ink on white. Orange and green are both actions, ranked by urgency; neither is a large background, and neither
+colours text that can't be pressed.
 
 ### Primary
 - **Flame** (#DF620C): the logo orange. The mark, icons, large text and thin fills only: on white it is 3.6:1, too faint
   for small text.
-- **Flame Deep** (#B9510A): the solid button, small orange text and links, the current page in the menu, the focus ring
-  (4.95:1 on white).
+- **Flame Deep** (#B9510A): the solid button, the booking form's links and required marks, the focus ring (4.95:1 on
+  white).
 - **Flame Ink** (#9A4309): the solid button on hover, and words on the pale orange tint (5.8:1 on it).
-- **Flame Tint** (#FCEEE4), hovered **#F9E2D2**: the background of a control that is on, and of quiet highlighted panels
-  (the thank-you message).
+- **Flame Tint** (#FCEEE4), hovered **#F9E2D2**: the thank-you message after a booking request.
+
+### Secondary
+- **Ficus** (#39553F, oklch 0.42 0.05 150): a deep ficus-leaf green (user 2026-12-17, picked over an olive #6B6A49 that
+  sat too close to the orange for colour-blind visitors). The outline button, links in text, "+N more", the current page
+  in the menu, the filter count (white on Ficus), hovered styles and handles. 8.25:1 on white.
+- **Ficus Tint** (#DEF1E1), hovered **#CEE8D2**: the background of a control that is on or open (a picked style, the
+  grid or list view, an open menu), with Ficus words (7:1 and 6.3:1).
 
 ### Neutral
 - **Ink** (#292525): the logo charcoal. Headings, names, primary text.
@@ -187,7 +210,11 @@ Charcoal ink on white, with the logo's orange used sparingly and never as a larg
 **The Three Oranges Rule.** Flame for shapes, Flame Deep for small words and the button, Flame Ink for hover and for words
 on the tint. Never set small text in Flame, and never add a fourth orange.
 
-**The One Solid Button Rule.** Each view has at most one solid Flame Deep button. Everything else is a grey pill.
+**The Two Actions Rule.** Orange is booking, the step that makes a visitor a client; Ficus is every other action. If
+an element can't be pressed it gets neither, however important it is: headings, facts, answers stay ink.
+
+**The One Solid Button Rule.** Each view has at most one solid Flame Deep button, the booking step. A less urgent action
+is the Ficus outline; everything else is a grey pill.
 
 ## Typography
 
@@ -202,8 +229,10 @@ short, so it runs a size larger than a typical sans: nothing below 12px, and hin
 - **Display** (400, 56px on phones, 64px on tablets, 84px on laptops, line-height 1.02): page titles.
 - **Headline** (400, 44px on phones, 52px up, line-height 1): section titles (Spotlight, Resident Specialists, Tell us
   your idea).
-- **Question** (400, 40px on phones, 48px up, line-height 1.02): the client's questions in "Before you book".
-- **Year** (400, 28px): timeline years and small result titles. **Initial** (88px): the letter shown when an artist
+- **Headline compact** (400, 40px on phones, 48px up, line-height 1.02): "Before you book", the thank-you title.
+- **Question** (Jost 600, 20px, line-height 1.375): the client's questions in "Before you book" (user 2026-12-17: Fifty
+  Fifty was too large for them).
+- **Year** (400, 28px): small result titles. **Initial** (88px): the letter shown when an artist
   has no photo.
 - **Lead** (400, 20px on phones, 22px up, line-height 1.55): the About intro; the answer's first line (500, in Ink).
 - **Body** (400, 16px on phones, 17px up, line-height 1.65, at most 62ch): paragraphs, in Ink Muted.
@@ -247,9 +276,11 @@ form fields and menu items. The phone header pill has 32px corners. Nothing is s
 ### Buttons
 Calm pills, one loud one per view.
 - **Solid** (`.btn-primary`): Flame Deep, white 600-weight words, 40px tall (32px small, 48px large), Flame Ink on hover,
-  scale 0.97 on press. Get a quote, Submit, Clear filters on an empty result.
-- **Control** (`.ctl`): the grey well, Ink Soft 500-weight words, 32px tall, darker well on hover, Flame Tint with Flame
-  Ink words when on (`aria-pressed` or `aria-expanded`), scale 0.97 on press. Icon-only controls are circles.
+  scale 0.97 on press. The booking step only: Get a quote, Submit.
+- **Outline** (`.btn-secondary`): a 1.5px Ficus ring and Ficus 600-weight words, same sizes, Ficus Tint on hover, scale
+  0.97 on press. A less urgent action: See how we answer them, Select files, Clear filters on an empty result.
+- **Control** (`.ctl`): the grey well, Ink Soft 500-weight words, 32px tall, darker well on hover, Ficus Tint with Ficus
+  words when on (`aria-pressed` or `aria-expanded`), scale 0.97 on press. Icon-only controls are circles.
 - Every pill states its height, word room and icon size (`--h`, `--pad`, `--icon`); its padding is computed so words and
   icons sit the same distance from the round end. Touch screens get 44px tap areas.
 
@@ -260,45 +291,46 @@ and in the well in the list.
 
 ### Artist cards
 A portrait photo with 16px corners on a light stone backdrop, a chip in its corner, then the name (Title), the styles in
-Ink Faint separated by dots with "+N more" in Flame Deep, and the Instagram handle. On hover the photo zooms 4% (not when
+Ink Faint separated by dots with "+N more" in Ficus (a style turns Ficus on hover), and the Instagram handle. On hover the photo zooms 4% (not when
 motion is reduced).
 
 ### Inputs
 Pale stone fields (#FAFAF9) with a stone border and 12px corners, 16px text so phones don't zoom, the border turns Flame
-on focus. Labels 14px bold in near-ink (#292524); required marks and links in Flame Deep; hints 13px in Ink Faint. The
-file drop area is a dashed 16px-corner box with a small solid button.
+on focus. Labels 14px bold in near-ink (#292524); required marks and links in Flame Deep (the form is the booking step);
+hints 13px in Ink Faint. The file drop area is a dashed 16px-corner box with a small outline button, so Submit stays the
+form's only solid one.
 
 ### Navigation
-The header follows music.ar-va.com: the flame mark alone on the left, the menu centred (Ink Muted, Ink on hover, Flame
-Deep for the current page), Get a quote on the right. At the top of the page it is part of the page; once scrolled it
+The header follows music.ar-va.com: the flame mark alone on the left, the menu centred (Ink Muted, Ink on hover, Ficus
+for the current page), Get a quote on the right. At the top of the page it is part of the page; once scrolled it
 frosts, with a 1.5px glowing rim along its bottom. On phones it becomes a glass pill 12px from the top. About us opens a
-glass dropdown; below 1024px the whole menu opens in a glass panel.
+glass dropdown; below 1024px the whole menu opens in a glass panel, which grows from its button and shrinks back into it
+(ar-va.com's `grow.ts`; at once from the keyboard or with reduced motion). The phone and email above it stay orange: they
+are a way to book.
 
-### At a glance
-Under the About intro, three graphics in a row (stacked on phones), each under a hairline: the awards as "100+" inside
-a Flame laurel; the artists as one small figure each, residents in Ink and guests in Flame, with a legend; the story
-as a timeline with Ink dots and the last one in Flame. Each graphic carries its own words; no bare big numbers.
+### Studio facts
+Under the About title (after the intro on phones), four pills in the well with a Stone line icon and Ink Soft words:
+single-use needles, the number of artists and styles (counted from the artist files at build time), 100+ awards, 5,000
+tattoos. Not pressable, so no accent (user 2026-12-17: clean and minimal, after infographics that looked wrong).
 
 ### Question rows ("Before you book")
-Rows between hairlines: the client's question as the heading on the left (Question size), the answer on the right, its
-first line in Lead weight 500 Ink, then Body. A row's graphic goes where its row has room: the two chairs (black and
-white, drawn as one padded line) under the first question, the styles chart across the full width of its row.
-
-### Styles chart
-A meter list: style name, a Flame bar on one scale for all styles (10px, square at the start, 4px rounded end), then
-the number, largest first, in two or three columns. Each row is a button that shows only that style's artists.
+The section title on the left, sticky beside the answers on laptops; on the right the questions between hairlines, every
+answer open: the question (Question), its first line in Ink weight 500, then Body, with links in Ficus. Under the styles
+question, every style as a `.ctl` pill with its number of artists; pressing one shows that style's artists.
 
 ### Toolbar (signature)
 Filters, the grid/list switch and search in one glass pill that sticks under the header and fades out where the list
-ends. The styles panel and search suggestions open from it as dense glass.
+ends. The styles panel and search suggestions open from it as dense glass; the styles panel grows from the Filters button
+(`grow.ts`).
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** use Fifty Fifty only for headings, regular weight, sentence case.
 - **Do** put the client's own question in the heading itself, with no small label above it.
+- **Do** use orange only for the booking step, and Ficus (#39553F) for every other action.
 - **Do** use Flame Deep (#B9510A) for any orange text under 24px, and Flame Ink (#9A4309) for words on Flame Tint.
-- **Do** build every new button from `.btn-primary`, `.ctl` or `.chip`, tuned only through `--h`, `--pad` and `--icon`.
+- **Do** build every new button from `.btn-primary`, `.btn-secondary`, `.ctl` or `.chip`, tuned only through `--h`, `--pad` and `--icon`.
 - **Do** put anything that floats over content on the glass recipe, and leave its rim clear.
 - **Do** keep photo corners at 16px and the grid gap at 14px.
 - **Do** use the flame mark alone in the header, and the full lockup (with the orange "tattoo collective" tagline) where
@@ -310,4 +342,5 @@ ends. The styles panel and search suggestions open from it as dense glass.
 - **Don't** mix square corners or small radii (4 to 8px) with the pills.
 - **Don't** bring back Montserrat, all-caps headings, or the old orange (#F06B4C).
 - **Don't** put a second solid button in the same view.
+- **Don't** colour anything that can't be pressed, headings included, in orange or green.
 - **Don't** set Jost below 12px.

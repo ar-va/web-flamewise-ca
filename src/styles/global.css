@@ -16,6 +16,14 @@
   --color-flame-tint: #FCEEE4;
   --color-flame-tint-hover: #F9E2D2;
   --color-ink: #292525;
+  /* Two kinds of action (user 2026-12-17): orange is booking, the step that makes a visitor a client (Get a quote,
+     Submit, calling or emailing the studio); ficus green, a ficus-leaf green, is every less urgent action (links,
+     filters, picked and current states, secondary buttons). What can't be pressed stays neutral. 8.25:1 on white. */
+  --color-ficus: #39553F;
+  /* Its pale fills, on its hue with a little more colour than a plain mix (that one read as grey); ficus text on them
+     7:1 and 6.3:1. */
+  --color-ficus-tint: oklch(0.94 0.029 150);
+  --color-ficus-tint-hover: oklch(0.906 0.04 150);
 }
 
 @layer base {
@@ -57,9 +65,10 @@
 :root {
   --well: rgb(41 37 37 / 0.06);
   --well-hover: rgb(41 37 37 / 0.1);
-  --on-bg: var(--color-flame-tint);
-  --on-bg-hover: var(--color-flame-tint-hover);
-  --on-text: var(--color-flame-ink);
+  /* Picked, open and current controls: a less urgent action, so green (user 2026-12-17). */
+  --on-bg: var(--color-ficus-tint);
+  --on-bg-hover: var(--color-ficus-tint-hover);
+  --on-text: var(--color-ficus);
   /* The solid button: deep orange (user 2026-12-17). */
   --primary: var(--color-flame-deep);
   --primary-hover: var(--color-flame-ink);
@@ -73,7 +82,7 @@
   .ctl { --h: 2rem; --pad: 0.875rem; --icon: 1rem; }
   @media (max-width: 639px) { .ctl { --pad: 0.75rem; } }
   /* A pill that starts with an icon: the words at its other end get the icon's room, so both ends look the same. */
-  :is(.ctl, .btn-primary, .chip):has(> :is(svg, img):first-child) { --pad: calc((var(--h) - var(--icon)) / 2); }
+  :is(.ctl, .btn-primary, .btn-secondary, .chip):has(> :is(svg, img):first-child) { --pad: calc((var(--h) - var(--icon)) / 2); }
 
   .btn-primary {
     --h: 2.5rem; --pad: 1.25rem; --icon: 1rem;
@@ -84,6 +93,16 @@
   .btn-primary:active:not(:disabled) { scale: 0.97; }
   @media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--primary-hover); } }
   .btn-primary:disabled { opacity: 0.5; cursor: default; }
+  /* The second button: a green outline, for an action that matters less than booking (user 2026-12-17). */
+  .btn-secondary {
+    --h: 2.5rem; --pad: 1.25rem; --icon: 1rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: var(--h); padding: 0 var(--text-edge);
+    border-radius: 9999px; font-size: 0.9375rem; line-height: 1.25rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    color: var(--color-ficus); box-shadow: inset 0 0 0 1.5px var(--color-ficus);
+    transition: background-color 0.15s, scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn-secondary:active:not(:disabled) { scale: 0.97; }
+  @media (hover: hover) and (pointer: fine) { .btn-secondary:hover { background: var(--color-ficus-tint); } }
   .btn-sm { --h: 2rem; --pad: 1rem; }
   .btn-lg { --h: 3rem; --pad: 1.5rem; font-size: 1rem; }
 
@@ -95,13 +114,13 @@
   }
 }
 /* The words' room: --pad plus what the round end takes from them, r(1 − π/4) with r = h / 2. */
-:is(.ctl, .btn-primary, .chip, .pill-text) {
+:is(.ctl, .btn-primary, .btn-secondary, .chip, .pill-text) {
   --edge-bw: var(--bw); --text-edge: calc(var(--pad) + var(--h) / 2 * (1 - pi / 4) - var(--bw));
 }
 /* An icon at an end sits concentric with the round end. */
-:is(.ctl, .btn-primary, .chip) > :is(svg, img):first-child { margin-inline-start: calc((var(--h) - var(--icon)) / 2 - var(--edge-bw) - var(--text-edge)); }
-:is(.ctl, .btn-primary, .chip) > :is(svg, img):last-child:where(:not(:first-child)) { margin-inline-end: calc((var(--h) - var(--icon)) / 2 - var(--edge-bw) - var(--text-edge)); }
-:is(.ctl, .btn-primary, .chip) > svg { width: var(--icon); height: var(--icon); flex-shrink: 0; }
+:is(.ctl, .btn-primary, .btn-secondary, .chip) > :is(svg, img):first-child { margin-inline-start: calc((var(--h) - var(--icon)) / 2 - var(--edge-bw) - var(--text-edge)); }
+:is(.ctl, .btn-primary, .btn-secondary, .chip) > :is(svg, img):last-child:where(:not(:first-child)) { margin-inline-end: calc((var(--h) - var(--icon)) / 2 - var(--edge-bw) - var(--text-edge)); }
+:is(.ctl, .btn-primary, .btn-secondary, .chip) > svg { width: var(--icon); height: var(--icon); flex-shrink: 0; }
 /* In the components layer, so a utility can still tune one control (text-[15px], [--well:transparent]). */
 @layer components {
   .ctl {
@@ -117,12 +136,12 @@
   .ctl:disabled, .ctl:disabled:hover { background: var(--well); color: #a8a29e; cursor: not-allowed; }
 }
 /* A pill showing only its icon is a circle. */
-:is(.ctl, .btn-primary, .chip).pill-icon { padding-inline: calc((var(--h) - var(--icon)) / 2 - var(--bw)); justify-content: center; }
-:is(.ctl, .btn-primary, .chip).pill-icon > :is(svg, img) { margin-inline: 0; }
+:is(.ctl, .btn-primary, .btn-secondary, .chip).pill-icon { padding-inline: calc((var(--h) - var(--icon)) / 2 - var(--bw)); justify-content: center; }
+:is(.ctl, .btn-primary, .btn-secondary, .chip).pill-icon > :is(svg, img) { margin-inline: 0; }
 /* Touch screens: every pill catches taps in at least 44 × 44 px, while it looks as before. */
-@layer components { @media (pointer: coarse) { :is(.ctl, .btn-primary, .chip, .tap):is(button, a, label) { position: relative; } } }
+@layer components { @media (pointer: coarse) { :is(.ctl, .btn-primary, .btn-secondary, .chip, .tap):is(button, a, label) { position: relative; } } }
 @media (pointer: coarse) {
-  :is(.ctl, .btn-primary, .chip, .tap):is(button, a, label)::after {
+  :is(.ctl, .btn-primary, .btn-secondary, .chip, .tap):is(button, a, label)::after {
     content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%;
   }
 }

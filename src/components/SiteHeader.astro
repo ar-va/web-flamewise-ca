@@ -23,7 +23,7 @@ const after = [
   { href: '/faq', label: 'FAQ' },
   { href: '/shop', label: 'Shop' },
 ];
-const link = 'text-stone-600 hover:text-ink transition-colors aria-[current=page]:text-flame-deep';
+const link = 'text-stone-600 hover:text-ink transition-colors aria-[current=page]:text-ficus';
 const contact = [
   { href: 'tel:647-424-2321', label: '647-424-2321', icon: 'phone' },
   { href: 'mailto:tattoo@flamewise.ca', label: 'tattoo@flamewise.ca', icon: 'mail' },
@@ -106,6 +106,9 @@ const contact = [
 </div>
 
 <script>
+  // Menus open and close like ar-va.com's (src/scripts/grow.ts).
+  import { growFrom, shrinkTo } from '../scripts/grow';
+
   // --header-h tells the toolbar where to stick and anchor jumps where to stop; data-page-top drops the frost at the top.
   const bar = document.querySelector<HTMLElement>('[data-site-header]');
   if (bar) {
@@ -134,7 +137,10 @@ const contact = [
   const menu = document.getElementById('site-menu');
   if (toggle && menu) {
     const setMenu = (open: boolean) => {
-      menu.classList.toggle('hidden', !open);
+      if (open === (toggle.getAttribute('aria-expanded') === 'true')) return;
+      // It grows from the button and shrinks back into it (instant from the keyboard or with reduced motion).
+      if (open) { menu.classList.remove('hidden'); growFrom(menu, toggle); }
+      else shrinkTo(menu, toggle, () => menu.classList.add('hidden'));
       toggle.setAttribute('aria-expanded', String(open));
       toggle.querySelector('[data-icon="open"]')?.classList.toggle('hidden', open);
       toggle.querySelector('[data-icon="close"]')?.classList.toggle('hidden', !open);

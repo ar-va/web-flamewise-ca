@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import ArtistCard from '../components/ArtistCard.astro';
-import StudioAtAGlance from '../components/StudioAtAGlance.astro';
+import StudioFacts from '../components/StudioFacts.astro';
 import BeforeYouBook from '../components/BeforeYouBook.astro';
 import { getCollection } from 'astro:content';
 
@@ -79,8 +79,8 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
 
 <BaseLayout title="About">
   <section class="max-w-[2000px] w-full mx-auto px-4 sm:px-6 pt-8 md:pt-14 pb-12 md:pb-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 lg:gap-y-10 items-start">
+      <div class="lg:col-span-5 lg:row-start-1">
         <h1 class="font-display text-[56px] md:text-[64px] lg:text-[84px] font-normal text-ink leading-[1.02] tracking-[-0.005em] text-balance mb-5">
           About<br /> Flame Wise
         </h1>
@@ -94,19 +94,21 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
       </div>
 
       <!-- The intro names what people worry about; "Before you book", under the artists, answers each (user 2026-12-17). -->
-      <div class="lg:col-span-6 lg:col-start-7 max-w-[62ch] lg:pt-3">
+      <div class="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 max-w-[62ch] lg:pt-3">
         <p class="text-xl md:text-[22px] leading-[1.55] text-stone-700 text-pretty">
           If you’re planning a tattoo, you’re probably wondering whether the studio is really clean, whether the artist will understand your idea, and whether anyone will take the time to listen. We have built Flame Wise around those questions since 2019, first in Mississauga and, since November 2021, in Toronto.
         </p>
-        <a href="#before-you-book" class="ctl mt-7 [--h:2.5rem] [--pad:1.125rem] text-[15px]">
+        <a href="#before-you-book" class="btn-secondary mt-7">
           <span>See how we answer them</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
         </a>
       </div>
-    </div>
 
-    <div class="mt-14 lg:mt-20">
-      <StudioAtAGlance residents={residentArtists.length} guests={guestArtists.length} />
+      <!-- The studio in four pills (user 2026-12-17: clean and minimal): under the heading on laptops, where it had
+           empty space, and after the intro on phones and tablets. The counts come from the artist files. -->
+      <div class="lg:col-span-5 lg:row-start-2">
+        <StudioFacts artists={allArtists.length} styles={stylesByCount.length} />
+      </div>
     </div>
   </section>
 
@@ -119,7 +121,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
           <button type="button" id="filter-toggle-btn" aria-expanded="false" aria-controls="filter-dropdown" class="ctl shrink-0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
             <span>Filters</span>
-            <span id="filter-badge" class="hidden min-w-5 h-5 px-1.5 rounded-full bg-flame-deep text-white text-xs font-semibold leading-5 text-center">0</span>
+            <span id="filter-badge" class="hidden min-w-5 h-5 px-1.5 rounded-full bg-ficus text-white text-xs font-semibold leading-5 text-center">0</span>
           </button>
 
           <!-- Grid or list: two round icon buttons in one well. -->
@@ -141,7 +143,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
           <button type="button" id="reset-filters" class="hidden ctl shrink-0">Clear</button>
         </div>
 
-        <div id="filter-dropdown" role="group" aria-labelledby="filter-dropdown-title" class="toolbar-panel glass glass-dense absolute top-[calc(100%+0.5rem)] left-0 w-full md:w-[30rem] z-50 p-4 rounded-3xl hidden opacity-0 scale-[0.98] origin-top-left pointer-events-none transition-[opacity,scale] duration-150">
+        <div id="filter-dropdown" role="group" aria-labelledby="filter-dropdown-title" class="toolbar-panel glass glass-dense absolute top-[calc(100%+0.5rem)] left-0 w-full md:w-[30rem] z-50 p-4 rounded-3xl hidden">
           <div class="flex items-center justify-between mb-3 pl-1">
             <h3 id="filter-dropdown-title" class="text-sm font-semibold text-ink">Styles</h3>
             <button type="button" id="close-dropdown-btn" aria-label="Close styles" class="ctl pill-icon [--h:1.75rem] [--icon:0.875rem]">
@@ -173,7 +175,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
           <p class="text-base text-stone-500 mb-7 max-w-md mx-auto leading-relaxed text-pretty">
             We couldn't find <span class="font-semibold text-ink" id="search-term-display"></span> in your currently selected filters.
           </p>
-          <button type="button" id="clear-filters-show-results-btn" class="btn-primary">Clear filters</button>
+          <button type="button" id="clear-filters-show-results-btn" class="btn-secondary">Clear filters</button>
         </div>
         <div id="no-results-msg" class="hidden flex flex-col items-center">
           <h3 class="font-display text-4xl text-ink mb-3">No artists found</h3>
@@ -243,12 +245,12 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
                     <p class="text-sm text-stone-500 leading-relaxed mt-0.5">
                       {artist.data.styles.map((style, i) => (
                         <Fragment>
-                          <button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>
+                          <button type="button" class="style-clickable hover:text-ficus transition-colors cursor-pointer" data-style={style}>{style}</button>
                           {i < artist.data.styles.length - 1 && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}
                         </Fragment>
                       ))}
                     </p>
-                    <a href={`https://instagram.com/${artist.data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="text-[13px] text-stone-500 hover:text-flame-deep transition-colors mt-2 inline-flex items-center gap-1.5">
+                    <a href={`https://instagram.com/${artist.data.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" class="text-[13px] text-stone-500 hover:text-ficus transition-colors mt-2 inline-flex items-center gap-1.5">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                       <span class="sr-only">Instagram: </span>{artist.data.instagram}
                     </a>
@@ -279,6 +281,9 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
 </BaseLayout>
 
 <script>
+  // The Styles panel opens and closes like ar-va.com's menus (src/scripts/grow.ts).
+  import { growFrom, shrinkTo } from '../scripts/grow';
+
   document.addEventListener('DOMContentLoaded', () => {
     // Layout Toggle Elements
     const btnGridView = document.getElementById('btn-grid-view');
@@ -405,19 +410,14 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
 
     // Filter Dropdown Logic
     const toggleDropdown = (state?: boolean) => {
-      dropdownOpen = state !== undefined ? state : !dropdownOpen;
-      toggleBtn?.setAttribute('aria-expanded', String(dropdownOpen));
-      if (dropdownOpen) {
-        dropdown?.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          dropdown?.classList.remove('opacity-0', 'scale-[0.98]', 'pointer-events-none');
-          dropdown?.classList.add('opacity-100', 'scale-100');
-        });
-      } else {
-        dropdown?.classList.remove('opacity-100', 'scale-100');
-        dropdown?.classList.add('opacity-0', 'scale-[0.98]', 'pointer-events-none');
-        setTimeout(() => dropdown?.classList.add('hidden'), 200);
-      }
+      const open = state ?? !dropdownOpen;
+      if (open === dropdownOpen) return;
+      dropdownOpen = open;
+      toggleBtn?.setAttribute('aria-expanded', String(open));
+      if (!dropdown) return;
+      // It grows from the Filters button and shrinks back into it (instant from the keyboard or with reduced motion).
+      if (open) { dropdown.classList.remove('hidden'); growFrom(dropdown, toggleBtn); }
+      else shrinkTo(dropdown, toggleBtn, () => dropdown.classList.add('hidden'));
     };
 
     toggleBtn?.addEventListener('click', (e) => {
@@ -493,7 +493,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
           
           const clearAllTextBtn = document.createElement('button');
           clearAllTextBtn.type = 'button';
-          clearAllTextBtn.className = 'text-sm font-medium text-flame-deep underline-offset-4 hover:underline ml-1.5 cursor-pointer';
+          clearAllTextBtn.className = 'text-sm font-medium text-ficus underline-offset-4 hover:underline ml-1.5 cursor-pointer';
           clearAllTextBtn.textContent = 'Clear all';
           clearAllTextBtn.addEventListener('click', (e) => {
             e.stopPropagation();

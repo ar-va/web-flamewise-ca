@@ -39,14 +39,14 @@ const instagram = data.instagram.replace('@', '');
       <h3 class="font-semibold text-ink text-[15px] md:text-base leading-snug mb-0.5 truncate">{data.name}</h3>
       <p class="card-styles text-[13px] text-stone-500 mb-2.5 leading-relaxed line-clamp-2">
         {displayStyles.map((style, i) => (
-          <Fragment><button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>{(i < displayStyles.length - 1 || extraCount > 0) && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}</Fragment>
+          <Fragment><button type="button" class="style-clickable hover:text-ficus transition-colors cursor-pointer" data-style={style}>{style}</button>{(i < displayStyles.length - 1 || extraCount > 0) && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}</Fragment>
         ))}
         {extraCount > 0 && (
           <span class="style-expander">
-            <button type="button" class="expand-btn text-flame-deep font-medium hover:underline underline-offset-2 cursor-pointer" aria-label={`+${extraCount} more styles by ${data.name}`}>+{extraCount} more</button>
+            <button type="button" class="expand-btn text-ficus font-medium hover:underline underline-offset-2 cursor-pointer" aria-label={`+${extraCount} more styles by ${data.name}`}>+{extraCount} more</button>
             <span class="hidden-styles hidden">
               {hiddenStyles.map((style, i) => (
-                <Fragment><button type="button" class="style-clickable hover:text-flame-deep transition-colors cursor-pointer" data-style={style}>{style}</button>{i < hiddenStyles.length - 1 && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}</Fragment>
+                <Fragment><button type="button" class="style-clickable hover:text-ficus transition-colors cursor-pointer" data-style={style}>{style}</button>{i < hiddenStyles.length - 1 && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}</Fragment>
               ))}
             </span>
           </span>
@@ -54,7 +54,7 @@ const instagram = data.instagram.replace('@', '');
       </p>
     </div>
     <div class="mt-auto">
-      <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[13px] text-stone-500 hover:text-flame-deep transition-colors">
+      <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[13px] text-stone-500 hover:text-ficus transition-colors">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
         <span class="sr-only">Instagram: </span>{data.instagram}
       </a>

@@ -1,0 +1,15 @@
+---
+// Every style as a pill with its number of artists, most first, the same pills as the Styles filter in the toolbar.
+// Pressing one shows that style's artists (artists.astro's script, through data-chart-style).
+interface Props { styles: [string, number][] }
+const { styles } = Astro.props;
+---
+<ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Styles">
+  {styles.map(([name, n]) => (
+    <li>
+      <button type="button" data-chart-style={name} class="ctl" title={`Show the ${n === 1 ? 'artist who does' : `${n} artists who do`} ${name}`}>
+        {name} <span class="opacity-60 font-normal tabular-nums">{n}<span class="sr-only"> {n === 1 ? 'artist' : 'artists'}</span></span>
+      </button>
+    </li>
+  ))}
+</ul>
