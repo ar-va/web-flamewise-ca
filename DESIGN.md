@@ -21,11 +21,51 @@ typography:
     fontWeight: 400
     lineHeight: 1.02
     letterSpacing: "-0.005em"
+  display-tablet:
+    fontFamily: "Fifty Fifty, serif"
+    fontSize: "64px"
+    fontWeight: 400
+    lineHeight: 1.02
+  display-phone:
+    fontFamily: "Fifty Fifty, serif"
+    fontSize: "56px"
+    fontWeight: 400
+    lineHeight: 1.02
+  initial:
+    fontFamily: "Fifty Fifty, serif"
+    fontSize: "88px"
+    fontWeight: 400
+    lineHeight: 1
   headline:
     fontFamily: "Fifty Fifty, serif"
     fontSize: "52px"
     fontWeight: 400
     lineHeight: 1
+  headline-phone:
+    fontFamily: "Fifty Fifty, serif"
+    fontSize: "44px"
+    fontWeight: 400
+    lineHeight: 1
+  question:
+    fontFamily: "Fifty Fifty, serif"
+    fontSize: "48px"
+    fontWeight: 400
+    lineHeight: 1.02
+  question-phone:
+    fontFamily: "Fifty Fifty, serif"
+    fontSize: "40px"
+    fontWeight: 400
+    lineHeight: 1.02
+  year:
+    fontFamily: "Fifty Fifty, serif"
+    fontSize: "28px"
+    fontWeight: 400
+    lineHeight: 1
+  lead:
+    fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 400
+    lineHeight: 1.55
   body:
     fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
     fontSize: "17px"
@@ -36,6 +76,15 @@ typography:
     fontSize: "16px"
     fontWeight: 600
     lineHeight: 1.375
+  body-small:
+    fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.375
+  meta:
+    fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
   control:
     fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
     fontSize: "14px"
@@ -46,6 +95,7 @@ typography:
     fontWeight: 600
 rounded:
   pill: "9999px"
+  header-pill: "32px"
   panel: "24px"
   photo: "16px"
   field: "12px"
@@ -152,7 +202,12 @@ short, so it runs a size larger than a typical sans: nothing below 12px, and hin
 - **Display** (400, 56px on phones, 64px on tablets, 84px on laptops, line-height 1.02): page titles.
 - **Headline** (400, 44px on phones, 52px up, line-height 1): section titles (Spotlight, Resident Specialists, Tell us
   your idea).
+- **Question** (400, 40px on phones, 48px up, line-height 1.02): the client's questions in "Before you book".
+- **Year** (400, 28px): timeline years and small result titles. **Initial** (88px): the letter shown when an artist
+  has no photo.
+- **Lead** (400, 20px on phones, 22px up, line-height 1.55): the About intro; the answer's first line (500, in Ink).
 - **Body** (400, 16px on phones, 17px up, line-height 1.65, at most 62ch): paragraphs, in Ink Muted.
+- **Body small** (15px) for captions, the menu and the solid button; **Meta** (13px) for hints, styles and handles.
 - **Title** (600, 15 to 16px): artists' names, panel titles.
 - **Control** (500, 14px; 600, 15px on the solid button): words on pills, and the menu (500, 15px).
 - **Label** (600, 12px): chips (Owner, Spotlight, Guest, New) and counts.
@@ -185,7 +240,7 @@ coloured shadow.
 ## Shapes
 
 Round ends on every control (9999px), soft corners on what holds content: 16px on photos, 24px on glass panels, 12px on
-form fields and menu items. Nothing is square, and nothing uses a corner between those steps.
+form fields and menu items. The phone header pill has 32px corners. Nothing is square, and nothing uses a corner between those steps.
 
 ## Components
 
@@ -219,6 +274,20 @@ Deep for the current page), Get a quote on the right. At the top of the page it 
 frosts, with a 1.5px glowing rim along its bottom. On phones it becomes a glass pill 12px from the top. About us opens a
 glass dropdown; below 1024px the whole menu opens in a glass panel.
 
+### At a glance
+Under the About intro, three graphics in a row (stacked on phones), each under a hairline: the awards as "100+" inside
+a Flame laurel; the artists as one small figure each, residents in Ink and guests in Flame, with a legend; the story
+as a timeline with Ink dots and the last one in Flame. Each graphic carries its own words; no bare big numbers.
+
+### Question rows ("Before you book")
+Rows between hairlines: the client's question as the heading on the left (Question size), the answer on the right, its
+first line in Lead weight 500 Ink, then Body. A row's graphic goes where its row has room: the two chairs (black and
+white, drawn as one padded line) under the first question, the styles chart across the full width of its row.
+
+### Styles chart
+A meter list: style name, a Flame bar on one scale for all styles (10px, square at the start, 4px rounded end), then
+the number, largest first, in two or three columns. Each row is a button that shows only that style's artists.
+
 ### Toolbar (signature)
 Filters, the grid/list switch and search in one glass pill that sticks under the header and fades out where the list
 ends. The styles panel and search suggestions open from it as dense glass.
@@ -227,6 +296,7 @@ ends. The styles panel and search suggestions open from it as dense glass.
 
 ### Do:
 - **Do** use Fifty Fifty only for headings, regular weight, sentence case.
+- **Do** put the client's own question in the heading itself, with no small label above it.
 - **Do** use Flame Deep (#B9510A) for any orange text under 24px, and Flame Ink (#9A4309) for words on Flame Tint.
 - **Do** build every new button from `.btn-primary`, `.ctl` or `.chip`, tuned only through `--h`, `--pad` and `--icon`.
 - **Do** put anything that floats over content on the glass recipe, and leave its rim clear.

@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import ArtistCard from '../components/ArtistCard.astro';
+import StudioAtAGlance from '../components/StudioAtAGlance.astro';
+import BeforeYouBook from '../components/BeforeYouBook.astro';
 import { getCollection } from 'astro:content';
 
 const allArtists = await getCollection('artists');
@@ -71,19 +73,13 @@ processedArtists.forEach(artist => {
 });
 const alphabet = Object.keys(groupedArtists).sort();
 
-// The facts under the heading: only claims confirmed in PRODUCT.md. The artist count follows the artist files.
-const facts = [
-  { value: '100+', label: 'tattoo awards' },
-  { value: '5,000', label: 'tattoos done' },
-  { value: String(allArtists.length), label: 'resident and guest artists' },
-  { value: '2019', label: 'the year we started' },
-];
+// The styles chart in "Before you book": every style with its number of artists, most first.
+const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
 <BaseLayout title="About">
-  <section class="max-w-[2000px] w-full mx-auto px-4 sm:px-6 pt-8 md:pt-14 pb-10 md:pb-14">
+  <section class="max-w-[2000px] w-full mx-auto px-4 sm:px-6 pt-8 md:pt-14 pb-12 md:pb-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-
       <div class="lg:col-span-5">
         <h1 class="font-display text-[56px] md:text-[64px] lg:text-[84px] font-normal text-ink leading-[1.02] tracking-[-0.005em] text-balance mb-5">
           About<br /> Flame Wise
@@ -95,47 +91,22 @@ const facts = [
             <li class="text-ink font-medium" aria-current="page">About</li>
           </ol>
         </nav>
-
-        <!-- The studio in numbers: fills the column beside the text (user 2026-12-17). One row of four on tablets. -->
-        <dl class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-x-6 lg:gap-x-10 gap-y-8 mt-10 lg:mt-12 max-w-md md:max-w-none lg:max-w-md">
-          {facts.map((f) => (
-            <div class="flex flex-col-reverse gap-1.5 border-t border-stone-200 pt-4">
-              <dt class="text-[15px] text-stone-500 leading-snug">{f.label}</dt>
-              <dd class="font-display text-[48px] lg:text-[56px] leading-none text-ink">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-
       </div>
 
-      <div class="lg:col-span-6 lg:col-start-7 space-y-5 text-stone-600 text-base md:text-[17px] leading-[1.65] text-pretty max-w-[62ch] lg:pt-3">
-        <p>
-          Flame Wise Tattoo Collective is a progressive tattoo studio located in Toronto dedicated to excellence in cleanliness, safety, and customer satisfaction. We started in Mississauga in 2019 and moved to Toronto on November 29, 2021, staying strong through the tough times of the 2020 and 2021 lockdowns.
+      <!-- The intro names what people worry about; "Before you book", under the artists, answers each (user 2026-12-17). -->
+      <div class="lg:col-span-6 lg:col-start-7 max-w-[62ch] lg:pt-3">
+        <p class="text-xl md:text-[22px] leading-[1.55] text-stone-700 text-pretty">
+          If you’re planning a tattoo, you’re probably wondering whether the studio is really clean, whether the artist will understand your idea, and whether anyone will take the time to listen. We have built Flame Wise around those questions since 2019, first in Mississauga and, since November 2021, in Toronto.
         </p>
-        <p>
-          Equipped with the latest technology and staffed by world-class artists, we ensure a premium experience for every client. We are known for clean tattooing and a friendly place for artists, having won awards at tattoo conventions that showcase our commitment to exceptional craftsmanship.
-        </p>
-        <p>
-          Our vision is to become a leading tattoo studio in Canada, challenging traditional perceptions by offering a safe, clean, and professional environment. Our focus is entirely on you—making sure you have a great experience from planning your tattoo to taking care of it afterward.
-        </p>
-        <!-- Safety training, under the text: beside the numbers it made the left column the longer one. -->
-        <ul class="pt-2 space-y-3 text-[15px] leading-relaxed">
-          <li class="flex gap-3">
-            <svg class="mt-[3px] size-[18px] shrink-0 text-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Our tattoo artists are <a href="https://www.flamewise.ca/blog/bloodborne-pathogens-certification-why-your-artist-needs-it/" target="_blank" rel="noopener" class="text-flame-deep font-semibold underline-offset-4 hover:underline">bloodborne pathogen trained</a> for your safety.</span>
-          </li>
-          <li class="flex gap-3">
-            <svg class="mt-[3px] size-[18px] shrink-0 text-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 9v6"/><path d="M9 12h6"/></svg>
-            <span>Some staff are <a href="https://www.flamewise.ca/blog/first-aid-cpr-aed-certificate-ensuring-safe-and-professional-tattoo-services/" target="_blank" rel="noopener" class="text-flame-deep font-semibold underline-offset-4 hover:underline">First Aid certified</a> to ensure everyone’s well-being.</span>
-          </li>
-        </ul>
-        <div class="pt-1">
-          <a href="/about#awards" class="ctl [--h:2.5rem] [--pad:1.125rem] text-[15px]">
-            <span>Awards</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
+        <a href="#before-you-book" class="ctl mt-7 [--h:2.5rem] [--pad:1.125rem] text-[15px]">
+          <span>See how we answer them</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </a>
       </div>
+    </div>
+
+    <div class="mt-14 lg:mt-20">
+      <StudioAtAGlance residents={residentArtists.length} guests={guestArtists.length} />
     </div>
   </section>
 
@@ -299,6 +270,8 @@ const facts = [
     </section>
   </div>
 
+  <BeforeYouBook styles={stylesByCount} artists={allArtists.length} />
+
   <div class="max-w-6xl mx-auto px-4 mt-16 pb-20">
     <QuoteForm />
   </div>
@@ -405,6 +378,16 @@ const facts = [
           // The button is gone: keep keyboard focus on the first style it revealed.
           (expander.querySelector('.hidden-styles .style-clickable') as HTMLElement | null)?.focus();
         }
+      }
+
+      // A row of the styles chart ("Before you book"): show only that style's artists.
+      const chartRow = target.closest<HTMLElement>('[data-chart-style]');
+      if (chartRow?.dataset.chartStyle) {
+        activeStyles.clear();
+        activeStyles.add(chartRow.dataset.chartStyle);
+        updateGrid();
+        document.getElementById('views-wrapper')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        return;
       }
 
       if (target.classList.contains('style-clickable')) {

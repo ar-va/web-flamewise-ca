@@ -26,10 +26,20 @@ timeframe), so the studio can recommend the right artist.
 Four things together, all confirmed by the studio (2026-12-17):
 
 - **Safety and cleanliness.** The artists are trained in bloodborne pathogens, and some staff are First Aid
-  certified.
-- **Many artists, many styles.** A collective of 36 artists (33 resident, 3 guest on 2026-12-17) across about
-  15 styles. After a quote request, the studio recommends the artists who suit the idea.
-- **Award-winning work.** More than 100 tattoo awards.
+  certified. The chairs are white on purpose (black is the industry standard and hides dirt; white shows every mark,
+  like a chef's whites). Needles and other sharps are single-use; reusable equipment is disinfected with CaviCide (a
+  surface disinfectant: say "disinfected", never "sterilized"). When public health inspectors visit, the studio goes
+  through the specifics of tattooing with them, including what to look for in other studios, because the owner
+  thinks Canada's rules for tattooing leave too much out.
+- **Many artists, many styles.** A collective of 36 artists (33 resident, 3 guest on 2026-12-17) across 19 styles
+  (counted from the artist files; the page counts them on every build). Some styles are hard to find anywhere else
+  in Canada (owner; which ones not named yet). After a quote request, the studio recommends the artists who suit
+  the idea.
+- **Award-winning work.** More than 100 tattoo awards. The studio advises tattoo conventions on improving the
+  industry (conventions are not named, by the owner's choice) and pushes other studios to raise their standards.
+- **Designed for each person, never rushed.** Artists are artists first and take the time to shape each design to
+  the body and anatomy of the place it goes. The studio keeps adjusting until the client feels heard, and waits if
+  the client needs time to decide, even if that delays the appointment.
 - **A welcoming experience,** easy for first-timers: free consultations, refreshments and snacks at the studio,
   care from planning to healing.
 
@@ -80,6 +90,9 @@ Four things together, all confirmed by the studio (2026-12-17):
 
 - **Confirmed claims (2026-12-17):** 100+ tattoo awards; 5,000 tattoos done (the old site's "5000 Ideas
   Tattooed"); partner of Tattoodo.
+- **Declined claims (2026-12-17):** "sterilizes better than most medical clinics" (no proof on hand; an
+  inspection report or written protocol could support a comparison); "countless shows" and "the best of the best"
+  (use "100+ awards").
 - **Do not use:** the "GEM of Toronto" nomination (not confirmed), the included photoshoot (no longer
   offered), and any satisfaction rate (no figure on hand).
 - **History:** started in Mississauga in 2019, moved to Toronto on November 29, 2021, through the 2020 and

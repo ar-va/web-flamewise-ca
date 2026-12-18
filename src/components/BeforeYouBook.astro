@@ -1,0 +1,119 @@
+---
+// "Before you book": the questions people ask before choosing a studio, each answered by how Flame Wise works
+// (user 2026-12-17). The question is the heading, the answer starts under it. Claims are the studio's own, confirmed
+// 2026-12-17 (see PRODUCT.md). The styles chart filters the artists above it (artists.astro's script).
+interface Props {
+  styles: [string, number][]; // style and how many artists do it, most first
+  artists: number;
+}
+const { styles, artists } = Astro.props;
+const most = Math.max(...styles.map(([, n]) => n));
+
+const heading = 'lg:col-span-5 font-display text-[40px] md:text-[48px] font-normal leading-[1.02] text-ink text-balance';
+const answer = 'lg:col-span-6 lg:col-start-7 max-w-[62ch]';
+const lead = 'text-xl md:text-[22px] leading-snug text-ink font-medium mb-4 text-pretty';
+const body = 'space-y-4 text-stone-600 text-base md:text-[17px] leading-[1.65] text-pretty';
+const link = 'text-flame-deep font-semibold underline-offset-4 hover:underline';
+const row = 'grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-5 py-10 md:py-14';
+
+// A tattoo chair seen from the side: backrest, seat and leg rest as one padded line, on a pedestal.
+const chairTop = 'M22 30L58 60L104 60L138 74';
+---
+
+<section id="before-you-book" class="max-w-[2000px] w-full mx-auto px-4 sm:px-6 pt-10 md:pt-14 pb-6">
+  <h2 class="font-display text-[44px] md:text-[52px] font-normal leading-none text-ink mb-8 md:mb-12">Before you book</h2>
+
+  <div class="border-t border-stone-200 divide-y divide-stone-200">
+    <article class={row}>
+      <div class="lg:col-span-5 flex flex-col gap-8">
+        <h3 class={heading.replace('lg:col-span-5 ', '')}>Is it really clean?</h3>
+        <!-- The two chairs: the reason the studio's are white. -->
+        <figure class="grid grid-cols-2 gap-4 max-w-sm">
+          <div>
+            <svg viewBox="0 0 160 104" class="w-full h-auto" aria-hidden="true">
+              <path d={chairTop} fill="none" stroke="#292525" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="76" y="66" width="8" height="24" fill="#292525" />
+              <rect x="54" y="90" width="52" height="7" rx="3.5" fill="#292525" />
+            </svg>
+            <figcaption class="mt-2 text-[14px] text-stone-500 leading-snug">The usual black chair hides dirt.</figcaption>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 104" class="w-full h-auto" aria-hidden="true">
+              <path d={chairTop} fill="none" stroke="#292525" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d={chairTop} fill="none" stroke="#fff" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="76" y="66" width="8" height="24" fill="#292525" />
+              <rect x="54" y="90" width="52" height="7" rx="3.5" fill="#292525" />
+            </svg>
+            <figcaption class="mt-2 text-[14px] text-stone-500 leading-snug">Our white chair shows every mark.</figcaption>
+          </div>
+        </figure>
+      </div>
+      <div class={answer}>
+        <p class={lead}>White chairs, so you can see that it is.</p>
+        <div class={body}>
+          <p>Black chairs are the standard in tattoo studios, and on black you can’t tell how clean a chair really is. We chose white for the same reason a chef wears whites in the kitchen. Every mark shows, so every mark gets cleaned, and you can see that for yourself when you sit down.</p>
+          <p>Needles and other sharps are single-use. All reusable equipment is disinfected with CaviCide, a medical surface disinfectant. Our artists are trained in <a href="https://www.flamewise.ca/blog/bloodborne-pathogens-certification-why-your-artist-needs-it/" target="_blank" rel="noopener" class={link}>bloodborne pathogens</a>, and some staff are <a href="https://www.flamewise.ca/blog/first-aid-cpr-aed-certificate-ensuring-safe-and-professional-tattoo-services/" target="_blank" rel="noopener" class={link}>First Aid certified</a>.</p>
+          <p>We think Canada’s rules for tattoo studios leave too much out. When public health inspectors visit, we go through the specifics of tattooing with them, including what to look for in other studios.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class={row}>
+      <h3 class={heading}>Will the artist get my idea?</h3>
+      <div class={answer}>
+        <p class={lead}>Every design is drawn to fit your body.</p>
+        <div class={body}>
+          <p>Our artists are artists first. They take the time to perfect each design, shaping it to the curves, muscles and proportions of the place it’s going, so it suits your body and nobody else’s. It starts with a free consultation, where you talk your idea through together.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class={row}>
+      <h3 class={heading}>Will anyone listen to me?</h3>
+      <div class={answer}>
+        <p class={lead}>We listen, and we don’t rush you.</p>
+        <div class={body}>
+          <p>A tattoo is permanent, so we don’t hurry it. We keep adjusting the size, placement and details with you until the design feels like yours. If you need more time to decide, we wait, even if that moves your appointment back.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class={row}>
+      <h3 class={heading}>Can they do my style?</h3>
+      <div class={answer}>
+        <p class={lead}>{styles.length} styles, and an artist for yours.</p>
+        <div class={body}>
+          <p>Our {artists} resident and guest artists work in {styles.length} styles, from fine line and floral to anime and Japanese traditional. Some of them are hard to find anywhere else in Canada. Pick a style below to see who does it, or tell us your idea and we’ll recommend the artists who suit it.</p>
+        </div>
+      </div>
+      <!-- Styles by number of artists, most first, on one scale; each row shows that style's artists above. -->
+      <div class="lg:col-span-12 mt-4">
+        <p id="styles-chart-title" class="text-[14px] text-stone-500 mb-3">Artists per style</p>
+        <ul class="sm:columns-2 xl:columns-3 gap-x-12" aria-labelledby="styles-chart-title">
+          {styles.map(([name, n]) => (
+            <li class="break-inside-avoid">
+              <button type="button" data-chart-style={name} aria-label={`${name}: ${n} ${n === 1 ? 'artist' : 'artists'}. Show ${n === 1 ? 'this artist' : 'them'}`} title={`${n} ${n === 1 ? 'artist does' : 'artists do'} ${name}`} class="grid grid-cols-[minmax(0,10rem)_1fr] items-center gap-3 w-full py-1.5 pointer-coarse:py-2.5 px-2 -mx-2 rounded-lg text-left cursor-pointer transition-colors hover:bg-(--well)">
+                <span class="text-[15px] text-stone-700 truncate">{name}</span>
+                <!-- The bar, on one scale for every style (the most common fills the room left by its number), then the number. -->
+                <span class="flex items-center gap-2" aria-hidden="true">
+                  <span class="block h-2.5 rounded-r-[4px] bg-flame" style={`width: calc((100% - 2.5rem) * ${(n / most).toFixed(3)})`}></span>
+                  <span class="text-[14px] text-stone-500 tabular-nums">{n}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+
+    <article class={row}>
+      <h3 class={heading}>Is the work any good?</h3>
+      <div class={answer}>
+        <p class={lead}>More than 100 awards at tattoo conventions.</p>
+        <div class={body}>
+          <p>We also advise tattoo conventions on improving the industry, and we push other studios to raise their standards.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T23:42:15+00:00",
+  "generatedAt": "2026-12-18T03:55:19+00:00",
   "title": "Design System: Flame Wise Tattoo Collective",
   "extensions": {
     "colorMeta": {
@@ -209,6 +209,46 @@
       "label": {
         "displayName": "Label",
         "purpose": "Chips and counts; the smallest size allowed."
+      },
+      "display-tablet": {
+        "displayName": "Display (tablet)",
+        "purpose": "Page titles from 768px."
+      },
+      "display-phone": {
+        "displayName": "Display (phone)",
+        "purpose": "Page titles on phones."
+      },
+      "initial": {
+        "displayName": "Initial",
+        "purpose": "The letter shown when an artist has no photo."
+      },
+      "headline-phone": {
+        "displayName": "Headline (phone)",
+        "purpose": "Section titles on phones."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "The client's questions in Before you book."
+      },
+      "question-phone": {
+        "displayName": "Question (phone)",
+        "purpose": "The questions on phones."
+      },
+      "year": {
+        "displayName": "Year",
+        "purpose": "Timeline years, small result titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The About intro and each answer's first line."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Captions, the menu and the solid button."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Hints, styles and Instagram handles."
       }
     },
     "shadows": [
@@ -341,6 +381,7 @@
     ],
     "dos": [
       "**Do** use Fifty Fifty only for headings, regular weight, sentence case.",
+      "**Do** put the client's own question in the heading itself, with no small label above it.",
       "**Do** use Flame Deep (#B9510A) for any orange text under 24px, and Flame Ink (#9A4309) for words on Flame Tint.",
       "**Do** build every new button from `.btn-primary`, `.ctl` or `.chip`, tuned only through `--h`, `--pad` and `--icon`.",
       "**Do** put anything that floats over content on the glass recipe, and leave its rim clear.",
