@@ -189,7 +189,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         {featuredArtists.length > 0 && (
           <div id="new-artists-section" class="mb-20 transition-opacity duration-300 max-w-[2000px] mx-auto">
             <h2 class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3" id="featured-title">{featuredTitle}</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-12" id="new-artists-grid">
+            <div class="grid grid-cols-3 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-8 lg:gap-y-12" id="new-artists-grid">
               {featuredArtists.map((artist) => <ArtistCard artist={artist} />)}
             </div>
           </div>
@@ -197,7 +197,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
 
         <div id="main-artists-section" class="mb-24 transition-opacity duration-300 max-w-[2000px] mx-auto">
           <h2 id="main-section-title" class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3">Resident Specialists</h2>
-          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-12 relative z-10" id="main-artists-grid">
+          <div class="grid grid-cols-3 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-8 lg:gap-y-12 relative z-10" id="main-artists-grid">
             {residentArtists.map((artist) => <ArtistCard artist={artist} />)}
 
             <div id="limited-results-card" class="hidden flex flex-col bg-stone-50 border border-stone-200 h-full items-center justify-center gap-3 p-5 text-center min-h-[250px] opacity-0 transition-opacity duration-150 rounded-(--photo-radius)">
@@ -210,7 +210,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         {guestArtists.length > 0 && (
           <div id="guest-artists-section" class="mb-24 transition-opacity duration-300 max-w-[2000px] mx-auto">
             <h2 id="guest-section-title" class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3">Attending Specialists</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-12 relative z-10" id="guest-artists-grid">
+            <div class="grid grid-cols-3 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-8 lg:gap-y-12 relative z-10" id="guest-artists-grid">
               {guestArtists.map((artist) => <ArtistCard artist={artist} />)}
             </div>
           </div>
@@ -237,15 +237,15 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
                   <div class="list-artist-item flex flex-col gap-1 transition-opacity duration-150" data-styles={artist.data.styles.join(',')} data-name={artist.data.name.toLowerCase()} data-ig={artist.data.instagram.toLowerCase()}>
                     <h4 class="font-semibold text-ink text-base leading-snug mb-0.5 flex items-center flex-wrap gap-1.5">
                       {artist.data.name}
-                      {artist.isOwner && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs bg-(--well) text-stone-700">Owner</span>}
-                      {artist.status === 'Guest' && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs bg-(--well) text-stone-700">Guest</span>}
-                      {artist.isSpotlight && <span class="chip [--h:1.25rem] [--pad:0.5rem] [--icon:0.625rem] text-xs bg-ink text-white"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Spotlight</span>}
-                      {artist.isNew && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs bg-(--well) text-stone-700">New</span>}
+                      {artist.isOwner && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs glass glass-dark text-white">Owner</span>}
+                      {artist.status === 'Guest' && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs glass glass-dark text-white">Guest</span>}
+                      {artist.isSpotlight && <span class="chip [--h:1.25rem] [--pad:0.5rem] [--icon:0.625rem] text-xs glass glass-dark text-white"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Spotlight</span>}
+                      {artist.isNew && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs glass glass-dark text-white">New</span>}
                     </h4>
                     <p class="text-sm text-stone-500 leading-relaxed mt-0.5">
                       {artist.data.styles.map((style, i) => (
                         <Fragment>
-                          <button type="button" class="style-clickable hover:text-ficus transition-colors cursor-pointer" data-style={style}>{style}</button>
+                          <button type="button" class="style-clickable text-left hover:text-ficus transition-colors cursor-pointer" data-style={style}>{style}</button>
                           {i < artist.data.styles.length - 1 && <span class="mx-1 text-stone-300 pointer-events-none" aria-hidden="true">·</span>}
                         </Fragment>
                       ))}

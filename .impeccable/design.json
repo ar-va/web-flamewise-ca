@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T04:31:43+00:00",
+  "generatedAt": "2026-12-18T04:35:27+00:00",
   "title": "Design System: Flame Wise Tattoo Collective",
   "extensions": {
     "colorMeta": {
@@ -436,7 +436,7 @@
       "**Do** use Flame Deep (#B9510A) for any orange text under 24px, and Flame Ink (#9A4309) for words on Flame Tint.",
       "**Do** build every new button from `.btn-primary`, `.btn-secondary`, `.ctl` or `.chip`, tuned only through `--h`, `--pad` and `--icon`.",
       "**Do** put anything that floats over content on the glass recipe, and leave its rim clear.",
-      "**Do** keep photo corners at 16px and the grid gap at 14px.",
+      "**Do** keep photo corners at 16px, and the artist grid at three a row with 8px gaps below 1024px, 14px from there.",
       "**Do** use the flame mark alone in the header, and the full lockup (with the orange \"tattoo collective\" tagline) where the name has room (`public/brand/flame-wise-horizontal-orange.png`)."
     ],
     "donts": [

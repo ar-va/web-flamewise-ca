@@ -111,6 +111,7 @@ spacing:
   gutter: "16px"
   gutter-wide: "24px"
   grid-gap: "14px"
+  grid-gap-narrow: "8px"
 components:
   button-primary:
     backgroundColor: "{colors.flame-deep}"
@@ -242,13 +243,11 @@ short, so it runs a size larger than a typical sans: nothing below 12px, and hin
 
 ## Layout
 
-Pages run full width to 2000px with a 16px gutter on phones and 24px from 640px up. The artists' grid uses a 14px column
-gap and 2 columns on phones up to 8 on wide screens. The hero splits from 1024px up: the title and the studio's numbers
-(a 2 × 2 grid of Display numerals over Ink Faint labels, each under a hairline) on the left, the text and its safety
-points on the right, both ending at about the same height. Below 1024px it stacks, with the numbers in one row of four
-on tablets.
-Breakpoints are Tailwind's (640, 768, 1024, 1280px). The header shows the full menu from 1024px; below that the menu
-opens in a panel. Phone, email and Instagram are under Contact us; on phones they close the menu.
+Pages run full width to 2000px with a 16px gutter on phones and 24px from 640px up. The artists' grid is three a row
+below 1024px, like an Instagram profile (user 2026-12-17), with 8px gaps, then 6 from 1024px and 8 from 1280px with 14px
+gaps; long names and handles end in an ellipsis instead of widening a column. The hero splits from 1024px up: the title,
+breadcrumb and the four fact pills on the left, the intro and its outline button on the right. Below 1024px it stacks,
+the pills after the intro.
 
 ## Elevation & Depth
 
@@ -259,6 +258,8 @@ shadow.
 - **Glass** (`0 0.5px 0.6px rgb(41 37 37 / 0.06), 0 1.8px 2.3px -0.5px rgb(41 37 37 / 0.07), 0 4.2px 5.3px -1.1px rgb(41 37 37 / 0.09), 0 9.7px 12.1px -1.6px rgb(41 37 37 / 0.1)`):
   the toolbar, menus, the phone header pill. Always with the glass fill (white at 0.85, or 0.94 for text-heavy panels),
   a nearly clear 1px border (rgb(41 37 37 / 0.08)) and `backdrop-filter: blur(18px) saturate(2.8)`.
+- **Dark glass** (`0 8px 24px -10px rgb(41 37 37 / 0.6)`): the toasts and the artist labels. Ink at 0.85 with a white rim
+  at 0.1, white words (about 9.4:1).
 
 ### Named Rules
 **The Glowing Rim Rule.** The glass's tint is painted inside its 1px border only, so the border shows the blurred,
@@ -284,8 +285,9 @@ Calm pills, one loud one per view.
   icons sit the same distance from the round end. Touch screens get 44px tap areas.
 
 ### Chips
-Short labels as small pills (24px on cards, 20px in the list view): Spotlight in Ink with white words and a star; Owner, Guest and New in
-white on cards and in the well in the list. Labels can't be pressed, so they carry no accent (user 2026-12-17).
+Short labels as small pills (24px on cards, 20px in the list view): Spotlight (with a star), Owner, Guest and New, in
+the toasts' dark glass with white words, over the photos and in the list alike (user 2026-12-17). Labels can't be
+pressed, so they carry no accent.
 
 ### Artist cards
 A portrait photo with 16px corners on a light stone backdrop, a chip in its corner, then the name (Title), the styles in
@@ -340,7 +342,7 @@ ends. The styles panel and search suggestions open from it as dense glass; the s
 - **Do** use Flame Deep (#B9510A) for any orange text under 24px, and Flame Ink (#9A4309) for words on Flame Tint.
 - **Do** build every new button from `.btn-primary`, `.btn-secondary`, `.ctl` or `.chip`, tuned only through `--h`, `--pad` and `--icon`.
 - **Do** put anything that floats over content on the glass recipe, and leave its rim clear.
-- **Do** keep photo corners at 16px and the grid gap at 14px.
+- **Do** keep photo corners at 16px, and the artist grid at three a row with 8px gaps below 1024px, 14px from there.
 - **Do** use the flame mark alone in the header, and the full lockup (with the orange "tattoo collective" tagline) where
   the name has room (`public/brand/flame-wise-horizontal-orange.png`).
 

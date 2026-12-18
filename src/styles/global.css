@@ -76,6 +76,8 @@
   --photo-radius: 1rem;
   --grid-gap-x: 0.875rem;
 }
+/* Three artists a row below laptop width, like an Instagram profile (user 2026-12-17): closer together there. */
+@media (max-width: 1023px) { :root { --grid-gap-x: 0.5rem; } }
 
 @property --bw { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @layer components {
@@ -171,7 +173,7 @@
 .glass-dense { background-color: rgb(255 255 255 / 0.94); }
 /* Dark glass, for the toasts (Toast.astro, from music.ar-va.com). Ink at 0.85, not ar-va's 0.5: over these white pages
    0.5 came out mid-grey and white words fell under 4.5:1. */
-.glass.glass-dark { background-color: rgb(41 37 37 / 0.85); border-color: rgb(255 255 255 / 0.1); box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.6); }
+.glass.glass-dark { background-color: rgb(41 37 37 / 0.85); border-color: rgb(255 255 255 / 0.1); box-shadow: 0 8px 24px -10px rgb(41 37 37 / 0.6); }
 /* A toast slides up from just below its spot, like Sonner. It animates `translate`, so a swipe (`transform`) takes over
    at once, even mid-way (from music.ar-va.com). */
 @keyframes toast-in { from { opacity: 0; translate: -50% 100%; } }
