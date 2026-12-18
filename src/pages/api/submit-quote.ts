@@ -27,6 +27,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const idea = data.get('idea');
   const timeframe = data.get('timeframe');
   const code = data.get('code');
+  const artist = data.get('artist');
 
   // Reference pictures, held to the form's own limits again here (5 files, 3 MB each, these types): a request can skip
   // the form's script.
@@ -56,6 +57,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
         <p><strong>Email:</strong> ${esc(email)}</p>
         <p><strong>Phone:</strong> ${esc(countryCode)} ${esc(phone)}</p>
         <hr />
+        <p><strong>Artist:</strong> ${esc(artist) || 'No preference'}</p>
         <p><strong>Tattoo Style:</strong> ${esc(style)}</p>
         <p><strong>Colour:</strong> ${esc(colour)}</p>
         <p><strong>Size:</strong> ${esc(size)}</p>

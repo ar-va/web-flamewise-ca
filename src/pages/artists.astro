@@ -237,7 +237,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
                 {groupedArtists[letter].map(artist => (
                   <div class="list-artist-item flex flex-col gap-1 transition-opacity duration-150" data-styles={artist.data.styles.join(',')} data-name={artist.data.name.toLowerCase()} data-ig={artist.data.instagram.toLowerCase()}>
                     <h4 class="font-semibold text-ink text-base leading-snug mb-0.5 flex items-center flex-wrap gap-1.5">
-                      {artist.data.name}
+                      <a href="#quote" data-ask-artist={artist.data.name} title={`Ask ${artist.data.name} for a quote`} class="hover:text-ficus transition-colors">{artist.data.name}<span class="sr-only">: ask for a quote</span></a>
                       {artist.isOwner && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs glass glass-dark text-white">Owner</span>}
                       {artist.status === 'Guest' && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs glass glass-dark text-white">Guest</span>}
                       {artist.isSpotlight && <span class="chip [--h:1.25rem] [--pad:0.5rem] [--icon:0.625rem] text-xs glass glass-dark text-white"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Spotlight</span>}

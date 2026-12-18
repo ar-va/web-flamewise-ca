@@ -299,7 +299,9 @@ hover. On hover the photo zooms 4% (not when motion is reduced).
 Pale stone fields (#FAFAF9) with a stone border and 12px corners, 16px text so phones don't zoom, the border turns Flame
 on focus. Labels 14px bold in near-ink (#292524); required marks and links in Flame Deep (the form is the booking step);
 hints 13px in Ink Faint. The file drop area is a dashed 16px-corner box with a small outline button, so Submit stays the
-form's only solid one.
+form's only solid one. Every field has a visible label tied to it (user 2026-12-18, critique). The country code is the
+browser's own select laid invisibly over its flag and code, so keyboards, screen readers and phones' pickers work;
+selects and the drop area show the Flame Deep focus ring when reached by keyboard.
 
 ### Navigation
 The header follows music.ar-va.com: the flame mark alone on the left, the menu centred (Ink Faint; Ink on hover and for

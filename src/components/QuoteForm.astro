@@ -1,10 +1,17 @@
 ---
 import Toast from './Toast.astro';
 // src/components/QuoteForm.astro
+import { getCollection } from 'astro:content';
 import { countries } from '../data/countries';
+// The artists and styles come from the artist files, so the form offers what the page shows.
+const artistFiles = await getCollection('artists');
+const artistNames = artistFiles.map((a) => a.data.name).sort((a, b) => a.localeCompare(b));
+const styleNames = [...new Set(artistFiles.flatMap((a) => a.data.styles))].sort((a, b) => a.localeCompare(b));
+const chevron = '<path d="m6 9 6 6 6-6"/>';
 ---
 
-<div class="max-w-4xl mx-auto px-4 py-8 bg-transparent">
+<!-- #quote: where "Get a quote" lands, on the heading. -->
+<div id="quote" class="max-w-4xl mx-auto px-4 py-8 bg-transparent">
   <div class="text-center mb-10">
     <h2 class="font-display text-[44px] md:text-[56px] font-normal leading-none text-ink mb-4">Tell us your idea</h2>
     <p class="text-base text-stone-600 max-w-lg mx-auto leading-relaxed text-pretty">
@@ -18,12 +25,12 @@ import { countries } from '../data/countries';
     <!-- Name Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
-        <label class="block text-sm font-bold text-stone-800 mb-1">Name <span class="text-flame-deep font-normal">(Required)</span></label>
-        <input type="text" name="firstName" placeholder="First Name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <label for="first-name" class="block text-sm font-bold text-stone-800 mb-1">First name <span class="text-flame-deep font-normal">(Required)</span></label>
+        <input type="text" name="firstName" id="first-name" autocomplete="given-name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
       <div>
-        <label class="block text-sm font-bold text-stone-800 mb-1 opacity-0 hidden sm:block">Last Name</label>
-        <input type="text" name="lastName" placeholder="Last Name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <label for="last-name" class="block text-sm font-bold text-stone-800 mb-1">Last name</label>
+        <input type="text" name="lastName" id="last-name" autocomplete="family-name" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
@@ -31,53 +38,52 @@ import { countries } from '../data/countries';
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <!-- Email Field -->
       <div>
-        <label class="block text-sm font-bold text-stone-800 mb-1">Email <span class="text-flame-deep font-normal">(Required)</span></label>
-        <input type="email" name="email" id="email-input" placeholder="e.g. tattoo@flamewise.ca" required 
+        <label for="email-input" class="block text-sm font-bold text-stone-800 mb-1">Email <span class="text-flame-deep font-normal">(Required)</span></label>
+        <input type="email" name="email" id="email-input" autocomplete="email" placeholder="e.g. tattoo@flamewise.ca" required 
                pattern="[^@]+@[^@]+\.[^@]{2,}" title="An address like name@example.com"
                class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
         <p class="text-[13px] text-stone-500 mt-1">For communication. Check your spam folder regularly.</p>
       </div>
 
-      <!-- Phone Field with Clickable Emoji Flag Modal Selector -->
+      <!-- Phone: the country is the browser's own list (keyboard, screen readers, phones' pickers), shown as flag and code. -->
       <div>
-        <label class="block text-sm font-bold text-stone-800 mb-1">Phone <span class="text-flame-deep font-normal">(Required)</span></label>
+        <label for="phone-input" class="block text-sm font-bold text-stone-800 mb-1">Phone <span class="text-flame-deep font-normal">(Required)</span></label>
         <div class="flex gap-2">
-          
-          <!-- Code Input Wrapper with Clickable Flag -->
-          <div class="relative flex items-center bg-stone-50 border border-stone-200 rounded-xl px-3 w-32 focus-within:border-flame transition-colors shrink-0">
-            <button type="button" id="flag-btn" class="text-lg mr-2 select-none cursor-pointer" title="Click to select country">🇨🇦</button>
-            <input type="text" name="countryCode" id="country-code-input" value="+1" maxlength="6" required
-                   class="w-full bg-transparent text-stone-800 text-[15px] font-medium focus:outline-none" />
+          <div class="relative flex items-center gap-1.5 bg-stone-50 border border-stone-200 rounded-xl px-3 w-28 shrink-0 focus-within:border-flame transition-colors has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-flame-deep">
+            <span id="country-shown" class="text-[15px] font-medium text-stone-800 whitespace-nowrap" aria-hidden="true">🇨🇦 +1</span>
+            <svg class="ml-auto w-3.5 h-3.5 shrink-0 text-stone-400" set:html={chevron} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+            <select name="countryCode" id="country-code" aria-label="Country code" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+              {countries.map((c) => <option value={c.code} data-flag={c.flag} selected={c.name === 'Canada'}>{c.name} ({c.code})</option>)}
+            </select>
           </div>
-
-          <!-- Formatted xxx-xxx-xxxx Phone Input -->
-          <input type="tel" name="phone" id="phone-input" placeholder="647-424-2321" maxlength="12" required 
+          <input type="tel" name="phone" id="phone-input" autocomplete="tel-national" placeholder="647-424-2321" maxlength="12" required
+                 pattern="\d{3}-\d{3}-\d{4}" title="10 digits, like 647-424-2321" aria-describedby="phone-hint"
                  class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
         </div>
-        <p class="text-[13px] text-stone-500 mt-1">Format: xxx-xxx-xxxx</p>
+        <p id="phone-hint" class="text-[13px] text-stone-500 mt-1">Format: xxx-xxx-xxxx</p>
+      </div>
+    </div>
+
+    <!-- Artist: optional; pressing an artist's name on the page fills it in. -->
+    <div class="relative">
+      <label for="artist" class="block text-sm font-bold text-stone-800 mb-1">Artist</label>
+      <select name="artist" id="artist" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <option value="" selected>No preference: recommend one</option>
+        {artistNames.map((name) => <option value={name}>{name}</option>)}
+      </select>
+      <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
+        <svg width="16" height="16" set:html={chevron} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
       </div>
     </div>
 
     <!-- Style & Colour Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Style <span class="text-flame-deep font-normal">(Required)</span></label>
-        <select name="style" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <label for="style" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Style <span class="text-flame-deep font-normal">(Required)</span></label>
+        <select name="style" id="style" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Select project style</option>
-          <option value="Realism">Realism</option>
-          <option value="Microrealism">Microrealism</option>
-          <option value="Illustrative">Illustrative</option>
-          <option value="Floral">Floral</option>
-          <option value="Japanese Traditional">Japanese Traditional</option>
-          <option value="Traditional">Traditional</option>
-          <option value="Neo-Traditional">Neo-Traditional</option>
-          <option value="Fine Line">Fine Line</option>
-          <option value="Anime">Anime</option>
-          <option value="Ornamental">Ornamental</option>
-          <option value="Geometry">Geometry</option>
-          <option value="Mandala">Mandala</option>
-          <option value="Gothic">Gothic</option>
-          <option value="Script">Script</option>
+          <option value="Not sure yet">Not sure yet: recommend one</option>
+          {styleNames.map((style) => <option value={style}>{style}</option>)}
           <option value="Other">Other</option>
         </select>
         <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
@@ -85,8 +91,8 @@ import { countries } from '../data/countries';
         </div>
       </div>
       <div class="relative">
-        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Colour <span class="text-flame-deep font-normal">(Required)</span></label>
-        <select name="colour" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <label for="colour" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Colour <span class="text-flame-deep font-normal">(Required)</span></label>
+        <select name="colour" id="colour" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Select project colour</option>
           <option value="Colour">Colour</option>
           <option value="Black and Grey">Black and Grey</option>
@@ -102,8 +108,8 @@ import { countries } from '../data/countries';
     <!-- Size & Placement Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Size <span class="text-flame-deep font-normal">(Required)</span></label>
-        <select name="size" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <label for="size" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Size <span class="text-flame-deep font-normal">(Required)</span></label>
+        <select name="size" id="size" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Select project size</option>
           <option value="Very small (Up to 2 inches)">Very small (Up to 2 inches)</option>
           <option value="Credit Card (3 inches)">Credit Card (3 inches)</option>
@@ -118,14 +124,14 @@ import { countries } from '../data/countries';
         </div>
       </div>
       <div>
-        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Placement <span class="text-flame-deep font-normal">(Required)</span></label>
-        <input type="text" name="placement" placeholder="i.e. forearm/thigh/etc." required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <label for="placement" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Placement <span class="text-flame-deep font-normal">(Required)</span></label>
+        <input type="text" name="placement" id="placement" placeholder="i.e. forearm/thigh/etc." required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
     <!-- Tattoo Idea Textarea -->
     <div>
-      <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Idea <span class="text-flame-deep font-normal">(Required)</span></label>
+      <label for="idea-textarea" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Idea <span class="text-flame-deep font-normal">(Required)</span></label>
       <textarea name="idea" rows="4" maxlength="500" placeholder="We will be happy to hear more about your project idea :)" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors resize-y" id="idea-textarea"></textarea>
       <div class="flex justify-between text-[13px] text-stone-500 mt-1">
         <span id="char-count">0 of 500 max characters</span>
@@ -135,8 +141,8 @@ import { countries } from '../data/countries';
     <!-- Timeframe & Code Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label class="block text-sm font-bold text-stone-800 mb-1">Tattoo Timeframe</label>
-        <select name="timeframe" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <label for="timeframe" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Timeframe</label>
+        <select name="timeframe" id="timeframe" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" selected>Select timeframe</option>
           <option value="Today (Walk-in)">Today (Walk-in)</option>
           <option value="Within a week">Within a week</option>
@@ -150,15 +156,15 @@ import { countries } from '../data/countries';
         <p class="text-[13px] text-stone-500 mt-1">Select Today for a walk-in. How soon you want to proceed with your project?</p>
       </div>
       <div>
-        <label class="block text-sm font-bold text-stone-800 mb-1">Code</label>
-        <input type="text" name="code" placeholder="Place for codes of some kind" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <label for="code" class="block text-sm font-bold text-stone-800 mb-1">Code</label>
+        <input type="text" name="code" id="code" placeholder="Place for codes of some kind" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
     <!-- File Upload Box -->
     <div>
-      <label class="block text-sm font-bold text-stone-800 mb-1">Upload reference & placement pictures</label>
-      <div class="border-2 border-dashed border-stone-300 rounded-2xl p-8 text-center bg-stone-50/50 hover:bg-stone-50 transition-colors relative">
+      <label for="file-input" class="block text-sm font-bold text-stone-800 mb-1">Upload reference & placement pictures</label>
+      <div class="border-2 border-dashed border-stone-300 rounded-2xl p-8 text-center bg-stone-50/50 hover:bg-stone-50 transition-colors relative has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-flame-deep">
         <input type="file" name="files" id="file-input" multiple accept=".jpg,.jpeg,.png,.pdf,.webp" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
         <div class="flex flex-col items-center pointer-events-none">
           <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2 text-flame" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
@@ -169,8 +175,8 @@ import { countries } from '../data/countries';
       <div id="file-list" class="text-[13px] text-stone-600 mt-2 space-y-1"></div>
       <!-- Refusals stay until closed (music.ar-va.com's toasts, user 2026-12-17: instead of the browser's alert). -->
       <Toast persist template="toast-too-many-files">You can add up to 5 files.</Toast>
-      <Toast persist template="toast-file-too-big">Each file can be up to 3 MB. One of these is larger.</Toast>
-      <p class="text-[13px] text-stone-500 mt-2">Accepted file types: jpg, png, pdf, webp, jpeg. Max. file size: 3 MB, Max. files: 5.</p>
+      <Toast persist template="toast-file-too-big"><span data-file-names></span> is over 3 MB, so it wasn't added.</Toast>
+      <p class="text-[13px] text-stone-500 mt-2">Accepted file types: jpg, png, webp, pdf. Up to 5 files. Large photos are made smaller to fit; a PDF can be up to 3 MB.</p>
     </div>
 
     <!-- Checkboxes (Explicitly Required) -->
@@ -178,7 +184,7 @@ import { countries } from '../data/countries';
       <label class="flex items-start gap-3 cursor-pointer">
         <input type="checkbox" required class="mt-1 w-4 h-4 accent-flame rounded border-stone-300" />
         <span class="text-sm text-stone-600">
-          By submitting any personal information to us, you acknowledge you have read and understand our <a href="/privacy" class="text-flame-deep hover:underline">Privacy Policy and Terms & Conditions</a>. <span class="text-flame-deep">(Required)</span>
+          By submitting any personal information to us, you acknowledge you have read and understand our <a href="https://www.flamewise.ca/privacy-and-terms-and-conditions/" target="_blank" rel="noopener" class="text-flame-deep hover:underline">Privacy Policy and Terms & Conditions</a>. <span class="text-flame-deep">(Required)</span>
         </span>
       </label>
 
@@ -199,115 +205,28 @@ import { countries } from '../data/countries';
   </form>
 </div>
 
-<!-- Refined Light-Theme Searchable Country Selector Modal -->
-<div id="country-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-  <div class="bg-white text-stone-800 rounded-2xl w-full max-w-md overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-stone-100 flex flex-col max-h-[80vh]">
-    <!-- Modal Header -->
-    <div class="p-4 border-b border-stone-100 flex items-center justify-between">
-      <h3 class="font-semibold text-lg text-ink">Select country</h3>
-      <button type="button" id="modal-close-x" class="text-stone-400 hover:text-flame-deep p-1 cursor-pointer transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    
-    <!-- Search Bar Input -->
-    <div class="p-4 border-b border-stone-100 bg-stone-50/50">
-      <div class="relative">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3.5 top-3.5 text-stone-400"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="country-search" placeholder="Search country or code..." class="w-full bg-white border border-stone-200 rounded-xl pl-10 pr-4 py-2.5 text-stone-800 text-sm focus:outline-none focus:border-flame transition-colors" />
-      </div>
-    </div>
-
-    <!-- Country List Container -->
-    <div id="country-list" class="overflow-y-auto p-2 space-y-1 flex-grow">
-      <!-- Populated via script -->
-    </div>
-
-    <!-- Modal Footer -->
-    <div class="p-3 border-t border-stone-100 flex justify-end bg-stone-50/50">
-      <button type="button" id="modal-close-btn" class="bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium px-5 py-2 rounded-xl transition-colors cursor-pointer">
-        Close
-      </button>
-    </div>
-  </div>
-</div>
-
-<script define:vars={{ countries }}>
-  const flagBtn = document.getElementById('flag-btn');
-  const codeInput = document.getElementById('country-code-input');
+<script>
   const phoneInput = document.getElementById('phone-input');
-  const modal = document.getElementById('country-modal');
-  const closeBtn = document.getElementById('modal-close-btn');
-  const closeX = document.getElementById('modal-close-x');
-  const countryList = document.getElementById('country-list');
-  const searchInput = document.getElementById('country-search');
-
-  // Build reverse lookup map for typing code directly
-  const codeToFlagMap = {};
-  countries.forEach(c => {
-    if (!codeToFlagMap[c.code]) codeToFlagMap[c.code] = c.flag;
+  const phoneHint = document.getElementById('phone-hint');
+  const country = document.getElementById('country-code');
+  const countryShown = document.getElementById('country-shown');
+  // +1 numbers are xxx-xxx-xxxx; any other country takes 6 to 15 digits as typed.
+  country.addEventListener('change', () => {
+    const plus1 = country.value === '+1';
+    countryShown.textContent = `${country.selectedOptions[0].dataset.flag} ${country.value}`;
+    phoneInput.pattern = plus1 ? '\\d{3}-\\d{3}-\\d{4}' : '[\\d\\s\\-]{6,20}';
+    phoneInput.maxLength = plus1 ? 12 : 20;
+    phoneInput.placeholder = plus1 ? '647-424-2321' : '';
+    phoneInput.title = plus1 ? '10 digits, like 647-424-2321' : '6 to 15 digits';
+    phoneHint.textContent = plus1 ? 'Format: xxx-xxx-xxxx' : 'Digits, with spaces if you like';
+    phoneInput.value = '';
   });
 
-  // Render country list inside modal with brand pill hover styling
-  function renderModalList(filter = '') {
-    if (!countryList) return;
-    countryList.innerHTML = '';
-    
-    const filtered = countries.filter(c => 
-      c.name.toLowerCase().includes(filter.toLowerCase()) || 
-      c.code.includes(filter)
-    );
-
-    filtered.forEach(c => {
-      const item = document.createElement('div');
-      item.className = 'flex items-center justify-between px-4 py-2.5 rounded-xl hover:bg-flame/5 hover:text-flame-deep cursor-pointer transition-all text-stone-800';
-      item.innerHTML = `
-        <div class="flex items-center gap-3">
-          <span class="text-xl">${c.flag}</span>
-          <span class="text-sm font-medium">${c.name}</span>
-        </div>
-        <span class="text-xs font-mono opacity-60">${c.code}</span>
-      `;
-      item.addEventListener('click', () => {
-        if (flagBtn) flagBtn.textContent = c.flag;
-        if (codeInput) codeInput.value = c.code;
-        modal?.classList.add('hidden');
-        if (phoneInput) phoneInput.focus();
-      });
-      countryList.appendChild(item);
-    });
-  }
-
-  // Open modal when flag is clicked
-  flagBtn?.addEventListener('click', () => {
-    modal?.classList.remove('hidden');
-    searchInput.value = '';
-    renderModalList();
-    searchInput.focus();
+  // An artist's name on the page ("ask for a quote") fills in the Artist choice on its way down to the form.
+  document.addEventListener('click', (e) => {
+    const asked = e.target.closest?.('[data-ask-artist]');
+    if (asked) document.getElementById('artist').value = asked.dataset.askArtist;
   });
-
-  closeBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
-  closeX?.addEventListener('click', () => modal?.classList.add('hidden'));
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) modal.classList.add('hidden');
-  });
-
-  searchInput?.addEventListener('input', (e) => {
-    renderModalList(e.target.value);
-  });
-
-  // Dynamic update when typing code directly into input
-  if (codeInput && flagBtn) {
-    codeInput.addEventListener('input', () => {
-      let val = codeInput.value.trim();
-      if (!val.startsWith('+')) {
-        val = '+' + val.replace(/\D/g, '');
-      } else {
-        val = '+' + val.slice(1).replace(/\D/g, '');
-      }
-      flagBtn.textContent = codeToFlagMap[val] || '🌐';
-    });
-  }
 
   // Character counter script
   const textarea = document.getElementById('idea-textarea');
@@ -318,9 +237,10 @@ import { countries } from '../data/countries';
     });
   }
 
-  // Automatic xxx-xxx-xxxx Phone Number formatting script
+  // Automatic xxx-xxx-xxxx Phone Number formatting script (+1 numbers only)
   if (phoneInput) {
     phoneInput.addEventListener('input', () => {
+      if (country.value !== '+1') return;
       let value = phoneInput.value.replace(/\D/g, '');
       if (value.length > 10) value = value.slice(0, 10);
       
@@ -333,33 +253,48 @@ import { countries } from '../data/countries';
     });
   }
 
-  // File validation script (Max 5 files, 3MB each)
+  // Files: at most 5. A photo over 3 MB is redrawn at most 2000 px on its longest side as a JPEG, so phone photos fit;
+  // only a file that is still over 3 MB (a large PDF) is left out, by name. The server checks the same limits.
+  const MAX = 3 * 1024 * 1024;
+  const fit = async (file) => {
+    if (file.size <= MAX || !/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+    try {
+      const img = await createImageBitmap(file);
+      const k = Math.min(1, 2000 / Math.max(img.width, img.height));
+      const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; // a PNG's transparency would turn black in a JPEG
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85));
+      return blob ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file;
+    } catch { return file; } // not readable as an image: refused below if still too big
+  };
   const fileInput = document.getElementById('file-input');
   const fileList = document.getElementById('file-list');
-  if (fileInput && fileList) {
-    fileInput.addEventListener('change', () => {
-      const files = Array.from(fileInput.files || []);
-      fileList.innerHTML = '';
-      
-      if (files.length > 5) {
-        fileInput.dispatchEvent(new CustomEvent('toast:open', { bubbles: true, detail: 'toast-too-many-files' }));
-        fileInput.value = '';
-        return;
-      }
-
-      for (const file of files) {
-        if (file.size > 3 * 1024 * 1024) {
-          fileInput.dispatchEvent(new CustomEvent('toast:open', { bubbles: true, detail: 'toast-file-too-big' }));
-          fileInput.value = '';
-          fileList.innerHTML = '';
-          return;
-        }
-        const div = document.createElement('div');
-        div.textContent = `📎 ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
-        fileList.appendChild(div);
-      }
-    });
-  }
+  fileInput.addEventListener('change', async () => {
+    const picked = Array.from(fileInput.files || []);
+    fileList.innerHTML = '';
+    if (picked.length > 5) {
+      fileInput.dispatchEvent(new CustomEvent('toast:open', { bubbles: true, detail: 'toast-too-many-files' }));
+      fileInput.value = '';
+      return;
+    }
+    const files = await Promise.all(picked.map(fit));
+    const kept = new DataTransfer();
+    files.filter((f) => f.size <= MAX).forEach((f) => kept.items.add(f));
+    fileInput.files = kept.files;
+    for (const file of kept.files) {
+      const div = document.createElement('div');
+      div.textContent = `📎 ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      fileList.appendChild(div);
+    }
+    const tooBig = files.filter((f) => f.size > MAX).map((f) => f.name);
+    if (tooBig.length) {
+      document.getElementById('toast-file-too-big').content.querySelector('[data-file-names]').textContent = tooBig.join(', ');
+      fileInput.dispatchEvent(new CustomEvent('toast:open', { bubbles: true, detail: 'toast-file-too-big' }));
+    }
+  });
 
   // Sent in the background: on success to the thank-you page, on failure a toast, with everything typed still there.
   const quoteForm = document.getElementById('quote-form');
