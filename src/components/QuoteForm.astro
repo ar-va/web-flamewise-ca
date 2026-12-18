@@ -1,4 +1,5 @@
 ---
+import Toast from './Toast.astro';
 // src/components/QuoteForm.astro
 import { countries } from '../data/countries';
 ---
@@ -166,6 +167,9 @@ import { countries } from '../data/countries';
         </div>
       </div>
       <div id="file-list" class="text-[13px] text-stone-600 mt-2 space-y-1"></div>
+      <!-- Refusals stay until closed (music.ar-va.com's toasts, user 2026-12-17: instead of the browser's alert). -->
+      <Toast persist template="toast-too-many-files">You can add up to 5 files.</Toast>
+      <Toast persist template="toast-file-too-big">Each file can be up to 3 MB. One of these is larger.</Toast>
       <p class="text-[13px] text-stone-500 mt-2">Accepted file types: jpg, png, pdf, webp, jpeg. Max. file size: 3 MB, Max. files: 5.</p>
     </div>
 
@@ -337,14 +341,14 @@ import { countries } from '../data/countries';
       fileList.innerHTML = '';
       
       if (files.length > 5) {
-        alert('You can only upload a maximum of 5 files.');
+        fileInput.dispatchEvent(new CustomEvent('toast:open', { bubbles: true, detail: 'toast-too-many-files' }));
         fileInput.value = '';
         return;
       }
 
       for (const file of files) {
         if (file.size > 3 * 1024 * 1024) {
-          alert(`File "${file.name}" exceeds the 3MB size limit.`);
+          fileInput.dispatchEvent(new CustomEvent('toast:open', { bubbles: true, detail: 'toast-file-too-big' }));
           fileInput.value = '';
           fileList.innerHTML = '';
           return;

@@ -169,6 +169,12 @@
 .glass { --bw: 1px; }
 /* Mostly text (the styles panel, search suggestions): denser, so photos behind don't show through the words. */
 .glass-dense { background-color: rgb(255 255 255 / 0.94); }
+/* Dark glass, for the toasts (Toast.astro, from music.ar-va.com). Ink at 0.85, not ar-va's 0.5: over these white pages
+   0.5 came out mid-grey and white words fell under 4.5:1. */
+.glass.glass-dark { background-color: rgb(41 37 37 / 0.85); border-color: rgb(255 255 255 / 0.1); box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.6); }
+/* A toast slides up from just below its spot, like Sonner. It animates `translate`, so a swipe (`transform`) takes over
+   at once, even mid-way (from music.ar-va.com). */
+@keyframes toast-in { from { opacity: 0; translate: -50% 100%; } }
 
 /* The site header (SiteHeader.astro) stays at the top. At the very top it is part of the page; once you scroll it frosts,
    with no line under it: the tint stops 1.5 px above the bottom, and that strip is the rim (the blurred, saturated page

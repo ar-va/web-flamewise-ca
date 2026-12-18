@@ -317,6 +317,15 @@ The section title on the left, sticky beside the answers on laptops; on the righ
 answer open: the question (Question), its first line in Ink weight 500, then Body, with links in Ficus. Under the styles
 question, every style as a `.ctl` pill with its number of artists; pressing one shows that style's artists.
 
+### Toasts
+From music.ar-va.com (`Toast.astro`, unchanged; user 2026-12-17): a short message after something happened, as a dark
+glass pill at the bottom centre (Ink at 0.85, white 14px words, 9.4:1) with a round close button. It slides up, stacks
+above any other toast, never covers the control that opened it, can be swiped or flicked away, and is read out to
+screen readers. It leaves after 4.5 seconds unless it is a refusal (`persist`) or holds a link; its timer waits while
+it is hovered or focused. Used for the quote form's file limits instead of the browser's alert. Shown from a script with
+`el.dispatchEvent(new CustomEvent('toast:open', { bubbles: true, detail: '<template id>' }))`, or by a click on
+something with `data-toast-open="<template id>"`.
+
 ### Toolbar (signature)
 Filters, the grid/list switch and search in one glass pill that sticks under the header and fades out where the list
 ends. The styles panel and search suggestions open from it as dense glass; the styles panel grows from the Filters button
