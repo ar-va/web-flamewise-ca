@@ -55,7 +55,7 @@ const hasSpotlight = featuredArtists.some(a => a.isSpotlight);
 
 let featuredTitle = '';
 if (hasNew && hasSpotlight) featuredTitle = 'Spotlight & New';
-else if (hasNew) featuredTitle = 'New Artists';
+else if (hasNew) featuredTitle = 'New artists';
 else if (hasSpotlight) featuredTitle = 'Spotlight';
 
 const styleCounts: Record<string, number> = {};
@@ -176,9 +176,9 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
       <!-- Empty State -->
       <div id="universal-empty-state" class="hidden w-full py-16 flex flex-col items-center justify-center text-center">
         <div id="cross-category-msg" class="hidden flex flex-col items-center">
-          <h3 class="font-display text-4xl text-ink mb-3">Artist found elsewhere</h3>
+          <h3 class="font-display text-4xl text-ink mb-3">Found outside your filters</h3>
           <p class="text-base text-stone-500 mb-7 max-w-md mx-auto leading-relaxed text-pretty">
-            We couldn't find <span class="font-semibold text-ink" id="search-term-display"></span> in your currently selected filters.
+            <span class="font-semibold text-ink" id="search-term-display"></span> matches artists the filters you picked are hiding.
           </p>
           <button type="button" id="clear-filters-show-results-btn" class="btn-secondary">Clear filters</button>
         </div>
@@ -187,7 +187,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
           <p class="text-base text-stone-500 mb-7 max-w-md mx-auto leading-relaxed text-pretty">Try another name or style, or tell us your idea and we'll recommend an artist.</p>
           <div class="flex flex-wrap justify-center gap-2">
             <button type="button" class="card-reset-btn btn-secondary">Show all artists</button>
-            <a href="#quote" class="btn-primary">Tell us your idea</a>
+            <a href="#quote" class="btn-primary">Get a quote</a>
           </div>
         </div>
       </div>
@@ -205,12 +205,12 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         )}
 
         <div id="main-artists-section" class="mb-24 transition-opacity duration-300 max-w-[2000px] mx-auto">
-          <h2 id="main-section-title" class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3">Resident Specialists</h2>
+          <h2 id="main-section-title" class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3">Resident artists</h2>
           <div class="grid grid-cols-3 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-8 lg:gap-y-12 relative z-10" id="main-artists-grid">
             {residentArtists.map((artist) => <ArtistCard artist={artist} />)}
 
             <div id="limited-results-card" class="hidden flex flex-col bg-stone-50 border border-stone-200 h-full items-center justify-center gap-3 p-5 text-center min-h-[250px] opacity-0 transition-opacity duration-150 rounded-(--photo-radius)">
-              <h3 class="font-display text-ink text-[28px] font-normal leading-none">Showing results</h3>
+              <h3 class="font-display text-ink text-[28px] font-normal leading-none">That’s every match</h3>
               <button type="button" class="card-reset-btn ctl">Clear filters</button>
             </div>
           </div>
@@ -218,7 +218,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
 
         {guestArtists.length > 0 && (
           <div id="guest-artists-section" class="mb-24 transition-opacity duration-300 max-w-[2000px] mx-auto">
-            <h2 id="guest-section-title" class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3">Attending Specialists</h2>
+            <h2 id="guest-section-title" class="font-display text-[44px] md:text-[52px] font-normal leading-none mb-8 text-ink px-2 sm:px-3">Guest artists</h2>
             <div class="grid grid-cols-3 lg:grid-cols-6 xl:grid-cols-8 gap-x-(--grid-gap-x) gap-y-8 lg:gap-y-12 relative z-10" id="guest-artists-grid">
               {guestArtists.map((artist) => <ArtistCard artist={artist} />)}
             </div>
@@ -245,7 +245,7 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
                 {groupedArtists[letter].map(artist => (
                   <div class="list-artist-item flex flex-col gap-1 transition-opacity duration-150" data-styles={artist.data.styles.join(',')} data-name={artist.data.name.toLowerCase()} data-ig={artist.data.instagram.toLowerCase()}>
                     <h4 class="font-semibold text-ink text-base leading-snug mb-0.5 flex items-center flex-wrap gap-1.5">
-                      <a href="#quote" data-ask-artist={artist.data.name} title={`Ask ${artist.data.name} for a quote`} class="hover:text-ficus transition-colors">{artist.data.name}<span class="sr-only">: ask for a quote</span></a>
+                      <a href="#quote" data-ask-artist={artist.data.name} title={`Get a quote from ${artist.data.name}`} class="hover:text-ficus transition-colors">{artist.data.name}<span class="sr-only">: get a quote</span></a>
                       {artist.isOwner && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs glass glass-dark text-white">Owner</span>}
                       {artist.status === 'Guest' && <span class="chip [--h:1.25rem] [--pad:0.5rem] text-xs glass glass-dark text-white">Guest</span>}
                       {artist.isSpotlight && <span class="chip [--h:1.25rem] [--pad:0.5rem] [--icon:0.625rem] text-xs glass glass-dark text-white"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Spotlight</span>}
@@ -272,12 +272,15 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
 
         <div id="list-limited-results" class="hidden mt-16 bg-stone-50 border border-stone-200 rounded-3xl p-6 md:p-8 items-center justify-between flex flex-col sm:flex-row gap-6">
           <div class="text-left">
-            <h3 class="font-display text-ink text-[28px] font-normal leading-none mb-1">Showing results</h3>
-            <p class="text-sm text-stone-500">Viewing a limited selection based on active filters.</p>
+            <h3 class="font-display text-ink text-[28px] font-normal leading-none mb-1">That’s every match</h3>
+            <p class="text-sm text-stone-500">Only artists who match your filters are shown.</p>
           </div>
           <button type="button" class="card-reset-btn ctl [--h:2.5rem] shrink-0">Clear filters</button>
         </div>
       </div>
+      <!-- Until work photos arrive (owner 2026-12-18), the handles are the way to an artist's tattoos.
+           -mt pulls it up into the last grid's or the list's bottom margin, so it sits under the cards. -->
+      <p class="max-w-[2000px] mx-auto px-2 sm:px-3 -mt-14 mb-8 text-[15px] text-stone-500">Each artist’s @handle opens their tattoos on Instagram.</p>
     </section>
   </div>
 

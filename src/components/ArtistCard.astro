@@ -38,7 +38,7 @@ const instagram = data.instagram.replace('@', '');
 
   <div class="px-1 text-left">
     <!-- The name asks for a quote with this artist: it fills in the form's Artist choice (QuoteForm.astro). -->
-    <h3 class="font-semibold text-ink text-[15px] md:text-base leading-snug mb-0.5 truncate"><a href="#quote" data-ask-artist={data.name} title={`Ask ${data.name} for a quote`} class="hover:text-ficus transition-colors">{data.name}<span class="sr-only">: ask for a quote</span></a></h3>
+    <h3 class="font-semibold text-ink text-[15px] md:text-base leading-snug mb-0.5 truncate"><a href="#quote" data-ask-artist={data.name} title={`Get a quote from ${data.name}`} class="hover:text-ficus transition-colors">{data.name}<span class="sr-only">: get a quote</span></a></h3>
     <!-- One line (user 2026-12-17): the script shows as many styles as fit, then "+N more", which shows them all. -->
     <p class="card-styles flex items-baseline whitespace-nowrap overflow-hidden text-[13px] text-stone-500 leading-6">
       {data.styles.map((style, i) => (

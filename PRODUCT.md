@@ -85,6 +85,10 @@ Four things together, all confirmed by the studio (2026-12-17):
 - **Email** tattoo@flamewise.ca (not @flamewiseink.ca). **Phone** 647-424-2321. **Instagram** @flamewiseink
   (unchanged).
 - **Claims:** only what is true today. No invented numbers, urgency or badges.
+- **Words (2026-12-18):** the booking action is "Get a quote" everywhere (header, form heading, empty state);
+  what the visitor sends is a "quote request" (the button says "Send quote request"). The studio replies within
+  48 hours (owner, 2026-12-18); quotes and consultations are free. Artists are "resident artists" and "guest
+  artists". Labels and options in sentence case. The form's optional code field is for a promo or gift card code.
 
 ## Evidence on Hand
 

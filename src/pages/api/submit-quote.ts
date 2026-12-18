@@ -63,7 +63,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
         <p><strong>Size:</strong> ${esc(size)}</p>
         <p><strong>Placement:</strong> ${esc(placement)}</p>
         <p><strong>Timeframe:</strong> ${esc(timeframe) || 'Not specified'}</p>
-        <p><strong>Promo Code:</strong> ${esc(code) || 'None'}</p>
+        <p><strong>Promo or gift card code:</strong> ${esc(code) || 'None'}</p>
         <p><strong>Reference pictures:</strong> ${files.length ? `${files.length} attached` : 'None'}</p>
         <hr />
         <p><strong>Idea Description:</strong></p>

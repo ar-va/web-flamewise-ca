@@ -13,10 +13,10 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
 <!-- #quote: where "Get a quote" lands, on the heading. -->
 <div id="quote" class="max-w-4xl mx-auto px-4 py-8 bg-transparent">
   <div class="text-center mb-10">
-    <h2 class="font-display text-[44px] md:text-[56px] font-normal leading-none text-ink mb-4">Tell us your idea</h2>
+    <h2 class="font-display text-[44px] md:text-[56px] font-normal leading-none text-ink mb-4">Get a quote</h2>
     <p class="text-base text-stone-600 max-w-lg mx-auto leading-relaxed text-pretty">
-      Fill out the form below to book a free consultation or tell us your idea.<br />
-      We’ll contact you as soon as possible with all relevant information!
+      Tell us your idea and we’ll reply within 48 hours. If you haven’t picked an artist, we’ll recommend one who suits it.
+      Quotes and consultations are free, and asking doesn’t commit you to anything.
     </p>
   </div>
 
@@ -39,10 +39,10 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
       <!-- Email Field -->
       <div>
         <label for="email-input" class="block text-sm font-bold text-stone-800 mb-1">Email <span class="text-flame-deep font-normal">(Required)</span></label>
-        <input type="email" name="email" id="email-input" autocomplete="email" placeholder="e.g. tattoo@flamewise.ca" required 
+        <input type="email" name="email" id="email-input" autocomplete="email" placeholder="e.g. name@example.com" required 
                pattern="[^@]+@[^@]+\.[^@]{2,}" title="An address like name@example.com"
                class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
-        <p class="text-[13px] text-stone-500 mt-1">For communication. Check your spam folder regularly.</p>
+        <p class="text-[13px] text-stone-500 mt-1">We reply to this address. If you don’t see our reply within 48 hours, check your spam folder.</p>
       </div>
 
       <!-- Phone: the country is the browser's own list (keyboard, screen readers, phones' pickers), shown as flag and code. -->
@@ -79,9 +79,9 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
     <!-- Style & Colour Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label for="style" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Style <span class="text-flame-deep font-normal">(Required)</span></label>
+        <label for="style" class="block text-sm font-bold text-stone-800 mb-1">Style <span class="text-flame-deep font-normal">(Required)</span></label>
         <select name="style" id="style" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
-          <option value="" disabled selected>Select project style</option>
+          <option value="" disabled selected>Choose a style</option>
           <option value="Not sure yet">Not sure yet: recommend one</option>
           {styleNames.map((style) => <option value={style}>{style}</option>)}
           <option value="Other">Other</option>
@@ -91,12 +91,12 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
         </div>
       </div>
       <div class="relative">
-        <label for="colour" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Colour <span class="text-flame-deep font-normal">(Required)</span></label>
+        <label for="colour" class="block text-sm font-bold text-stone-800 mb-1">Colour <span class="text-flame-deep font-normal">(Required)</span></label>
         <select name="colour" id="colour" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
-          <option value="" disabled selected>Select project colour</option>
+          <option value="" disabled selected>Choose a colour option</option>
           <option value="Colour">Colour</option>
-          <option value="Black and Grey">Black and Grey</option>
-          <option value="Partial Colour">Partial Colour</option>
+          <option value="Black and grey">Black and grey</option>
+          <option value="Partial colour">Partial colour</option>
           <option value="Outline">Outline</option>
         </select>
         <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
@@ -108,43 +108,43 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
     <!-- Size & Placement Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label for="size" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Size <span class="text-flame-deep font-normal">(Required)</span></label>
+        <label for="size" class="block text-sm font-bold text-stone-800 mb-1">Size <span class="text-flame-deep font-normal">(Required)</span></label>
         <select name="size" id="size" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
-          <option value="" disabled selected>Select project size</option>
-          <option value="Very small (Up to 2 inches)">Very small (Up to 2 inches)</option>
-          <option value="Credit Card (3 inches)">Credit Card (3 inches)</option>
-          <option value="Soda Can (5 inches)">Soda Can (5 inches)</option>
-          <option value="Canadian Bill (6 inches)">Canadian Bill (6 inches)</option>
+          <option value="" disabled selected>Choose a size</option>
+          <option value="Very small (up to 2 inches)">Very small (up to 2 inches)</option>
+          <option value="Credit card (3 inches)">Credit card (3 inches)</option>
+          <option value="Soda can (5 inches)">Soda can (5 inches)</option>
+          <option value="Canadian bill (6 inches)">Canadian bill (6 inches)</option>
           <option value="Banana (8 inches)">Banana (8 inches)</option>
-          <option value="Big (More than 8 inches)">Big (More than 8 inches)</option>
-          <option value="Don't know">Don't know</option>
+          <option value="Big (more than 8 inches)">Big (more than 8 inches)</option>
+          <option value="Not sure yet">Not sure yet</option>
         </select>
         <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
       <div>
-        <label for="placement" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Placement <span class="text-flame-deep font-normal">(Required)</span></label>
-        <input type="text" name="placement" id="placement" placeholder="i.e. forearm/thigh/etc." required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <label for="placement" class="block text-sm font-bold text-stone-800 mb-1">Placement <span class="text-flame-deep font-normal">(Required)</span></label>
+        <input type="text" name="placement" id="placement" placeholder="e.g. inner forearm or left thigh" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
     <!-- Tattoo Idea Textarea -->
     <div>
-      <label for="idea-textarea" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Idea <span class="text-flame-deep font-normal">(Required)</span></label>
-      <textarea name="idea" rows="4" maxlength="500" placeholder="We will be happy to hear more about your project idea :)" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors resize-y" id="idea-textarea"></textarea>
+      <label for="idea-textarea" class="block text-sm font-bold text-stone-800 mb-1">Your idea <span class="text-flame-deep font-normal">(Required)</span></label>
+      <textarea name="idea" rows="4" maxlength="500" placeholder="e.g. A peony for my mum’s 60th, fine line with soft shading" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors resize-y" id="idea-textarea"></textarea>
       <div class="flex justify-between text-[13px] text-stone-500 mt-1">
-        <span id="char-count">0 of 500 max characters</span>
+        <span id="char-count">0 of 500 characters</span>
       </div>
     </div>
 
     <!-- Timeframe & Code Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
-        <label for="timeframe" class="block text-sm font-bold text-stone-800 mb-1">Tattoo Timeframe</label>
+        <label for="timeframe" class="block text-sm font-bold text-stone-800 mb-1">Timeframe</label>
         <select name="timeframe" id="timeframe" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
-          <option value="" selected>Select timeframe</option>
-          <option value="Today (Walk-in)">Today (Walk-in)</option>
+          <option value="" selected>Choose a timeframe</option>
+          <option value="Today (walk-in)">Today (walk-in)</option>
           <option value="Within a week">Within a week</option>
           <option value="Within 2-3 weeks">Within 2-3 weeks</option>
           <option value="Within a month">Within a month</option>
@@ -153,17 +153,17 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
         <div class="absolute right-4 top-[42px] pointer-events-none text-stone-400">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
-        <p class="text-[13px] text-stone-500 mt-1">Select Today for a walk-in. How soon you want to proceed with your project?</p>
+        <p class="text-[13px] text-stone-500 mt-1">How soon would you like it? For a walk-in today, call <a href="tel:647-424-2321" class="text-flame-deep hover:underline whitespace-nowrap">647-424-2321</a> to check availability.</p>
       </div>
       <div>
-        <label for="code" class="block text-sm font-bold text-stone-800 mb-1">Code</label>
-        <input type="text" name="code" id="code" placeholder="Place for codes of some kind" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <label for="code" class="block text-sm font-bold text-stone-800 mb-1">Promo or gift card code</label>
+        <input type="text" name="code" id="code" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
       </div>
     </div>
 
     <!-- File Upload Box -->
     <div>
-      <label for="file-input" class="block text-sm font-bold text-stone-800 mb-1">Upload reference & placement pictures</label>
+      <label for="file-input" class="block text-sm font-bold text-stone-800 mb-1">Reference and placement photos</label>
       <div class="border-2 border-dashed border-stone-300 rounded-2xl p-8 text-center bg-stone-50/50 hover:bg-stone-50 transition-colors relative has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-flame-deep">
         <input type="file" name="files" id="file-input" multiple accept=".jpg,.jpeg,.png,.pdf,.webp" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
         <div class="flex flex-col items-center pointer-events-none">
@@ -176,7 +176,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
       <!-- Refusals stay until closed (music.ar-va.com's toasts, user 2026-12-17: instead of the browser's alert). -->
       <Toast persist template="toast-too-many-files">You can add up to 5 files.</Toast>
       <Toast persist template="toast-file-too-big"><span data-file-names></span> is over 3 MB, so it wasn't added.</Toast>
-      <p class="text-[13px] text-stone-500 mt-2">Accepted file types: jpg, png, webp, pdf. Up to 5 files. Large photos are made smaller to fit; a PDF can be up to 3 MB.</p>
+      <p class="text-[13px] text-stone-500 mt-2">Accepted file types: jpg, png, webp, pdf. Up to 5 files. Large photos are made smaller to fit; a PDF can be up to 3&nbsp;MB.</p>
     </div>
 
     <!-- Checkboxes (Explicitly Required) -->
@@ -198,7 +198,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
 
     <!-- Submit Button -->
     <div class="pt-4">
-      <button type="submit" class="btn-primary btn-lg w-full">Submit</button>
+      <button type="submit" class="btn-primary btn-lg w-full">Send quote request</button>
       <Toast template="toast-send-failed">Your request didn't go through. Try again, or call <a href="tel:647-424-2321">647-424-2321</a>.</Toast>
     </div>
 
@@ -222,7 +222,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
     phoneInput.value = '';
   });
 
-  // An artist's name on the page ("ask for a quote") fills in the Artist choice on its way down to the form.
+  // An artist's name on the page ("Get a quote from …") fills in the Artist choice on its way down to the form.
   document.addEventListener('click', (e) => {
     const asked = e.target.closest?.('[data-ask-artist]');
     if (asked) document.getElementById('artist').value = asked.dataset.askArtist;
@@ -233,7 +233,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
   const charCount = document.getElementById('char-count');
   if (textarea && charCount) {
     textarea.addEventListener('input', () => {
-      charCount.textContent = `${textarea.value.length} of 500 max characters`;
+      charCount.textContent = `${textarea.value.length} of 500 characters`;
     });
   }
 
@@ -308,7 +308,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
       if (res.ok) return location.assign('/thank-you');
     } catch {} // offline: the toast below
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Submit';
+    submitBtn.textContent = 'Send quote request';
     quoteForm.dispatchEvent(new CustomEvent('toast:open', { bubbles: true, detail: 'toast-send-failed' }));
   });
 </script>
