@@ -1,7 +1,7 @@
 ---
 // The site header, after music.ar-va.com's (user 2026-12-17): logo left, menu centred on the page, Get a quote right.
-// It stays at the top: part of the page at the very top, frosted glass once you scroll (global.css), and on phones a
-// glass pill. Below laptop width the menu moves into a panel opened by the menu button.
+// It stays at the top as a full-width bar: part of the page at the very top, frosted glass once you scroll (global.css),
+// on phones too (user 2026-12-17: not a pill). Below laptop width the menu moves into a panel opened by the menu button.
 const path = Astro.url.pathname;
 const at = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 
@@ -15,7 +15,7 @@ const about = { href: '/about', label: 'About us' };
 const aboutLinks = [
   { href: '/#reviews', label: 'Reviews' },
   { href: '/about#studio-space', label: 'Studio space' },
-  { href: '/about#awards', label: 'Awards' },
+  { href: '/artists/#awards', label: 'Awards' },
   { href: '/blog', label: 'Blog' },
   { href: '/careers', label: 'Careers' },
 ];
@@ -128,9 +128,7 @@ const contact = [
       if (opacity === 1) el.style.removeProperty('--fade'); else el.style.setProperty('--fade', String(opacity));
       el.style.pointerEvents = opacity === 0 ? 'none' : '';
     });
-    // A page that scrolls less than the phone header's change from bar to pill (72 px) switches it at once.
-    const short = () => root.toggleAttribute('data-short', root.scrollHeight - innerHeight < 72);
-    const update = () => { atTop(); fade(); short(); };
+    const update = () => { atTop(); fade(); };
     update();
     addEventListener('scroll', () => { atTop(); fade(); }, { passive: true });
     addEventListener('resize', update);
