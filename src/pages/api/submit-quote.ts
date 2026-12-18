@@ -1,6 +1,7 @@
 // src/pages/api/submit-quote.ts
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { Buffer } from 'node:buffer';
 import { Resend } from 'resend';
 
 // Runs on the Worker for each submission (the pages around it are pre-rendered).
@@ -24,6 +25,16 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const timeframe = data.get('timeframe');
   const code = data.get('code');
 
+  // Reference pictures, held to the form's own limits again here (5 files, 3 MB each, these types): a request can skip
+  // the form's script.
+  const files = data.getAll('files')
+    .filter((f): f is File => f instanceof File && f.size > 0 && f.size <= 3 * 1024 * 1024 && /\.(jpe?g|png|pdf|webp)$/i.test(f.name))
+    .slice(0, 5);
+  const attachments = await Promise.all(files.map(async (f) => ({
+    filename: f.name,
+    content: Buffer.from(await f.arrayBuffer()).toString('base64'), // base64: the SDK would send a Buffer as a JSON array
+  })));
+
   // Reply goes to the client. Only a complete address: Resend refuses the whole email over a bad reply-to,
   // and the browser lets through addresses like "name@gmail".
   const replyTo = typeof email === 'string' && /^[^\s@<>,"]+@[^\s@<>,"]+\.[^\s@<>,"]+$/.test(email) ? email : undefined;
@@ -34,6 +45,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       from: 'Flame Wise Quote Form <quotes@notify.flamewise.ca>', // notify.flamewise.ca: verified on the Resend account
       to: 'tattoo@flamewise.ca',
       replyTo,
+      attachments,
       subject: `New Tattoo Inquiry from ${firstName} ${lastName} (${style})`,
       html: `
         <h2>New Consultation / Tattoo Inquiry</h2>
@@ -47,6 +59,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
         <p><strong>Placement:</strong> ${placement}</p>
         <p><strong>Timeframe:</strong> ${timeframe || 'Not specified'}</p>
         <p><strong>Promo Code:</strong> ${code || 'None'}</p>
+        <p><strong>Reference pictures:</strong> ${files.length ? `${files.length} attached` : 'None'}</p>
         <hr />
         <p><strong>Idea Description:</strong></p>
         <p>${idea}</p>
