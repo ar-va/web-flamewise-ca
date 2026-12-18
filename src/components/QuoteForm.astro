@@ -33,7 +33,7 @@ import { countries } from '../data/countries';
       <div>
         <label class="block text-sm font-bold text-stone-800 mb-1">Email <span class="text-flame-deep font-normal">(Required)</span></label>
         <input type="email" name="email" id="email-input" placeholder="e.g. tattoo@flamewise.ca" required 
-               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+               pattern="[^@]+@[^@]+\.[^@]{2,}" title="An address like name@example.com"
                class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
         <p class="text-[13px] text-stone-500 mt-1">For communication. Check your spam folder regularly.</p>
       </div>
