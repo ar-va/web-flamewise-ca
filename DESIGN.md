@@ -311,7 +311,7 @@ book (user 2026-12-17: they had been a second bar above the header).
 
 ### Studio facts
 Under the About title (after the intro on phones), four pills in the well with a Stone line icon and Ink Soft words:
-single-use needles, the number of artists and styles (counted from the artist files at build time), 100+ awards, 5,000
+hygiene you can see, the number of artists and styles (counted from the artist files at build time), 100+ awards, 5,000
 tattoos. Not pressable, so no accent (user 2026-12-17: clean and minimal, after infographics that looked wrong).
 
 ### Question rows ("Before you book")

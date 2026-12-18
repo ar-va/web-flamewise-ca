@@ -53,11 +53,15 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       `,
     });
     // Resend answers a refused email with `error` instead of throwing: log it (Workers Logs).
-    if (error) console.error('Quote email not sent:', error);
+    if (!error) return redirect('/thank-you');
+    console.error('Quote email not sent:', error);
   } catch (error) {
     console.error('Failed to send email:', error);
   }
 
-  // Redirect client to thank-you page
-  return redirect('/thank-you');
+  // Not sent: the form's script shows a toast and keeps what was typed. Without scripts, this text is the page.
+  return new Response("We couldn't send your request. Please call 647-424-2321 or email tattoo@flamewise.ca.", {
+    status: 502,
+    headers: { 'content-type': 'text/plain; charset=utf-8' },
+  });
 };
