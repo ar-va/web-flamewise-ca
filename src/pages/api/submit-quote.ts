@@ -7,6 +7,9 @@ import { Resend } from 'resend';
 // Runs on the Worker for each submission (the pages around it are pre-rendered).
 export const prerender = false;
 
+// Visitor input goes into the email's HTML as text, so it can't add links, images or formatting.
+const esc = (v: FormDataEntryValue | null) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export const POST: APIRoute = async ({ request, redirect }) => {
   // RESEND_API_KEY: a secret on the Worker (`npx wrangler secret put RESEND_API_KEY`), locally in .dev.vars or .env.
   const resend = new Resend((env as { RESEND_API_KEY?: string }).RESEND_API_KEY || 're_your_api_key_here');
@@ -49,20 +52,20 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       subject: `New Tattoo Inquiry from ${firstName} ${lastName} (${style})`,
       html: `
         <h2>New Consultation / Tattoo Inquiry</h2>
-        <p><strong>Name:</strong> ${firstName} ${lastName}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${countryCode} ${phone}</p>
+        <p><strong>Name:</strong> ${esc(firstName)} ${esc(lastName)}</p>
+        <p><strong>Email:</strong> ${esc(email)}</p>
+        <p><strong>Phone:</strong> ${esc(countryCode)} ${esc(phone)}</p>
         <hr />
-        <p><strong>Tattoo Style:</strong> ${style}</p>
-        <p><strong>Colour:</strong> ${colour}</p>
-        <p><strong>Size:</strong> ${size}</p>
-        <p><strong>Placement:</strong> ${placement}</p>
-        <p><strong>Timeframe:</strong> ${timeframe || 'Not specified'}</p>
-        <p><strong>Promo Code:</strong> ${code || 'None'}</p>
+        <p><strong>Tattoo Style:</strong> ${esc(style)}</p>
+        <p><strong>Colour:</strong> ${esc(colour)}</p>
+        <p><strong>Size:</strong> ${esc(size)}</p>
+        <p><strong>Placement:</strong> ${esc(placement)}</p>
+        <p><strong>Timeframe:</strong> ${esc(timeframe) || 'Not specified'}</p>
+        <p><strong>Promo Code:</strong> ${esc(code) || 'None'}</p>
         <p><strong>Reference pictures:</strong> ${files.length ? `${files.length} attached` : 'None'}</p>
         <hr />
         <p><strong>Idea Description:</strong></p>
-        <p>${idea}</p>
+        <p>${esc(idea)}</p>
       `,
     });
     // Resend answers a refused email with `error` instead of throwing: log it (Workers Logs).
