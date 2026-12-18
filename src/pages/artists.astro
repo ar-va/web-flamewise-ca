@@ -355,8 +355,10 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
       updateGrid(); 
     };
 
-    btnGridView?.addEventListener('click', () => switchView('grid'));
-    btnListView?.addEventListener('click', () => switchView('list'));
+    // Either button flips the view, the current one too (user 2026-12-17: a click should always switch).
+    const flipView = () => switchView(currentView === 'grid' ? 'list' : 'grid');
+    btnGridView?.addEventListener('click', flipView);
+    btnListView?.addEventListener('click', flipView);
 
     // Global ESC Key Listener
     document.addEventListener('keydown', (e) => {
