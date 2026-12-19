@@ -26,11 +26,11 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
         <label for="first-name" class="block text-sm font-bold text-stone-800 mb-1">First name <span class="text-flame-deep font-normal">(Required)</span></label>
-        <input type="text" name="firstName" id="first-name" autocomplete="given-name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <input type="text" name="firstName" id="first-name" autocomplete="given-name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:border-flame transition-colors" />
       </div>
       <div>
         <label for="last-name" class="block text-sm font-bold text-stone-800 mb-1">Last name</label>
-        <input type="text" name="lastName" id="last-name" autocomplete="family-name" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <input type="text" name="lastName" id="last-name" autocomplete="family-name" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:border-flame transition-colors" />
       </div>
     </div>
 
@@ -41,7 +41,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
         <label for="email-input" class="block text-sm font-bold text-stone-800 mb-1">Email <span class="text-flame-deep font-normal">(Required)</span></label>
         <input type="email" name="email" id="email-input" autocomplete="email" placeholder="e.g. name@example.com" required 
                pattern="[^@]+@[^@]+\.[^@]{2,}" title="An address like name@example.com"
-               class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+               class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:border-flame transition-colors" />
         <p class="text-[13px] text-stone-500 mt-1">We reply to this address. If you don’t see our reply within 48 hours, check your spam folder.</p>
       </div>
 
@@ -58,7 +58,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
           </div>
           <input type="tel" name="phone" id="phone-input" autocomplete="tel-national" placeholder="647-424-2321" maxlength="12" required
                  pattern="\d{3}-\d{3}-\d{4}" title="10 digits, like 647-424-2321" aria-describedby="phone-hint"
-                 class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+                 class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:border-flame transition-colors" />
         </div>
         <p id="phone-hint" class="text-[13px] text-stone-500 mt-1">Format: xxx-xxx-xxxx</p>
       </div>
@@ -67,7 +67,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
     <!-- Artist: optional; pressing an artist's name on the page fills it in. -->
     <div class="relative">
       <label for="artist" class="block text-sm font-bold text-stone-800 mb-1">Artist</label>
-      <select name="artist" id="artist" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+      <select name="artist" id="artist" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:border-flame transition-all appearance-none cursor-pointer">
         <option value="" selected>No preference: recommend one</option>
         {artistNames.map((name) => <option value={name}>{name}</option>)}
       </select>
@@ -80,7 +80,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
         <label for="style" class="block text-sm font-bold text-stone-800 mb-1">Style <span class="text-flame-deep font-normal">(Required)</span></label>
-        <select name="style" id="style" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <select name="style" id="style" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Choose a style</option>
           <option value="Not sure yet">Not sure yet: recommend one</option>
           {styleNames.map((style) => <option value={style}>{style}</option>)}
@@ -92,7 +92,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
       </div>
       <div class="relative">
         <label for="colour" class="block text-sm font-bold text-stone-800 mb-1">Colour <span class="text-flame-deep font-normal">(Required)</span></label>
-        <select name="colour" id="colour" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <select name="colour" id="colour" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Choose a colour option</option>
           <option value="Colour">Colour</option>
           <option value="Black and grey">Black and grey</option>
@@ -109,7 +109,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
         <label for="size" class="block text-sm font-bold text-stone-800 mb-1">Size <span class="text-flame-deep font-normal">(Required)</span></label>
-        <select name="size" id="size" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <select name="size" id="size" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" disabled selected>Choose a size</option>
           <option value="Very small (up to 2 inches)">Very small (up to 2 inches)</option>
           <option value="Credit card (3 inches)">Credit card (3 inches)</option>
@@ -125,14 +125,14 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
       </div>
       <div>
         <label for="placement" class="block text-sm font-bold text-stone-800 mb-1">Placement <span class="text-flame-deep font-normal">(Required)</span></label>
-        <input type="text" name="placement" id="placement" placeholder="e.g. inner forearm or left thigh" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <input type="text" name="placement" id="placement" placeholder="e.g. inner forearm or left thigh" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:border-flame transition-colors" />
       </div>
     </div>
 
     <!-- Tattoo Idea Textarea -->
     <div>
       <label for="idea-textarea" class="block text-sm font-bold text-stone-800 mb-1">Your idea <span class="text-flame-deep font-normal">(Required)</span></label>
-      <textarea name="idea" rows="4" maxlength="500" placeholder="e.g. A peony for my mum’s 60th, fine line with soft shading" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors resize-y" id="idea-textarea"></textarea>
+      <textarea name="idea" rows="4" maxlength="500" placeholder="e.g. A peony for my mum’s 60th, fine line with soft shading" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:border-flame transition-colors resize-y" id="idea-textarea"></textarea>
       <div class="flex justify-between text-[13px] text-stone-500 mt-1">
         <span id="char-count">0 of 500 characters</span>
       </div>
@@ -142,7 +142,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="relative">
         <label for="timeframe" class="block text-sm font-bold text-stone-800 mb-1">Timeframe</label>
-        <select name="timeframe" id="timeframe" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:outline-none focus:border-flame transition-all appearance-none cursor-pointer">
+        <select name="timeframe" id="timeframe" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-700 text-[16px] focus:border-flame transition-all appearance-none cursor-pointer">
           <option value="" selected>Choose a timeframe</option>
           <option value="Today (walk-in)">Today (walk-in)</option>
           <option value="Within a week">Within a week</option>
@@ -157,7 +157,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
       </div>
       <div>
         <label for="code" class="block text-sm font-bold text-stone-800 mb-1">Promo or gift card code</label>
-        <input type="text" name="code" id="code" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:outline-none focus:border-flame transition-colors" />
+        <input type="text" name="code" id="code" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 text-[16px] focus:border-flame transition-colors" />
       </div>
     </div>
 

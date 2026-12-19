@@ -226,8 +226,8 @@ short, so it runs a size larger than a typical sans: nothing below 12px, and hin
 
 ### Hierarchy
 - **Display** (400, 56px on phones, 64px on tablets, 84px on laptops, line-height 1.02): page titles.
-- **Headline** (400, 44px on phones, 52px up, line-height 1): section titles (Spotlight, Resident Specialists, Tell us
-  your idea).
+- **Headline** (400, 44px on phones, 52px up, line-height 1): section titles (Spotlight, Resident artists, Get a
+  quote).
 - **Headline compact** (400, 40px on phones, 48px up, line-height 1.02): "Before you book", the thank-you title.
 - **Question** (Jost 600, 20px, line-height 1.375): the client's questions in "Before you book" (user 2026-12-17: Fifty
   Fifty was too large for them).
@@ -301,7 +301,8 @@ on focus. Labels 14px bold in near-ink (#292524); required marks and links in Fl
 hints 13px in Ink Faint. The file drop area is a dashed 16px-corner box with a small outline button, so Submit stays the
 form's only solid one. Every field has a visible label tied to it (user 2026-12-18, critique). The country code is the
 browser's own select laid invisibly over its flag and code, so keyboards, screen readers and phones' pickers work;
-selects and the drop area show the Flame Deep focus ring when reached by keyboard.
+every field, select and the drop area show the site's Flame Deep focus ring (no field turns it off; the orange border
+alone was too faint).
 
 ### Navigation
 The header follows music.ar-va.com: the flame mark alone on the left, the menu centred (Ink Faint; Ink on hover and for
@@ -346,7 +347,9 @@ ends. The styles panel and search suggestions open from it as dense glass; the s
 button (`grow.ts`). On phones both panels span the whole toolbar; from md the suggestions hang under the field. Search
 matches names, Instagram handles and styles. Narrowing the artists while scrolled into them brings the page back to
 their top (toolbar in place, then the cards), so a search never leaves the visitor below the list. With no match, the
-empty state offers "Show all artists" (secondary) and "Tell us your idea" (primary, to the form).
+empty state offers "Show all artists" (secondary) and "Get a quote" (primary, to the form). While a search or filter
+is on, the Spotlight/New row hides: its artists are also in the grids below, so each match shows once and the counts
+on the style pills agree with the cards.
 
 ## Do's and Don'ts
 

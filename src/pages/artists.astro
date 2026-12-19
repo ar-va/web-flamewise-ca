@@ -536,7 +536,9 @@ const stylesByCount = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || 
         const matchesSearch = matchesQuery(cardElement);
         const matchesStyles = activeStyles.size === 0 || styles.some(style => activeStyles.has(style));
 
-        if (matchesSearch && matchesStyles) {
+        // Spotlight and New cards repeat artists from the grids below: a search or filter shows each artist once.
+        const repeat = isFeaturedCard && (searchQuery !== '' || activeStyles.size > 0);
+        if (matchesSearch && matchesStyles && !repeat) {
           cardElement.style.display = 'flex';
           requestAnimationFrame(() => cardElement.style.opacity = '1');
           
